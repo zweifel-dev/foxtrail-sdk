@@ -277,7 +277,7 @@ function dq(v: string): string {
   return `"${v.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 }
 
-/** The Claude Code environment in one of the formats. The token is printed only for bash and PowerShell. */
+/** The Claude Code environment in one of the formats. The token itself is never printed: every format refers to FOXTRAIL_TOKEN or a secret. */
 export function envText(settings: Settings, format: Format): string {
   const vars = logsVariables({ url: settings.url, token: "TOKEN", claudeToolDetails: settings.claudeToolDetails });
   delete vars[HEADER];
@@ -286,17 +286,15 @@ export function envText(settings: Settings, format: Format): string {
   const lines: string[] = [];
   switch (format) {
     case "bash": {
-      lines.push("# Claude Code and claude -p send their telemetry to Foxtrail");
+      lines.push("# Claude Code and claude -p send their telemetry to Foxtrail. FOXTRAIL_TOKEN must be set in this shell.");
       for (const [k, v] of all) lines.push(`export ${k}=${sq(v)}`);
-      if (settings.token) lines.push(`export ${HEADER}=${sq(`Authorization=Bearer ${settings.token}`)}`);
-      else lines.push(`export ${HEADER}="Authorization=Bearer \${FOXTRAIL_TOKEN}"  # set FOXTRAIL_TOKEN first`);
+      lines.push(`export ${HEADER}="Authorization=Bearer \${FOXTRAIL_TOKEN}"`);
       break;
     }
     case "powershell": {
-      lines.push("# Claude Code and claude -p send their telemetry to Foxtrail");
+      lines.push("# Claude Code and claude -p send their telemetry to Foxtrail. $env:FOXTRAIL_TOKEN must be set in this session.");
       for (const [k, v] of all) lines.push(`$env:${k} = ${psq(v)}`);
-      if (settings.token) lines.push(`$env:${HEADER} = ${psq(`Authorization=Bearer ${settings.token}`)}`);
-      else lines.push(`$env:${HEADER} = "Authorization=Bearer $env:FOXTRAIL_TOKEN"  # set FOXTRAIL_TOKEN first`);
+      lines.push(`$env:${HEADER} = "Authorization=Bearer $env:FOXTRAIL_TOKEN"`);
       break;
     }
     case "dockerfile": {

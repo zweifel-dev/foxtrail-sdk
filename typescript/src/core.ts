@@ -10,7 +10,7 @@ import { switchOnFrameworks } from "./frameworks/index.js";
 import { installed } from "./load.js";
 import { debug, setDebug, warnOnce } from "./log.js";
 import { FoxtrailSpanProcessor } from "./processor.js";
-import { type AttachMode, attach } from "./provider.js";
+import { type AttachMode, attach, join, restoreGlobals } from "./provider.js";
 import { Resources } from "./resource.js";
 import { type Settings, type StartOptions, resolveSettings } from "./settings.js";
 import { Watcher } from "./refs.js";
@@ -178,7 +178,11 @@ export function startCore(options?: StartOptions): Promise<void> {
       st.attached = "manual";
       debug("foxtrailSpanProcessor() was handed out: not attaching to the global provider");
     } else {
-      const found = attach(core.processor, core.resources.providerAttributes());
+      const found = attach(core.processor, core.resources.providerAttributes(), (theirs) => {
+        // The program registered its own provider after ours. If it was built
+        // with foxtrailSpanProcessor() it already sends to Foxtrail.
+        st.attached = st.handedOut ? "manual" : join(theirs, core.processor);
+      });
       st.attached = found.mode;
       st.provider = found.provider;
     }
@@ -233,6 +237,7 @@ export async function flushCore(): Promise<void> {
 /** Tests only: forget everything (hooks, core, provider flags). */
 export function _resetForTests(): void {
   removeExitHooks();
+  restoreGlobals();
   const g = globalThis as unknown as Record<symbol, unknown>;
   delete g[Symbol.for("foxtrail-agent-trail.state")];
 }

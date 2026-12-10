@@ -57,6 +57,31 @@ await cjs.shutdown();
     expect(spans[0].resource["foxtrail.step"]).toBe("late-step");
   });
 
+  it("the app's own provider, set up after the register entry, still gets every span", async () => {
+    cap.requests.length = 0;
+    const src = `
+import { createRequire } from "node:module";
+const require = createRequire("DISTDIR");
+const { trace } = require("@opentelemetry/api");
+const { BasicTracerProvider, InMemorySpanExporter, SimpleSpanProcessor } = require("@opentelemetry/sdk-trace-base");
+const { foxtrailSpanProcessor, shutdown } = await import("PKGindex.js");
+const early = trace.getTracer("framework"); // looked up before the app's setup
+const theirs = new InMemorySpanExporter();
+const provider = new BasicTracerProvider({ spanProcessors: [new SimpleSpanProcessor(theirs), foxtrailSpanProcessor()] });
+if (!trace.setGlobalTracerProvider(provider)) throw new Error("the app's provider was refused");
+early.startSpan("invoke_agent orders", { attributes: { "gen_ai.operation.name": "invoke_agent" } }).end();
+await provider.forceFlush();
+await shutdown();
+console.log(theirs.getFinishedSpans().map((s) => s.name).join(","));
+`;
+    const r = await runScript(src, { env, nodeArgs: ["--import", `${DIST}register.js`] });
+    expect(r.stderr).toBe("");
+    expect(r.stdout.trim()).toBe("invoke_agent orders");
+    await cap.waitFor((s) => s.some((x) => x.name === "invoke_agent orders"));
+    await new Promise((res) => setTimeout(res, 100));
+    expect(cap.spans().filter((x) => x.name === "invoke_agent orders")).toHaveLength(1);
+  });
+
   it("without settings the app runs as before (one warning)", async () => {
     const r = await runScript(`${ESM_AGENT.replace("LABEL", "x")}\nconsole.log("ran");`, { nodeArgs: ["--import", `${DIST}register.js`] });
     expect(r.code).toBe(0);

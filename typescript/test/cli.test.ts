@@ -104,21 +104,19 @@ describe("foxtrail-trail check", () => {
 describe("foxtrail-trail env", () => {
   const s = resolveSettings({ url: "https://foxtrail.example.com", token: "ftk_live_secret", agent: "release-notes" }, {});
 
-  it("bash and PowerShell print ready-to-paste lines", () => {
+  it("bash and PowerShell print ready-to-paste lines that refer to FOXTRAIL_TOKEN", () => {
     const bash = envText(s, "bash");
     expect(bash).toContain("export CLAUDE_CODE_ENABLE_TELEMETRY='1'");
     expect(bash).toContain("export OTEL_EXPORTER_OTLP_LOGS_ENDPOINT='https://foxtrail.example.com/api/otel/v1/logs'");
-    expect(bash).toContain("export OTEL_EXPORTER_OTLP_LOGS_HEADERS='Authorization=Bearer ftk_live_secret'");
+    expect(bash).toContain('export OTEL_EXPORTER_OTLP_LOGS_HEADERS="Authorization=Bearer ${FOXTRAIL_TOKEN}"');
     expect(bash).toContain("export OTEL_RESOURCE_ATTRIBUTES='foxtrail.autonomous=true,foxtrail.agent=release-notes'");
     expect(bash).toContain("export OTEL_METRICS_EXPORTER='none'");
     const ps = envText(s, "powershell");
     expect(ps).toContain("$env:OTEL_LOGS_EXPORTER = 'otlp'");
-    expect(ps).toContain("$env:OTEL_EXPORTER_OTLP_LOGS_HEADERS = 'Authorization=Bearer ftk_live_secret'");
-    const noToken = envText(resolveSettings({ url: "https://foxtrail.example.com" }, {}), "bash");
-    expect(noToken).toContain('"Authorization=Bearer ${FOXTRAIL_TOKEN}"');
+    expect(ps).toContain('$env:OTEL_EXPORTER_OTLP_LOGS_HEADERS = "Authorization=Bearer $env:FOXTRAIL_TOKEN"');
   });
 
-  it("Dockerfile, GitHub Actions and Kubernetes never print the token", () => {
+  it("Dockerfile, GitHub Actions and Kubernetes refer to a secret", () => {
     const docker = envText(s, "dockerfile");
     expect(docker).toContain('ENV OTEL_LOGS_EXPORTER="otlp"');
     expect(docker).toContain("docker run -e OTEL_EXPORTER_OTLP_LOGS_HEADERS");
@@ -128,7 +126,12 @@ describe("foxtrail-trail env", () => {
     const k8s = envText(s, "kubernetes");
     expect(k8s).toContain("secretKeyRef:");
     expect(k8s).toContain('value: "Authorization=Bearer $(FOXTRAIL_TOKEN)"');
-    for (const t of [docker, gha, k8s]) expect(t).not.toContain("ftk_live_secret");
+  });
+
+  it("no format prints the token itself", () => {
+    for (const f of ["bash", "powershell", "dockerfile", "github-actions", "kubernetes"] as const) {
+      expect(envText(s, f)).not.toContain("ftk_live_secret");
+    }
   });
 
   it("the command checks its arguments", async () => {
