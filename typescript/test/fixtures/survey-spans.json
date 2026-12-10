@@ -1,0 +1,2683 @@
+{
+ "strands": [
+  {
+   "name": "chat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.system": "strands-agents",
+    "gen_ai.request.model": "m",
+    "gen_ai.event.start_time": "2026-12-10T22:40:33.546Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:33.547Z"
+   },
+   "events": [
+    "gen_ai.user.message",
+    "gen_ai.choice"
+   ],
+   "eventAttrs": [
+    "content",
+    "finish_reason",
+    "message"
+   ]
+  },
+  {
+   "name": "execute_agent_loop_cycle",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "agent_loop.cycle_id": "cycle-1",
+    "gen_ai.event.start_time": "2026-12-10T22:40:33.544Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:33.548Z"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "invoke_agent Strands Agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.system": "strands-agents",
+    "gen_ai.agent.name": "Strands Agent",
+    "name": "invoke_agent Strands Agent",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.request.model": "m",
+    "gen_ai.event.start_time": "2026-12-10T22:40:33.543Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:33.548Z",
+    "gen_ai.usage.prompt_tokens": "0",
+    "gen_ai.usage.input_tokens": "0",
+    "gen_ai.usage.completion_tokens": "0",
+    "gen_ai.usage.output_tokens": "0",
+    "gen_ai.usage.total_tokens": "0"
+   },
+   "events": [
+    "gen_ai.user.message",
+    "gen_ai.choice"
+   ],
+   "eventAttrs": [
+    "content",
+    "finish_reason",
+    "message"
+   ]
+  },
+  {
+   "name": "chat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.request.model": "scripted-model-1",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.376Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.378Z",
+    "gen_ai.usage.prompt_tokens": "11",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.completion_tokens": "7",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.total_tokens": "18",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.server.request.duration": "5"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages",
+    "gen_ai.output.messages",
+    "gen_ai.system_instructions"
+   ]
+  },
+  {
+   "name": "execute_tool get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.tool.name": "get_weather",
+    "gen_ai.tool.call.id": "call_1",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.384Z",
+    "gen_ai.tool.call.arguments": "{\"city\":\"Paris\"}",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.386Z",
+    "gen_ai.tool.status": "success",
+    "gen_ai.tool.call.result": "[{\"text\":\"sunny in Paris\"}]"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages",
+    "gen_ai.output.messages"
+   ]
+  },
+  {
+   "name": "execute_agent_loop_cycle",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "agent_loop.cycle_id": "cycle-1",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.374Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.387Z"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages"
+   ]
+  },
+  {
+   "name": "chat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.request.model": "scripted-model-1",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.388Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.389Z",
+    "gen_ai.usage.prompt_tokens": "11",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.completion_tokens": "7",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.total_tokens": "18",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.server.request.duration": "5"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages",
+    "gen_ai.output.messages",
+    "gen_ai.system_instructions"
+   ]
+  },
+  {
+   "name": "execute_agent_loop_cycle",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "agent_loop.cycle_id": "cycle-2",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.387Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.389Z"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages"
+   ]
+  },
+  {
+   "name": "invoke_agent weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.agent.name": "weather_agent",
+    "name": "invoke_agent weather_agent",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.agent.tools": "[\"get_weather\"]",
+    "system_prompt": "\"You are helpful\"",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.373Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.389Z",
+    "gen_ai.usage.prompt_tokens": "22",
+    "gen_ai.usage.input_tokens": "22",
+    "gen_ai.usage.completion_tokens": "14",
+    "gen_ai.usage.output_tokens": "14",
+    "gen_ai.usage.total_tokens": "36",
+    "gen_ai.usage.cache_read.input_tokens": "6"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages",
+    "gen_ai.output.messages"
+   ]
+  },
+  {
+   "name": "chat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.request.model": "scripted-model-1",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.392Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.393Z",
+    "gen_ai.usage.prompt_tokens": "11",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.completion_tokens": "7",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.total_tokens": "18",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.server.request.duration": "5"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages",
+    "gen_ai.output.messages",
+    "gen_ai.system_instructions"
+   ]
+  },
+  {
+   "name": "execute_tool get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 2,
+    "message": "weather service down"
+   },
+   "attrs": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.tool.name": "get_weather",
+    "gen_ai.tool.call.id": "call_1",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.393Z",
+    "gen_ai.tool.call.arguments": "{\"city\":\"Paris\"}",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.394Z",
+    "gen_ai.tool.status": "error"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details",
+    "exception"
+   ],
+   "eventAttrs": [
+    "exception.message",
+    "exception.stacktrace",
+    "exception.type",
+    "gen_ai.input.messages",
+    "gen_ai.output.messages"
+   ]
+  },
+  {
+   "name": "execute_agent_loop_cycle",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "agent_loop.cycle_id": "cycle-1",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.392Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.394Z"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages"
+   ]
+  },
+  {
+   "name": "chat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.request.model": "scripted-model-1",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.395Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.396Z",
+    "gen_ai.usage.prompt_tokens": "11",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.completion_tokens": "7",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.total_tokens": "18",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.server.request.duration": "5"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages",
+    "gen_ai.output.messages",
+    "gen_ai.system_instructions"
+   ]
+  },
+  {
+   "name": "execute_agent_loop_cycle",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "agent_loop.cycle_id": "cycle-2",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.395Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.396Z"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages"
+   ]
+  },
+  {
+   "name": "invoke_agent weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.agent.name": "weather_agent",
+    "name": "invoke_agent weather_agent",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.agent.tools": "[\"get_weather\"]",
+    "system_prompt": "\"You are helpful\"",
+    "session.id": "sess-123",
+    "gen_ai.event.start_time": "2026-12-10T22:40:25.392Z",
+    "gen_ai.event.end_time": "2026-12-10T22:40:25.396Z",
+    "gen_ai.usage.prompt_tokens": "22",
+    "gen_ai.usage.input_tokens": "22",
+    "gen_ai.usage.completion_tokens": "14",
+    "gen_ai.usage.output_tokens": "14",
+    "gen_ai.usage.total_tokens": "36",
+    "gen_ai.usage.cache_read.input_tokens": "6"
+   },
+   "events": [
+    "gen_ai.client.inference.operation.details",
+    "gen_ai.client.inference.operation.details"
+   ],
+   "eventAttrs": [
+    "gen_ai.input.messages",
+    "gen_ai.output.messages"
+   ]
+  }
+ ],
+ "ai-sdk-otel": [
+  {
+   "name": "chat mock-model-1",
+   "kind": "CLIENT",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.request.model": "mock-model-1",
+    "gen_ai.system_instructions": "[{\"type\":\"text\",\"content\":\"You are helpful\"}]",
+    "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Weathe...",
+    "gen_ai.tool.definitions": "[{\"type\":\"function\",\"name\":\"get_weather\",\"inputSchema\":{\"...",
+    "gen_ai.client.operation.duration": "0.00028073200000000044",
+    "gen_ai.response.finish_reasons": "[\"tool-calls\"]",
+    "gen_ai.response.id": "resp_1",
+    "gen_ai.response.model": "mock-model-1-2026",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.usage.cache_creation.input_tokens": "0",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"c..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "execute_tool get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "get_weather",
+    "gen_ai.tool.call.id": "call_1",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"city\":\"Paris\"}",
+    "gen_ai.execute_tool.duration": "0.000019673000000011597",
+    "gen_ai.tool.call.result": "\"sunny in Paris\""
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "step 1",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "agent_step"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "chat mock-model-1",
+   "kind": "CLIENT",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.request.model": "mock-model-1",
+    "gen_ai.system_instructions": "[{\"type\":\"text\",\"content\":\"You are helpful\"}]",
+    "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Weathe...",
+    "gen_ai.tool.definitions": "[{\"type\":\"function\",\"name\":\"get_weather\",\"inputSchema\":{\"...",
+    "gen_ai.client.operation.duration": "0.00015650499999998147",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.response.id": "resp_2",
+    "gen_ai.response.model": "mock-model-1-2026",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.usage.cache_creation.input_tokens": "0",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "step 2",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "agent_step"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "invoke_agent mock-model-1",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.request.model": "mock-model-1",
+    "gen_ai.agent.name": "x",
+    "gen_ai.system_instructions": "[{\"type\":\"text\",\"content\":\"You are helpful\"}]",
+    "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Weathe...",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": "22",
+    "gen_ai.usage.output_tokens": "14",
+    "gen_ai.usage.cache_read.input_tokens": "6",
+    "gen_ai.usage.cache_creation.input_tokens": "0",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"c..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "chat mock-model-1",
+   "kind": "CLIENT",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.request.model": "mock-model-1",
+    "gen_ai.system_instructions": "[{\"type\":\"text\",\"content\":\"You are helpful\"}]",
+    "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Weathe...",
+    "gen_ai.tool.definitions": "[{\"type\":\"function\",\"name\":\"get_weather\",\"inputSchema\":{\"...",
+    "gen_ai.client.operation.duration": "0.0002716039999999964",
+    "gen_ai.response.finish_reasons": "[\"tool-calls\"]",
+    "gen_ai.response.id": "resp_1",
+    "gen_ai.response.model": "mock-model-1-2026",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.usage.cache_creation.input_tokens": "0",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"c..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "execute_tool get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 2,
+    "message": "weather service down"
+   },
+   "attrs": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "get_weather",
+    "gen_ai.tool.call.id": "call_1",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"city\":\"Paris\"}",
+    "gen_ai.execute_tool.duration": "0.00006665200000000482"
+   },
+   "events": [
+    "exception"
+   ],
+   "eventAttrs": [
+    "exception.message",
+    "exception.stacktrace",
+    "exception.type"
+   ]
+  },
+  {
+   "name": "step 1",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "agent_step"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "chat mock-model-1",
+   "kind": "CLIENT",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.request.model": "mock-model-1",
+    "gen_ai.system_instructions": "[{\"type\":\"text\",\"content\":\"You are helpful\"}]",
+    "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Weathe...",
+    "gen_ai.tool.definitions": "[{\"type\":\"function\",\"name\":\"get_weather\",\"inputSchema\":{\"...",
+    "gen_ai.client.operation.duration": "0.00017856299999999693",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.response.id": "resp_2",
+    "gen_ai.response.model": "mock-model-1-2026",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.usage.cache_creation.input_tokens": "0",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "step 2",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "agent_step"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "invoke_agent mock-model-1",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.request.model": "mock-model-1",
+    "gen_ai.agent.name": "x",
+    "gen_ai.system_instructions": "[{\"type\":\"text\",\"content\":\"You are helpful\"}]",
+    "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Weathe...",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": "22",
+    "gen_ai.usage.output_tokens": "14",
+    "gen_ai.usage.cache_read.input_tokens": "6",
+    "gen_ai.usage.cache_creation.input_tokens": "0",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"c..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "chat mock-model-id",
+   "kind": "CLIENT",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.request.model": "mock-model-id",
+    "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"hi\"}]}]",
+    "gen_ai.client.operation.duration": "0.0012189800000000162",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.response.id": "aitxt-gSMdi9CQMo3xSMHthCot0BIL",
+    "gen_ai.response.model": "mock-model-id",
+    "gen_ai.usage.input_tokens": "1",
+    "gen_ai.usage.output_tokens": "1",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"h..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "step 1",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "agent_step",
+    "ai.settings.context.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "invoke_agent mock-model-id",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.request.model": "mock-model-id",
+    "gen_ai.agent.name": "f",
+    "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"hi\"}]}]",
+    "ai.settings.context.sessionId": "sess-123",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.usage.input_tokens": "1",
+    "gen_ai.usage.output_tokens": "1",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"h..."
+   },
+   "events": [],
+   "eventAttrs": []
+  }
+ ],
+ "ai-sdk-legacy": [
+  {
+   "name": "ai.toolCall",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "operation.name": "ai.toolCall x",
+    "resource.name": "x",
+    "ai.operationId": "ai.toolCall",
+    "ai.telemetry.functionId": "x",
+    "ai.toolCall.name": "get_weather",
+    "ai.toolCall.id": "call_1",
+    "ai.toolCall.args": "{\"city\":\"Paris\"}",
+    "ai.toolCall.result": "\"sunny in Paris\""
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ai.generateText.doGenerate",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "operation.name": "ai.generateText.doGenerate x",
+    "resource.name": "x",
+    "ai.operationId": "ai.generateText.doGenerate",
+    "ai.telemetry.functionId": "x",
+    "ai.model.provider": "mock-provider",
+    "ai.model.id": "mock-model-1",
+    "ai.settings.maxRetries": "2",
+    "ai.request.headers.user-agent": "ai/7.1.4",
+    "ai.prompt.messages": "[{\"role\":\"system\",\"content\":\"You are helpful\"},{\"role\":\"u...",
+    "ai.prompt.tools": "[\"{\\\"type\\\":\\\"function\\\",\\\"name\\\":\\\"get_weather\\\",\\\"input...",
+    "ai.prompt.toolChoice": "{\"type\":\"auto\"}",
+    "gen_ai.system": "mock-provider",
+    "gen_ai.request.model": "mock-model-1",
+    "ai.response.finishReason": "tool-calls",
+    "ai.response.text": "",
+    "ai.response.toolCalls": "[{\"toolCallId\":\"call_1\",\"toolName\":\"get_weather\",\"input\":...",
+    "ai.response.id": "resp_1",
+    "ai.response.model": "mock-model-1-2026",
+    "ai.response.timestamp": "1970-01-01T00:00:00.000Z",
+    "ai.usage.inputTokens": "11",
+    "ai.usage.outputTokens": "7",
+    "ai.usage.totalTokens": "18",
+    "ai.usage.reasoningTokens": "0",
+    "ai.usage.cachedInputTokens": "3",
+    "ai.usage.inputTokenDetails.noCacheTokens": "8",
+    "ai.usage.inputTokenDetails.cacheReadTokens": "3",
+    "ai.usage.inputTokenDetails.cacheWriteTokens": "0",
+    "ai.usage.outputTokenDetails.textTokens": "7",
+    "ai.usage.outputTokenDetails.reasoningTokens": "0",
+    "gen_ai.response.finish_reasons": "[\"tool-calls\"]",
+    "gen_ai.response.id": "resp_1",
+    "gen_ai.response.model": "mock-model-1-2026",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ai.generateText.doGenerate",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "operation.name": "ai.generateText.doGenerate x",
+    "resource.name": "x",
+    "ai.operationId": "ai.generateText.doGenerate",
+    "ai.telemetry.functionId": "x",
+    "ai.model.provider": "mock-provider",
+    "ai.model.id": "mock-model-1",
+    "ai.settings.maxRetries": "2",
+    "ai.request.headers.user-agent": "ai/7.1.4",
+    "ai.prompt.messages": "[{\"role\":\"system\",\"content\":\"You are helpful\"},{\"role\":\"u...",
+    "ai.prompt.tools": "[\"{\\\"type\\\":\\\"function\\\",\\\"name\\\":\\\"get_weather\\\",\\\"input...",
+    "ai.prompt.toolChoice": "{\"type\":\"auto\"}",
+    "gen_ai.system": "mock-provider",
+    "gen_ai.request.model": "mock-model-1",
+    "ai.response.finishReason": "stop",
+    "ai.response.text": "It is sunny in Paris.",
+    "ai.response.id": "resp_2",
+    "ai.response.model": "mock-model-1-2026",
+    "ai.response.timestamp": "1970-01-01T00:00:00.000Z",
+    "ai.usage.inputTokens": "11",
+    "ai.usage.outputTokens": "7",
+    "ai.usage.totalTokens": "18",
+    "ai.usage.reasoningTokens": "0",
+    "ai.usage.cachedInputTokens": "3",
+    "ai.usage.inputTokenDetails.noCacheTokens": "8",
+    "ai.usage.inputTokenDetails.cacheReadTokens": "3",
+    "ai.usage.inputTokenDetails.cacheWriteTokens": "0",
+    "ai.usage.outputTokenDetails.textTokens": "7",
+    "ai.usage.outputTokenDetails.reasoningTokens": "0",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.response.id": "resp_2",
+    "gen_ai.response.model": "mock-model-1-2026",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ai.generateText",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "operation.name": "ai.generateText x",
+    "resource.name": "x",
+    "ai.operationId": "ai.generateText",
+    "ai.telemetry.functionId": "x",
+    "ai.model.provider": "mock-provider",
+    "ai.model.id": "mock-model-1",
+    "ai.settings.maxRetries": "2",
+    "ai.request.headers.user-agent": "ai/7.1.4",
+    "ai.prompt": "{\"system\":\"You are helpful\",\"messages\":[{\"role\":\"user\",\"c...",
+    "ai.response.finishReason": "stop",
+    "ai.response.text": "It is sunny in Paris.",
+    "ai.response.toolCalls": "[{\"toolCallId\":\"call_1\",\"toolName\":\"get_weather\",\"input\":...",
+    "ai.usage.inputTokens": "22",
+    "ai.usage.outputTokens": "14",
+    "ai.usage.totalTokens": "36",
+    "ai.usage.reasoningTokens": "0",
+    "ai.usage.cachedInputTokens": "6",
+    "ai.usage.inputTokenDetails.noCacheTokens": "16",
+    "ai.usage.inputTokenDetails.cacheReadTokens": "6",
+    "ai.usage.inputTokenDetails.cacheWriteTokens": "0",
+    "ai.usage.outputTokenDetails.textTokens": "14",
+    "ai.usage.outputTokenDetails.reasoningTokens": "0"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ai.toolCall",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 2,
+    "message": "weather service down"
+   },
+   "attrs": {
+    "operation.name": "ai.toolCall x",
+    "resource.name": "x",
+    "ai.operationId": "ai.toolCall",
+    "ai.telemetry.functionId": "x",
+    "ai.toolCall.name": "get_weather",
+    "ai.toolCall.id": "call_1",
+    "ai.toolCall.args": "{\"city\":\"Paris\"}"
+   },
+   "events": [
+    "exception"
+   ],
+   "eventAttrs": [
+    "exception.message",
+    "exception.stacktrace",
+    "exception.type"
+   ]
+  },
+  {
+   "name": "ai.generateText.doGenerate",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "operation.name": "ai.generateText.doGenerate x",
+    "resource.name": "x",
+    "ai.operationId": "ai.generateText.doGenerate",
+    "ai.telemetry.functionId": "x",
+    "ai.model.provider": "mock-provider",
+    "ai.model.id": "mock-model-1",
+    "ai.settings.maxRetries": "2",
+    "ai.request.headers.user-agent": "ai/7.1.4",
+    "ai.prompt.messages": "[{\"role\":\"system\",\"content\":\"You are helpful\"},{\"role\":\"u...",
+    "ai.prompt.tools": "[\"{\\\"type\\\":\\\"function\\\",\\\"name\\\":\\\"get_weather\\\",\\\"input...",
+    "ai.prompt.toolChoice": "{\"type\":\"auto\"}",
+    "gen_ai.system": "mock-provider",
+    "gen_ai.request.model": "mock-model-1",
+    "ai.response.finishReason": "tool-calls",
+    "ai.response.text": "",
+    "ai.response.toolCalls": "[{\"toolCallId\":\"call_1\",\"toolName\":\"get_weather\",\"input\":...",
+    "ai.response.id": "resp_1",
+    "ai.response.model": "mock-model-1-2026",
+    "ai.response.timestamp": "1970-01-01T00:00:00.000Z",
+    "ai.usage.inputTokens": "11",
+    "ai.usage.outputTokens": "7",
+    "ai.usage.totalTokens": "18",
+    "ai.usage.reasoningTokens": "0",
+    "ai.usage.cachedInputTokens": "3",
+    "ai.usage.inputTokenDetails.noCacheTokens": "8",
+    "ai.usage.inputTokenDetails.cacheReadTokens": "3",
+    "ai.usage.inputTokenDetails.cacheWriteTokens": "0",
+    "ai.usage.outputTokenDetails.textTokens": "7",
+    "ai.usage.outputTokenDetails.reasoningTokens": "0",
+    "gen_ai.response.finish_reasons": "[\"tool-calls\"]",
+    "gen_ai.response.id": "resp_1",
+    "gen_ai.response.model": "mock-model-1-2026",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ai.generateText.doGenerate",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "operation.name": "ai.generateText.doGenerate x",
+    "resource.name": "x",
+    "ai.operationId": "ai.generateText.doGenerate",
+    "ai.telemetry.functionId": "x",
+    "ai.model.provider": "mock-provider",
+    "ai.model.id": "mock-model-1",
+    "ai.settings.maxRetries": "2",
+    "ai.request.headers.user-agent": "ai/7.1.4",
+    "ai.prompt.messages": "[{\"role\":\"system\",\"content\":\"You are helpful\"},{\"role\":\"u...",
+    "ai.prompt.tools": "[\"{\\\"type\\\":\\\"function\\\",\\\"name\\\":\\\"get_weather\\\",\\\"input...",
+    "ai.prompt.toolChoice": "{\"type\":\"auto\"}",
+    "gen_ai.system": "mock-provider",
+    "gen_ai.request.model": "mock-model-1",
+    "ai.response.finishReason": "stop",
+    "ai.response.text": "It is sunny in Paris.",
+    "ai.response.id": "resp_2",
+    "ai.response.model": "mock-model-1-2026",
+    "ai.response.timestamp": "1970-01-01T00:00:00.000Z",
+    "ai.usage.inputTokens": "11",
+    "ai.usage.outputTokens": "7",
+    "ai.usage.totalTokens": "18",
+    "ai.usage.reasoningTokens": "0",
+    "ai.usage.cachedInputTokens": "3",
+    "ai.usage.inputTokenDetails.noCacheTokens": "8",
+    "ai.usage.inputTokenDetails.cacheReadTokens": "3",
+    "ai.usage.inputTokenDetails.cacheWriteTokens": "0",
+    "ai.usage.outputTokenDetails.textTokens": "7",
+    "ai.usage.outputTokenDetails.reasoningTokens": "0",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.response.id": "resp_2",
+    "gen_ai.response.model": "mock-model-1-2026",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ai.generateText",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "operation.name": "ai.generateText x",
+    "resource.name": "x",
+    "ai.operationId": "ai.generateText",
+    "ai.telemetry.functionId": "x",
+    "ai.model.provider": "mock-provider",
+    "ai.model.id": "mock-model-1",
+    "ai.settings.maxRetries": "2",
+    "ai.request.headers.user-agent": "ai/7.1.4",
+    "ai.prompt": "{\"system\":\"You are helpful\",\"messages\":[{\"role\":\"user\",\"c...",
+    "ai.response.finishReason": "stop",
+    "ai.response.text": "It is sunny in Paris.",
+    "ai.response.toolCalls": "[{\"toolCallId\":\"call_1\",\"toolName\":\"get_weather\",\"input\":...",
+    "ai.usage.inputTokens": "22",
+    "ai.usage.outputTokens": "14",
+    "ai.usage.totalTokens": "36",
+    "ai.usage.reasoningTokens": "0",
+    "ai.usage.cachedInputTokens": "6",
+    "ai.usage.inputTokenDetails.noCacheTokens": "16",
+    "ai.usage.inputTokenDetails.cacheReadTokens": "6",
+    "ai.usage.inputTokenDetails.cacheWriteTokens": "0",
+    "ai.usage.outputTokenDetails.textTokens": "14",
+    "ai.usage.outputTokenDetails.reasoningTokens": "0"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ai.generateText.doGenerate",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "operation.name": "ai.generateText.doGenerate f",
+    "resource.name": "f",
+    "ai.operationId": "ai.generateText.doGenerate",
+    "ai.telemetry.functionId": "f",
+    "ai.model.provider": "mock-provider",
+    "ai.model.id": "mock-model-id",
+    "ai.settings.maxRetries": "2",
+    "ai.settings.context.sessionId": "sess-123",
+    "ai.request.headers.user-agent": "ai/7.1.4",
+    "ai.prompt.messages": "[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}]}]",
+    "ai.prompt.toolChoice": "{\"type\":\"auto\"}",
+    "gen_ai.system": "mock-provider",
+    "gen_ai.request.model": "mock-model-id",
+    "ai.response.finishReason": "stop",
+    "ai.response.text": "hi",
+    "ai.response.id": "aitxt-aTnvXGS4CInbmI7gjXL0dc8t",
+    "ai.response.model": "mock-model-id",
+    "ai.response.timestamp": "2026-12-10T22:41:20.902Z",
+    "ai.usage.inputTokens": "1",
+    "ai.usage.outputTokens": "1",
+    "ai.usage.totalTokens": "2",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.response.id": "aitxt-aTnvXGS4CInbmI7gjXL0dc8t",
+    "gen_ai.response.model": "mock-model-id",
+    "gen_ai.usage.input_tokens": "1",
+    "gen_ai.usage.output_tokens": "1"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ai.generateText",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "operation.name": "ai.generateText f",
+    "resource.name": "f",
+    "ai.operationId": "ai.generateText",
+    "ai.telemetry.functionId": "f",
+    "ai.model.provider": "mock-provider",
+    "ai.model.id": "mock-model-id",
+    "ai.settings.maxRetries": "2",
+    "ai.settings.context.sessionId": "sess-123",
+    "ai.request.headers.user-agent": "ai/7.1.4",
+    "ai.prompt": "{\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}]}",
+    "ai.response.finishReason": "stop",
+    "ai.response.text": "hi",
+    "ai.usage.inputTokens": "1",
+    "ai.usage.outputTokens": "1",
+    "ai.usage.totalTokens": "2"
+   },
+   "events": [],
+   "eventAttrs": []
+  }
+ ],
+ "langgraph-openinference": [
+  {
+   "name": "__start__",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"role\":\"user\",\"content\":\"Weather in Paris?\"...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"messages\":[{\"role\":\"user\",\"content\":\"Weather in Paris?\"...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "prompt",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"output\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchain_...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ScriptedChat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "LLM",
+    "input.value": "{\"messages\":[[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langcha...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"generations\":[[{\"text\":\"\",\"message\":{\"lc\":1,\"type\":\"con...",
+    "output.mime_type": "application/json",
+    "llm.provider": "scriptedchat",
+    "llm.invocation_parameters": "{}",
+    "llm.token_count.completion": "7",
+    "llm.token_count.prompt": "11",
+    "llm.token_count.total": "18",
+    "llm.token_count.prompt_details.cache_read": "3",
+    "metadata": "{\"ls_integration\":\"langchain_chat_model\",\"session_id\":\"se...",
+    "session.id": "sess-123",
+    "llm.input_messages.0.message.role": "system",
+    "llm.input_messages.0.message.content": "You are helpful",
+    "llm.input_messages.1.message.role": "user",
+    "llm.input_messages.1.message.content": "Weather in Paris?",
+    "llm.output_messages.0.message.role": "assistant",
+    "llm.output_messages.0.message.content": ""
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "RunnableSequence",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchain_core\",\"mess...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "RunnableLambda",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "tools",
+    "output.mime_type": "text/plain",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "TOOL",
+    "input.value": "Paris",
+    "input.mime_type": "text/plain",
+    "output.value": "{\"output\":{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchain_c...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123",
+    "tool.name": "get_weather"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "tools",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "prompt",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"output\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchain_...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ScriptedChat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "LLM",
+    "input.value": "{\"messages\":[[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langcha...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"generations\":[[{\"text\":\"\",\"message\":{\"lc\":1,\"type\":\"con...",
+    "output.mime_type": "application/json",
+    "llm.provider": "scriptedchat",
+    "llm.invocation_parameters": "{}",
+    "llm.token_count.completion": "7",
+    "llm.token_count.prompt": "11",
+    "llm.token_count.total": "18",
+    "llm.token_count.prompt_details.cache_read": "3",
+    "metadata": "{\"ls_integration\":\"langchain_chat_model\",\"session_id\":\"se...",
+    "session.id": "sess-123",
+    "llm.input_messages.0.message.role": "system",
+    "llm.input_messages.0.message.content": "You are helpful",
+    "llm.input_messages.1.message.role": "user",
+    "llm.input_messages.1.message.content": "Weather in Paris?",
+    "llm.input_messages.2.message.role": "assistant",
+    "llm.input_messages.2.message.content": "",
+    "llm.input_messages.3.message.role": "tool",
+    "llm.input_messages.3.message.content": "sunny in Paris",
+    "llm.output_messages.0.message.role": "assistant",
+    "llm.output_messages.0.message.content": "It is sunny in Paris."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "RunnableSequence",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchain_core\",\"mess...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "RunnableLambda",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "__end__",
+    "output.mime_type": "text/plain",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"role\":\"user\",\"content\":\"Weather in Paris?\"}]}",
+    "input.mime_type": "application/json",
+    "output.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "__start__",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"role\":\"user\",\"content\":\"Weather in Paris?\"...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"messages\":[{\"role\":\"user\",\"content\":\"Weather in Paris?\"...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "prompt",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"output\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchain_...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ScriptedChat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "LLM",
+    "input.value": "{\"messages\":[[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langcha...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"generations\":[[{\"text\":\"\",\"message\":{\"lc\":1,\"type\":\"con...",
+    "output.mime_type": "application/json",
+    "llm.provider": "scriptedchat",
+    "llm.invocation_parameters": "{}",
+    "llm.token_count.completion": "7",
+    "llm.token_count.prompt": "11",
+    "llm.token_count.total": "18",
+    "llm.token_count.prompt_details.cache_read": "3",
+    "metadata": "{\"ls_integration\":\"langchain_chat_model\",\"session_id\":\"se...",
+    "session.id": "sess-123",
+    "llm.input_messages.0.message.role": "system",
+    "llm.input_messages.0.message.content": "You are helpful",
+    "llm.input_messages.1.message.role": "user",
+    "llm.input_messages.1.message.content": "Weather in Paris?",
+    "llm.output_messages.0.message.role": "assistant",
+    "llm.output_messages.0.message.content": ""
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "RunnableSequence",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchain_core\",\"mess...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "RunnableLambda",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "tools",
+    "output.mime_type": "text/plain",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 2,
+    "message": "weather service down\n\nError: weather service down\n    at tool.name (file:///tmp/survey-ts/langgraph/run3.mjs:25:60)\n    at file:///tmp/survey-ts/langgraph/node_modules/@langchain/core/dist/tools/index.js:314:28\n    at MockAsyncLocalStorage.run (file:///tmp/survey-ts/langgraph/node_modules/@langchain/core/dist/singletons/async_local_storage/index.js:8:10)\n    at AsyncLocalStorageProvider.runWithConfig (file:///tmp/survey-ts/langgraph/node_modules/@langchain/core/dist/singletons/async_local_storage/index.js:41:18)\n    at file:///tmp/survey-ts/langgraph/node_modules/@langchain/core/dist/tools/index.js:312:40\n    at new Promise (<anonymous>)\n    at DynamicStructuredTool.func (file:///tmp/survey-ts/langgraph/node_modules/@langchain/core/dist/tools/index.js:295:11)\n    at DynamicStructuredTool._call (file:///tmp/survey-ts/langgraph/node_modules/@langchain/core/dist/tools/index.js:256:15)\n    at DynamicStructuredTool.call (file:///tmp/survey-ts/langgraph/node_modules/@langchain/core/dist/tools/index.js:136:27)\n    at async ToolNode.runTool (file:///tmp/survey-ts/langgraph/node_modules/@langchain/langgraph/dist/prebuilt/tool_node.js:208:19)"
+   },
+   "attrs": {
+    "openinference.span.kind": "TOOL",
+    "input.value": "Paris",
+    "input.mime_type": "text/plain",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123",
+    "tool.name": "get_weather"
+   },
+   "events": [
+    "exception"
+   ],
+   "eventAttrs": [
+    "exception.message"
+   ]
+  },
+  {
+   "name": "tools",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "prompt",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"output\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchain_...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "ScriptedChat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "LLM",
+    "input.value": "{\"messages\":[[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langcha...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"generations\":[[{\"text\":\"\",\"message\":{\"lc\":1,\"type\":\"con...",
+    "output.mime_type": "application/json",
+    "llm.provider": "scriptedchat",
+    "llm.invocation_parameters": "{}",
+    "llm.token_count.completion": "7",
+    "llm.token_count.prompt": "11",
+    "llm.token_count.total": "18",
+    "llm.token_count.prompt_details.cache_read": "3",
+    "metadata": "{\"ls_integration\":\"langchain_chat_model\",\"session_id\":\"se...",
+    "session.id": "sess-123",
+    "llm.input_messages.0.message.role": "system",
+    "llm.input_messages.0.message.content": "You are helpful",
+    "llm.input_messages.1.message.role": "user",
+    "llm.input_messages.1.message.content": "Weather in Paris?",
+    "llm.input_messages.2.message.role": "assistant",
+    "llm.input_messages.2.message.content": "",
+    "llm.input_messages.3.message.role": "tool",
+    "llm.input_messages.3.message.content": "Error: weather service down\n Please fix your mistakes.",
+    "llm.output_messages.0.message.role": "assistant",
+    "llm.output_messages.0.message.content": "It is sunny in Paris."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "RunnableSequence",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchain_core\",\"mess...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "RunnableLambda",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "__end__",
+    "output.mime_type": "text/plain",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "input.mime_type": "application/json",
+    "output.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "input.value": "{\"messages\":[{\"role\":\"user\",\"content\":\"Weather in Paris?\"}]}",
+    "input.mime_type": "application/json",
+    "output.value": "{\"messages\":[{\"lc\":1,\"type\":\"constructor\",\"id\":[\"langchai...",
+    "output.mime_type": "application/json",
+    "metadata": "{\"ls_integration\":\"langgraph\",\"session_id\":\"sess-123\",\"th...",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  }
+ ],
+ "langsmith-traceable": [
+  {
+   "name": "my_traceable_root",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "langsmith.traceable": "true",
+    "langsmith.span.kind": "chain",
+    "gen_ai.operation.name": "chain",
+    "langsmith.trace.name": "__start__",
+    "langsmith.trace.session_name": "default",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.span.tags": "graph:step:0, langsmith:hidden",
+    "gen_ai.prompt": "{\"messages\":[{\"role\":\"user\",\"content\":\"Weather in Paris?\"...",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "t1",
+    "langsmith.metadata.langgraph_step": "0",
+    "langsmith.metadata.langgraph_node": "__start__",
+    "langsmith.metadata.langgraph_triggers": "[\"__start__\"]",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"__start__\"]",
+    "langsmith.metadata.langgraph_checkpoint_ns": "__start__:19087566-bde6-599c-bb20-4ea63e63fe36",
+    "langsmith.metadata.checkpoint_ns": "__start__:19087566-bde6-599c-bb20-4ea63e63fe36",
+    "gen_ai.completion": "{\"messages\":[{\"role\":\"user\",\"content\":\"Weather in Paris?\"..."
+   },
+   "events": [],
+   "eventAttrs": []
+  }
+ ],
+ "openai-agents-openinference": [
+  {
+   "name": "generation",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "LLM",
+    "llm.system": "openai",
+    "llm.model_name": "gpt-fake",
+    "input.value": "[{\"content\":\"You are helpful\",\"role\":\"system\"},{\"role\":\"u...",
+    "input.mime_type": "application/json",
+    "llm.input_messages.0.message.role": "system",
+    "llm.input_messages.0.message.content": "You are helpful",
+    "llm.input_messages.1.message.role": "user",
+    "llm.input_messages.1.message.content": "Weather in Paris?",
+    "output.value": "[{\"id\":\"chatcmpl_1\",\"object\":\"chat.completion\",\"model\":\"g...",
+    "output.mime_type": "application/json",
+    "llm.output_messages.0.message.role": "assistant",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.id": "call_1",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.name": "get_weather",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments": "{\"city\":\"Paris\"}",
+    "llm.finish_reason": "tool_calls",
+    "llm.token_count.prompt": "11",
+    "llm.token_count.completion": "7",
+    "llm.token_count.total": "18",
+    "llm.token_count.prompt_details.cache_read": "3"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "TOOL",
+    "llm.system": "openai",
+    "tool.name": "get_weather",
+    "input.value": "{\"city\":\"Paris\"}",
+    "input.mime_type": "application/json",
+    "output.value": "sunny in Paris"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "turn",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "llm.system": "openai"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "generation",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "LLM",
+    "llm.system": "openai",
+    "llm.model_name": "gpt-fake",
+    "input.value": "[{\"content\":\"You are helpful\",\"role\":\"system\"},{\"role\":\"u...",
+    "input.mime_type": "application/json",
+    "llm.input_messages.0.message.role": "system",
+    "llm.input_messages.0.message.content": "You are helpful",
+    "llm.input_messages.1.message.role": "user",
+    "llm.input_messages.1.message.content": "Weather in Paris?",
+    "llm.input_messages.2.message.role": "assistant",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.id": "call_1",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.name": "get_weather",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments": "{\"city\":\"Paris\"}",
+    "llm.input_messages.3.message.role": "tool",
+    "llm.input_messages.3.message.content": "sunny in Paris",
+    "llm.input_messages.3.message.tool_call_id": "call_1",
+    "output.value": "[{\"id\":\"chatcmpl_2\",\"object\":\"chat.completion\",\"model\":\"g...",
+    "output.mime_type": "application/json",
+    "llm.output_messages.0.message.role": "assistant",
+    "llm.output_messages.0.message.content": "It is sunny in Paris.",
+    "llm.finish_reason": "stop",
+    "llm.token_count.prompt": "11",
+    "llm.token_count.completion": "7",
+    "llm.token_count.total": "18",
+    "llm.token_count.prompt_details.cache_read": "3"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "turn",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "llm.system": "openai"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "AGENT",
+    "llm.system": "openai",
+    "graph.node.id": "weather_agent"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "Agent workflow",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "llm.system": "openai"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "Agent workflow",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "AGENT",
+    "llm.system": "openai",
+    "input.value": "[{\"content\":\"You are helpful\",\"role\":\"system\"},{\"role\":\"u...",
+    "input.mime_type": "application/json",
+    "output.value": "It is sunny in Paris."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "generation",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "LLM",
+    "llm.system": "openai",
+    "llm.model_name": "gpt-fake",
+    "input.value": "[{\"content\":\"You are helpful\",\"role\":\"system\"},{\"role\":\"u...",
+    "input.mime_type": "application/json",
+    "llm.input_messages.0.message.role": "system",
+    "llm.input_messages.0.message.content": "You are helpful",
+    "llm.input_messages.1.message.role": "user",
+    "llm.input_messages.1.message.content": "Weather in Paris?",
+    "output.value": "[{\"id\":\"chatcmpl_1\",\"object\":\"chat.completion\",\"model\":\"g...",
+    "output.mime_type": "application/json",
+    "llm.output_messages.0.message.role": "assistant",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.id": "call_1",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.name": "get_weather",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments": "{\"city\":\"Paris\"}",
+    "llm.finish_reason": "tool_calls",
+    "llm.token_count.prompt": "11",
+    "llm.token_count.completion": "7",
+    "llm.token_count.total": "18",
+    "llm.token_count.prompt_details.cache_read": "3"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 2,
+    "message": "Error running tool (non-fatal): {\"tool_name\":\"get_weather\",\"error\":\"Tool execution failed. Error details are redacted.\"}"
+   },
+   "attrs": {
+    "openinference.span.kind": "TOOL",
+    "llm.system": "openai",
+    "tool.name": "get_weather",
+    "input.value": "{\"city\":\"Paris\"}",
+    "input.mime_type": "application/json",
+    "output.value": "An error occurred while running the tool."
+   },
+   "events": [
+    "exception"
+   ],
+   "eventAttrs": [
+    "exception.message"
+   ]
+  },
+  {
+   "name": "turn",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "llm.system": "openai"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "generation",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "LLM",
+    "llm.system": "openai",
+    "llm.model_name": "gpt-fake",
+    "input.value": "[{\"content\":\"You are helpful\",\"role\":\"system\"},{\"role\":\"u...",
+    "input.mime_type": "application/json",
+    "llm.input_messages.0.message.role": "system",
+    "llm.input_messages.0.message.content": "You are helpful",
+    "llm.input_messages.1.message.role": "user",
+    "llm.input_messages.1.message.content": "Weather in Paris?",
+    "llm.input_messages.2.message.role": "assistant",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.id": "call_1",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.name": "get_weather",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments": "{\"city\":\"Paris\"}",
+    "llm.input_messages.3.message.role": "tool",
+    "llm.input_messages.3.message.content": "An error occurred while running the tool.",
+    "llm.input_messages.3.message.tool_call_id": "call_1",
+    "output.value": "[{\"id\":\"chatcmpl_2\",\"object\":\"chat.completion\",\"model\":\"g...",
+    "output.mime_type": "application/json",
+    "llm.output_messages.0.message.role": "assistant",
+    "llm.output_messages.0.message.content": "It is sunny in Paris.",
+    "llm.finish_reason": "stop",
+    "llm.token_count.prompt": "11",
+    "llm.token_count.completion": "7",
+    "llm.token_count.total": "18",
+    "llm.token_count.prompt_details.cache_read": "3"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "turn",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "llm.system": "openai"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "AGENT",
+    "llm.system": "openai",
+    "graph.node.id": "weather_agent"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "Agent workflow",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "CHAIN",
+    "llm.system": "openai"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "Agent workflow",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "openinference.span.kind": "AGENT",
+    "llm.system": "openai",
+    "input.value": "[{\"content\":\"You are helpful\",\"role\":\"system\"},{\"role\":\"u...",
+    "input.mime_type": "application/json",
+    "output.value": "It is sunny in Paris."
+   },
+   "events": [],
+   "eventAttrs": []
+  }
+ ],
+ "openai-agents-contrib": [
+  {
+   "name": "execute_tool get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.name": "get_weather",
+    "gen_ai.agent.name": "weather_agent",
+    "gen_ai.tool.call.arguments": "{\"city\":\"Paris\"}",
+    "gen_ai.tool.call.result": "sunny in Paris"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "invoke_agent weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "weather_agent"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "openai.agents.run",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {},
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "execute_tool get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 2,
+    "message": "Error running tool (non-fatal)"
+   },
+   "attrs": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.name": "get_weather",
+    "gen_ai.agent.name": "weather_agent",
+    "gen_ai.tool.call.arguments": "{\"city\":\"Paris\"}",
+    "error.type": "_OTHER"
+   },
+   "events": [
+    "exception"
+   ],
+   "eventAttrs": [
+    "exception.message",
+    "exception.type"
+   ]
+  },
+  {
+   "name": "invoke_agent weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "weather_agent"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "openai.agents.run",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 0
+   },
+   "attrs": {},
+   "events": [],
+   "eventAttrs": []
+  }
+ ],
+ "mastra-otel-bridge": [
+  {
+   "name": "generic weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "generic",
+    "mastra.span.type": "generic",
+    "mastra.generic.output": "{\"toolCount\":1}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "processor_run Provider History Compat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "processor_run",
+    "mastra.span.type": "processor_run",
+    "mastra.processor_run.input": "{\"prompt\":[{\"role\":\"system\",\"content\":\"You are helpful\"},...",
+    "mastra.processor_run.output": "{\"shortCircuited\":false}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "processor_run Unsupported File Handler",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "processor_run",
+    "mastra.span.type": "processor_run",
+    "mastra.processor_run.input": "{\"prompt\":[{\"role\":\"system\",\"content\":\"You are helpful\"},...",
+    "mastra.processor_run.output": "{\"shortCircuited\":false}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "model_chunk weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "model_chunk",
+    "mastra.span.type": "model_chunk",
+    "mastra.model_chunk.output": "{\"toolName\":\"get_weather\",\"toolCallId\":\"call_1\",\"toolInpu...",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "execute_tool get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "execute_tool",
+    "mastra.span.type": "tool_call",
+    "gen_ai.tool.call.arguments": "{\"city\":\"Paris\"}",
+    "gen_ai.tool.call.result": "sunny in Paris",
+    "gen_ai.tool.name": "get_weather",
+    "gen_ai.tool.call.id": "call_1",
+    "gen_ai.tool.description": "Get weather",
+    "gen_ai.tool.type": "tool",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "model_chunk weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "model_chunk",
+    "mastra.span.type": "model_chunk",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123",
+    "mastra.metadata.toolCallId": "call_1",
+    "mastra.metadata.toolName": "get_weather"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "chat mock-model-1",
+   "kind": "CLIENT",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "mastra.span.type": "model_inference",
+    "gen_ai.input.messages": "[{\"role\":\"system\",\"parts\":[{\"type\":\"text\",\"content\":\"You ...",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"c...",
+    "gen_ai.request.model": "mock-model-1",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.reasoning.output_tokens": "0",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.usage.cache_creation.input_tokens": "0",
+    "gen_ai.agent.id": "weather-agent",
+    "gen_ai.agent.name": "weather_agent",
+    "mastra.completion_start_time": "2026-12-10T22:53:00.951Z",
+    "gen_ai.response.finish_reasons": "[\"tool-calls\"]",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "agent_step weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "agent_step",
+    "mastra.span.type": "model_step",
+    "mastra.model_step.input": "[{\"role\":\"system\",\"content\":\"You are helpful\"},{\"role\":\"u...",
+    "mastra.model_step.output": "{\"text\":\"\",\"toolCalls\":[{\"toolCallId\":\"call_1\",\"toolName\"...",
+    "mastra.model_step.step_index": "0",
+    "mastra.model_step.is_continued": "true",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123",
+    "mastra.metadata.modelMetadata": "{\"modelId\":\"mock-model-1\",\"modelVersion\":\"v4\",\"modelProvi..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "processor_run Provider History Compat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "processor_run",
+    "mastra.span.type": "processor_run",
+    "mastra.processor_run.input": "{\"prompt\":[{\"role\":\"system\",\"content\":\"You are helpful\"},...",
+    "mastra.processor_run.output": "{\"shortCircuited\":false}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "processor_run Unsupported File Handler",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "processor_run",
+    "mastra.span.type": "processor_run",
+    "mastra.processor_run.input": "{\"prompt\":[{\"role\":\"system\",\"content\":\"You are helpful\"},...",
+    "mastra.processor_run.output": "{\"shortCircuited\":false}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "model_chunk weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "model_chunk",
+    "mastra.span.type": "model_chunk",
+    "mastra.model_chunk.output": "{\"text\":\"It is sunny in Paris.\"}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "chat mock-model-1",
+   "kind": "CLIENT",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "mastra.span.type": "model_inference",
+    "gen_ai.input.messages": "[{\"role\":\"system\",\"parts\":[{\"type\":\"text\",\"content\":\"You ...",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I...",
+    "gen_ai.request.model": "mock-model-1",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.reasoning.output_tokens": "0",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.usage.cache_creation.input_tokens": "0",
+    "gen_ai.agent.id": "weather-agent",
+    "gen_ai.agent.name": "weather_agent",
+    "mastra.completion_start_time": "2026-12-10T22:53:01.010Z",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "agent_step weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "agent_step",
+    "mastra.span.type": "model_step",
+    "mastra.model_step.input": "[{\"role\":\"system\",\"content\":\"You are helpful\"},{\"role\":\"u...",
+    "mastra.model_step.output": "{\"text\":\"It is sunny in Paris.\",\"toolCalls\":[]}",
+    "mastra.model_step.step_index": "1",
+    "mastra.model_step.is_continued": "false",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123",
+    "mastra.metadata.modelMetadata": "{\"modelId\":\"mock-model-1\",\"modelVersion\":\"v4\",\"modelProvi..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "model_generation mock-model-1",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "model_generation",
+    "mastra.span.type": "model_generation",
+    "mastra.model_generation.input": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are helpful\"...",
+    "mastra.model_generation.output": "{\"files\":[],\"reasoning\":[],\"sources\":[],\"text\":\"It is sun...",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "invoke_agent weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "invoke_agent",
+    "mastra.span.type": "agent_run",
+    "mastra.agent_run.input": "Weather in Paris?",
+    "mastra.agent_run.output": "{\"text\":\"It is sunny in Paris.\",\"files\":[]}",
+    "gen_ai.agent.id": "weather-agent",
+    "gen_ai.agent.name": "weather_agent",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.tool.definitions": "[{\"type\":\"function\",\"name\":\"get_weather\"}]",
+    "gen_ai.system_instructions": "[{\"type\":\"text\",\"content\":\"You are helpful\"}]",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "generic weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "generic",
+    "mastra.span.type": "generic",
+    "mastra.generic.output": "{\"toolCount\":1}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "processor_run Provider History Compat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "processor_run",
+    "mastra.span.type": "processor_run",
+    "mastra.processor_run.input": "{\"prompt\":[{\"role\":\"system\",\"content\":\"You are helpful\"},...",
+    "mastra.processor_run.output": "{\"shortCircuited\":false}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "processor_run Unsupported File Handler",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "processor_run",
+    "mastra.span.type": "processor_run",
+    "mastra.processor_run.input": "{\"prompt\":[{\"role\":\"system\",\"content\":\"You are helpful\"},...",
+    "mastra.processor_run.output": "{\"shortCircuited\":false}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "model_chunk weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "model_chunk",
+    "mastra.span.type": "model_chunk",
+    "mastra.model_chunk.output": "{\"toolName\":\"get_weather\",\"toolCallId\":\"call_1\",\"toolInpu...",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "execute_tool get_weather",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 2,
+    "message": "weather service down"
+   },
+   "attrs": {
+    "gen_ai.operation.name": "execute_tool",
+    "mastra.span.type": "tool_call",
+    "gen_ai.tool.call.arguments": "{\"city\":\"Paris\"}",
+    "gen_ai.tool.name": "get_weather",
+    "gen_ai.tool.call.id": "call_1",
+    "gen_ai.tool.description": "Get weather",
+    "gen_ai.tool.type": "tool",
+    "error.type": "unknown",
+    "error.message": "weather service down",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [
+    "exception"
+   ],
+   "eventAttrs": [
+    "exception.message",
+    "exception.stacktrace",
+    "exception.type"
+   ]
+  },
+  {
+   "name": "chat mock-model-1",
+   "kind": "CLIENT",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "mastra.span.type": "model_inference",
+    "gen_ai.input.messages": "[{\"role\":\"system\",\"parts\":[{\"type\":\"text\",\"content\":\"You ...",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"tool_call\",\"id\":\"c...",
+    "gen_ai.request.model": "mock-model-1",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.reasoning.output_tokens": "0",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.usage.cache_creation.input_tokens": "0",
+    "gen_ai.agent.id": "weather-agent",
+    "gen_ai.agent.name": "weather_agent",
+    "mastra.completion_start_time": "2026-12-10T22:53:01.633Z",
+    "gen_ai.response.finish_reasons": "[\"tool-calls\"]",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "agent_step weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "agent_step",
+    "mastra.span.type": "model_step",
+    "mastra.model_step.input": "[{\"role\":\"system\",\"content\":\"You are helpful\"},{\"role\":\"u...",
+    "mastra.model_step.output": "{\"text\":\"\",\"toolCalls\":[{\"toolCallId\":\"call_1\",\"toolName\"...",
+    "mastra.model_step.step_index": "0",
+    "mastra.model_step.is_continued": "true",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123",
+    "mastra.metadata.modelMetadata": "{\"modelId\":\"mock-model-1\",\"modelVersion\":\"v4\",\"modelProvi..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "processor_run Provider History Compat",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "processor_run",
+    "mastra.span.type": "processor_run",
+    "mastra.processor_run.input": "{\"prompt\":[{\"role\":\"system\",\"content\":\"You are helpful\"},...",
+    "mastra.processor_run.output": "{\"shortCircuited\":false}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "processor_run Unsupported File Handler",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "processor_run",
+    "mastra.span.type": "processor_run",
+    "mastra.processor_run.input": "{\"prompt\":[{\"role\":\"system\",\"content\":\"You are helpful\"},...",
+    "mastra.processor_run.output": "{\"shortCircuited\":false}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "model_chunk weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "model_chunk",
+    "mastra.span.type": "model_chunk",
+    "mastra.model_chunk.output": "{\"text\":\"It is sunny in Paris.\"}",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "chat mock-model-1",
+   "kind": "CLIENT",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "chat",
+    "mastra.span.type": "model_inference",
+    "gen_ai.input.messages": "[{\"role\":\"system\",\"parts\":[{\"type\":\"text\",\"content\":\"You ...",
+    "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"I...",
+    "gen_ai.request.model": "mock-model-1",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.usage.input_tokens": "11",
+    "gen_ai.usage.output_tokens": "7",
+    "gen_ai.usage.reasoning.output_tokens": "0",
+    "gen_ai.usage.cache_read.input_tokens": "3",
+    "gen_ai.usage.cache_creation.input_tokens": "0",
+    "gen_ai.agent.id": "weather-agent",
+    "gen_ai.agent.name": "weather_agent",
+    "mastra.completion_start_time": "2026-12-10T22:53:01.660Z",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "agent_step weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "agent_step",
+    "mastra.span.type": "model_step",
+    "mastra.model_step.input": "[{\"role\":\"system\",\"content\":\"You are helpful\"},{\"role\":\"u...",
+    "mastra.model_step.output": "{\"text\":\"It is sunny in Paris.\",\"toolCalls\":[]}",
+    "mastra.model_step.step_index": "1",
+    "mastra.model_step.is_continued": "false",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123",
+    "mastra.metadata.modelMetadata": "{\"modelId\":\"mock-model-1\",\"modelVersion\":\"v4\",\"modelProvi..."
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "model_generation mock-model-1",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "model_generation",
+    "mastra.span.type": "model_generation",
+    "mastra.model_generation.input": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are helpful\"...",
+    "mastra.model_generation.output": "{\"files\":[],\"reasoning\":[],\"sources\":[],\"text\":\"It is sun...",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  },
+  {
+   "name": "invoke_agent weather_agent",
+   "kind": "INTERNAL",
+   "status": {
+    "code": 1
+   },
+   "attrs": {
+    "gen_ai.operation.name": "invoke_agent",
+    "mastra.span.type": "agent_run",
+    "mastra.agent_run.input": "Weather in Paris?",
+    "mastra.agent_run.output": "{\"text\":\"It is sunny in Paris.\",\"files\":[]}",
+    "gen_ai.agent.id": "weather-agent",
+    "gen_ai.agent.name": "weather_agent",
+    "gen_ai.provider.name": "mock-provider",
+    "gen_ai.tool.definitions": "[{\"type\":\"function\",\"name\":\"get_weather\"}]",
+    "gen_ai.system_instructions": "[{\"type\":\"text\",\"content\":\"You are helpful\"}]",
+    "gen_ai.conversation.id": "thread-42",
+    "mastra.metadata.runId": "run-1",
+    "mastra.metadata.threadId": "thread-42",
+    "mastra.metadata.sessionId": "sess-123"
+   },
+   "events": [],
+   "eventAttrs": []
+  }
+ ]
+}
