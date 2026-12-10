@@ -152,7 +152,112 @@ The printed lines refer to your token through `FOXTRAIL_TOKEN` (or a secret); th
 - **`this Python can't import foxtrail_trail`.** `foxtrail-trail run` started a Python that doesn't have the package. Install it in the environment your program runs in.
 - **Commits made by a person show up on an agent's run.** The package reads the checkout's current commit. If a person commits in the same checkout while an agent runs, that commit is reported too. Give agents their own checkout or worktree.
 
-<!-- TypeScript section: added with the TypeScript package. -->
+## TypeScript
+
+Node.js 18 or later.
+
+```
+npm install foxtrail-agent-trail
+```
+
+Start it once, at the top of your program:
+
+```ts
+import { start } from "foxtrail-agent-trail";
+
+await start();
+```
+
+That's all. Run your agent as usual and its runs appear in Foxtrail. In CommonJS, `require("foxtrail-agent-trail").start()` works the same way; awaiting it is optional.
+
+Or, with no code change, load it when Node starts:
+
+```
+node --import foxtrail-agent-trail/register agent.js
+```
+
+(`node --require foxtrail-agent-trail/register agent.js` on Node versions before 18.19 and 20.6.) Or run your program through the wrapper:
+
+```
+npx foxtrail-trail run node agent.js
+```
+
+The wrapper works with `node`, `npx`, `npm`, `pnpm`, `yarn`, `tsx` and `ts-node`, for example `foxtrail-trail run npm start`. It installs the same `foxtrail-trail` command as the Python package, so `check`, `env` and `run claude` work the same way (see [Check the setup](#check-the-setup) and [Claude Code and `claude -p`](#claude-code-and-claude--p)).
+
+### Name the agent and step (optional)
+
+```ts
+await start({ agent: "release-notes", step: "docs" });
+```
+
+or `FOXTRAIL_AGENT=release-notes` and `FOXTRAIL_STEP=docs`.
+
+### Settings
+
+Options to `start()` win over environment variables. They are the same as for Python, with `repoPath` for `FOXTRAIL_REPO_PATH`, plus `serviceName` (the service name shown in Foxtrail, otherwise `OTEL_SERVICE_NAME`, the agent's name or the script's name), `disabled` and `debug`.
+
+Without `FOXTRAIL_URL` and `FOXTRAIL_TOKEN`, `start()` prints one warning and does nothing else. `start()` never throws or rejects, and calling it again only updates `agent`, `step` and `autonomous`.
+
+### Frameworks
+
+| Framework | What you do |
+| --- | --- |
+| Claude Agent SDK | Import `query` from `foxtrail-agent-trail/claude` instead of `@anthropic-ai/claude-agent-sdk` (see below). |
+| Strands Agents (also on AgentCore) | Nothing more. |
+| Vercel AI SDK 7 | Install `@ai-sdk/otel`. `start()` registers it, so every call is traced. |
+| Vercel AI SDK 4 to 6 | Add `experimental_telemetry: { isEnabled: true }` to each `generateText` or `streamText` call. |
+| LangChain, LangGraph | Install `@arizeai/openinference-instrumentation-langchain`. `start()` switches it on; call it before the first agent run. |
+| OpenAI Agents SDK | Install `@arizeai/openinference-instrumentation-openai-agents`. `start()` adds it next to OpenAI's own tracing. |
+| Mastra | Add the OpenTelemetry bridge to your Mastra config: `observability: new Observability({ configs: { default: { serviceName: "orders", bridge: new OtelBridge() } } })`. |
+| Anything that emits OpenTelemetry GenAI, OpenInference or OpenLLMetry spans | Nothing more. |
+
+[Frameworks](docs/frameworks.md#typescript) says what the package switches on for each one, and the [examples](examples/typescript) show each in a few lines.
+
+### If you already use OpenTelemetry
+
+Your exporters, sampling and `OTEL_*` settings stay as they are, and they keep receiving everything they received before.
+
+OpenTelemetry JS 2.x and 3.x (and tracers built on them, such as ADOT and Datadog's) don't let a package join a tracer provider after it is built. Add Foxtrail's processor to the list where you build yours:
+
+```ts
+import { foxtrailSpanProcessor } from "foxtrail-agent-trail";
+
+const provider = new NodeTracerProvider({
+  spanProcessors: [yourProcessor, foxtrailSpanProcessor()],
+});
+```
+
+`foxtrailSpanProcessor()` takes the same options as `start()`. With OpenTelemetry JS 1.x, `start()` alone adds Foxtrail to your provider.
+
+If the register entry or the wrapper loads before your own setup, your provider, context manager and propagator still take over as usual.
+
+### Exiting and short-lived functions
+
+The package sends what is left when the program ends on its own, or on `SIGTERM` or `SIGINT`. `process.exit()` stops Node at once, so send first:
+
+```ts
+import { shutdown } from "foxtrail-agent-trail";
+
+await shutdown();
+process.exit(0);
+```
+
+In a function that is frozen between calls (AWS Lambda, Cloud Functions), call `await flush()` at the end of each call.
+
+### Claude Agent SDK
+
+```ts
+import { query } from "foxtrail-agent-trail/claude";
+```
+
+It is the SDK's own `query()`, and everything else in the SDK is re-exported unchanged. It also switches on Claude Code's telemetry for the session (in `options.env` when you pass one; your values win) and reports the commits the session makes in `options.cwd`.
+
+### Troubleshooting
+
+- **Nothing arrives.** Run `npx foxtrail-trail check` in the same environment. Then run your agent with `FOXTRAIL_DEBUG=1` to see each batch and any error.
+- **Your program builds its own tracer provider and nothing arrives.** Add `foxtrailSpanProcessor()` to it, as above. With `FOXTRAIL_DEBUG=1` the package says when this is needed.
+- **The last runs are missing after `process.exit()`.** Call `await shutdown()` before it.
+- **npm prints `ERESOLVE overriding peer dependency` with OpenTelemetry JS 3.x.** The package keeps its own copy of the OpenTelemetry 2.x SDK it uses, and works with `@opentelemetry/api` 1.10. The warning is harmless.
 
 ## Security
 

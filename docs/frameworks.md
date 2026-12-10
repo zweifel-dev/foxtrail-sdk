@@ -25,4 +25,25 @@ Notes from the checks:
 - **Tokens.** Strands, Microsoft Agent Framework and Pydantic AI repeat the run's token totals on the agent span. Foxtrail counts tokens on model calls only, so nothing is counted twice.
 - **The framework is imported but not used.** The OpenAI Agents and Pydantic AI switches run when your program imports the framework, so `start()` never imports a framework your program doesn't use.
 
-<!-- TypeScript rows: added with the TypeScript package, under a "## TypeScript" heading. -->
+## TypeScript
+
+| Framework (version checked) | What it emits | What the package does | What you do | Example |
+| --- | --- | --- | --- | --- |
+| Claude Agent SDK (0.3.341) | Log events from the Claude Code process it starts, off until switched on | `query` from `foxtrail-agent-trail/claude` is the SDK's own `query()`. It switches Claude Code's telemetry on for that process (in `options.env` when you pass one; your values win), watches the session's checkout and sends a `foxtrail.refs` record when its commit or branch changes and when the session ends. Every other method (`interrupt()`, `setModel()`, ...) is the SDK's | Import `query` from `foxtrail-agent-trail/claude` | [claude-agent-sdk.ts](../examples/typescript/claude-agent-sdk.ts) |
+| Strands Agents (1.28.0), also on Bedrock AgentCore | GenAI spans (`invoke_agent`, `chat`, `execute_tool`) through the global tracer provider | Nothing framework-specific: providing the tracer provider is enough | Nothing | [strands.ts](../examples/typescript/strands.ts) |
+| Vercel AI SDK 7 (`ai` 7.1.4, `@ai-sdk/otel` 1.0.195) | Nothing until an OpenTelemetry integration is registered | Registers `@ai-sdk/otel`'s integration once, unless one is registered already, so every `generateText` and `streamText` call is traced. A call with `telemetry: { isEnabled: false }` stays untraced | Install `@ai-sdk/otel` | [ai-sdk.ts](../examples/typescript/ai-sdk.ts) |
+| Vercel AI SDK 4 to 6 | Spans for calls with `experimental_telemetry: { isEnabled: true }` | Provides the tracer provider | Add `experimental_telemetry: { isEnabled: true }` to each call | |
+| LangChain.js, LangGraph.js (`@langchain/langgraph` 1.7.8, OpenInference LangChain 4.2.6) | Nothing in OpenTelemetry on their own | Switches on the OpenInference LangChain instrumentation, unless it is on already | Install `@arizeai/openinference-instrumentation-langchain`; call `start()` before the first agent run | [langgraph.ts](../examples/typescript/langgraph.ts) |
+| OpenAI Agents SDK (`@openai/agents` 0.23.2, OpenInference 0.4.4) | Its own traces, to OpenAI | Adds the OpenInference bridge as an extra trace processor, so the OpenAI dashboard keeps working. Skipped if it is on already | Install `@arizeai/openinference-instrumentation-openai-agents` | [openai-agents.ts](../examples/typescript/openai-agents.ts) |
+| OpenAI Agents SDK with the OpenTelemetry contrib instrumentation (`@opentelemetry/instrumentation-openai-agents` 0.3.1) | GenAI spans for agents and tools, with no model or token fields | Nothing framework-specific. It needs OpenTelemetry JS 3.x, so add `foxtrailSpanProcessor()` to your provider | Add `foxtrailSpanProcessor()` | |
+| Mastra (`@mastra/core` 1.89.0, `@mastra/otel-bridge` 1.6.5) | GenAI spans, only through its OpenTelemetry bridge | Provides the tracer provider the bridge uses | Add `bridge: new OtelBridge()` to the `observability` block of your Mastra config | [mastra.ts](../examples/typescript/mastra.ts) |
+| Anything following the OpenTelemetry GenAI, OpenInference or OpenLLMetry conventions | Their spans | Provides the tracer provider | Nothing | |
+| A program on OpenTelemetry JS 1.x | | Adds Foxtrail to your tracer provider; your exporters and settings stay as they are | Nothing | |
+| A program on OpenTelemetry JS 2.x or 3.x (also ADOT, Datadog) | | Can't join a provider that is already built | Add `foxtrailSpanProcessor()` to the `spanProcessors` of your provider | [existing-provider.ts](../examples/typescript/existing-provider.ts) |
+
+Notes from the checks:
+
+- **Failed tools.** Every framework marks a failed tool call as failed. For Strands, the AI SDK and Mastra the package takes the error's class name from the recorded exception (never the message). OpenInference (LangChain and OpenAI Agents) records no exception type, so those failed tools show as failed with no class name.
+- **Tokens.** Strands and the AI SDK repeat the run's token totals on the agent span. Foxtrail counts tokens on model calls only, so nothing is counted twice. The OpenTelemetry contrib OpenAI Agents instrumentation records no tokens or model; use the OpenInference bridge for those.
+- **The framework is installed but not used.** The switches load a framework only when it is installed in your project, and do nothing when it isn't.
+- **Load order.** All the frameworks checked look their tracer up through the global OpenTelemetry API, so `start()` can run after your imports. The OpenTelemetry contrib OpenAI Agents instrumentation is the exception: it must be enabled before `@openai/agents` is loaded.
