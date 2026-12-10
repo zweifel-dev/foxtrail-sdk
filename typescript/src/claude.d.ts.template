@@ -1,0 +1,3 @@
+/** The Claude Agent SDK with Foxtrail on: same exports, `query` wrapped. */
+export * from "@anthropic-ai/claude-agent-sdk";
+export declare const query: typeof import("@anthropic-ai/claude-agent-sdk").query;
