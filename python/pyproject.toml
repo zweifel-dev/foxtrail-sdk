@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "foxtrail-agent-trail"
+dynamic = ["version"]
+description = "Send AI agent runs to Foxtrail: OpenTelemetry with Foxtrail's defaults, structural fields only."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Zweifel Tech LLC" }]
+keywords = ["opentelemetry", "agents", "llm", "telemetry", "foxtrail", "claude", "langgraph", "strands"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Monitoring",
+    "Typing :: Typed",
+]
+dependencies = [
+    "opentelemetry-api>=1.25",
+    "opentelemetry-sdk>=1.25",
+    "opentelemetry-exporter-otlp-proto-http>=1.25",
+]
+
+[project.optional-dependencies]
+openai-agents = ["openinference-instrumentation-openai-agents>=1.0"]
+langchain = ["langsmith[otel]>=0.4"]
+all = [
+    "openinference-instrumentation-openai-agents>=1.0",
+    "langsmith[otel]>=0.4",
+]
+test = ["pytest>=7", "opentelemetry-proto>=1.25"]
+
+[project.scripts]
+foxtrail-trail = "foxtrail_trail.cli:main"
+
+[tool.hatch.version]
+path = "src/foxtrail_trail/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/foxtrail_trail"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/foxtrail_trail", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: runs a real agent framework from a survey virtualenv (skipped when it is missing)",
+]

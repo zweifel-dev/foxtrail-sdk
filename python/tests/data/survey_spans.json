@@ -1,0 +1,4636 @@
+{
+ "agent_framework": [
+  {
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "scripted",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "Unknown"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "chat scripted-model-1",
+   "run": "maf",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "agent_framework.function.invocation.duration": 0.0007235719999698631,
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "function"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "maf",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "scripted",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "Unknown"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "chat scripted-model-1",
+   "run": "maf",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.id": "30ad4683-1391-4a99-a3d9-8edac3cf6928",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "microsoft.agent_framework",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_creation.input_tokens": 4,
+    "gen_ai.usage.cache_read.input_tokens": 6,
+    "gen_ai.usage.input_tokens": 22,
+    "gen_ai.usage.output_tokens": 14
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "maf",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "scripted",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "Unknown"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "chat scripted-model-1",
+   "run": "maf",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "agent_framework.function.invocation.duration": 0.0003868390000434374,
+    "error.type": "RuntimeError",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "function"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "maf",
+   "status": "ERROR",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "scripted",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "Unknown"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "chat scripted-model-1",
+   "run": "maf",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.id": "30ad4683-1391-4a99-a3d9-8edac3cf6928",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "microsoft.agent_framework",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_creation.input_tokens": 4,
+    "gen_ai.usage.cache_read.input_tokens": 6,
+    "gen_ai.usage.input_tokens": 22,
+    "gen_ai.usage.output_tokens": 14
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "maf",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "scripted",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "Unknown"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "chat scripted-model-1",
+   "run": "maf_sensitive",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "agent_framework.function.invocation.duration": 0.0007345299999315102,
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.call.result": "CONTENT gen_ai.tool.call.result",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "function"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "maf_sensitive",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "scripted",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "Unknown"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "chat scripted-model-1",
+   "run": "maf_sensitive",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.id": "f2ade7d6-a4d9-4652-9774-e26328eefadd",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "microsoft.agent_framework",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_creation.input_tokens": 4,
+    "gen_ai.usage.cache_read.input_tokens": 6,
+    "gen_ai.usage.input_tokens": 22,
+    "gen_ai.usage.output_tokens": 14
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "maf_sensitive",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "scripted",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "Unknown"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "chat scripted-model-1",
+   "run": "maf_sensitive",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "agent_framework.function.invocation.duration": 0.00044157399997857283,
+    "error.type": "RuntimeError",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "function"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "maf_sensitive",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "scripted",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "Unknown"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "chat scripted-model-1",
+   "run": "maf_sensitive",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.id": "f2ade7d6-a4d9-4652-9774-e26328eefadd",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "microsoft.agent_framework",
+    "gen_ai.request.choice.count": 1,
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": "[\"stop\"]",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_creation.input_tokens": 4,
+    "gen_ai.usage.cache_read.input_tokens": 6,
+    "gen_ai.usage.input_tokens": 22,
+    "gen_ai.usage.output_tokens": 14
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "maf_sensitive",
+   "status": "UNSET",
+   "status_desc": null
+  }
+ ],
+ "google_adk": [
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "419c4f55-bd47-4b62-bae4-8c4b47697c91",
+    "gcp.vertex.agent.invocation_id": "e-02d2e11e-3bfe-4080-a38a-deceaece7ca0",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.operation.name": "generate_content",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generate_content scripted-model-1",
+   "run": "adk",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "b359891e-6114-4442-8948-17a815b1f397",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "FunctionTool"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "adk",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "64bcaec5-947e-4f11-beb8-3aa52054c2b9",
+    "gcp.vertex.agent.invocation_id": "e-02d2e11e-3bfe-4080-a38a-deceaece7ca0",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.operation.name": "generate_content",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generate_content scripted-model-1",
+   "run": "adk",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.operation.name": "invoke_agent"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "adk",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.invocation_id": "e-02d2e11e-3bfe-4080-a38a-deceaece7ca0",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.operation.name": "invoke_workflow",
+    "gen_ai.workflow.name": "orders_agent"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invoke_workflow orders_agent",
+   "run": "adk",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "a244dd4b-ebad-47ad-9a78-0895a413dd5e",
+    "gcp.vertex.agent.invocation_id": "e-ccb67480-b324-4ef4-8264-157d0e045bea",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-456",
+    "gen_ai.operation.name": "generate_content",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generate_content scripted-model-1",
+   "run": "adk",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "error.type": "RuntimeError",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.id": "<not specified>",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "FunctionTool"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    },
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "adk",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "error.type": "RuntimeError",
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-456",
+    "gen_ai.operation.name": "invoke_agent"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "adk",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "error.type": "RuntimeError",
+    "gcp.vertex.agent.invocation_id": "e-ccb67480-b324-4ef4-8264-157d0e045bea",
+    "gen_ai.conversation.id": "sess-456",
+    "gen_ai.operation.name": "invoke_workflow",
+    "gen_ai.workflow.name": "orders_agent"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invoke_workflow orders_agent",
+   "run": "adk",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "6aa384fe-20e7-4279-975a-a23f3534ebe9",
+    "gcp.vertex.agent.invocation_id": "e-ecc8cf26-78c9-4016-a02c-940c350f313c",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "generate_content",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generate_content scripted-model-1",
+   "run": "adk_content",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "f7bc7a25-6d1f-47d9-84ac-14a9e7d768d3",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.call.result": "CONTENT gen_ai.tool.call.result",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "FunctionTool"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "adk_content",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "ad87107a-1ef4-49d0-88d4-c1741b05015d",
+    "gcp.vertex.agent.invocation_id": "e-ecc8cf26-78c9-4016-a02c-940c350f313c",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "generate_content",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generate_content scripted-model-1",
+   "run": "adk_content",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.operation.name": "invoke_agent"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "adk_content",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.invocation_id": "e-ecc8cf26-78c9-4016-a02c-940c350f313c",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.operation.name": "invoke_workflow",
+    "gen_ai.workflow.name": "orders_agent"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invoke_workflow orders_agent",
+   "run": "adk_content",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "25e48459-1b85-42a9-a6e2-3b80883c9eeb",
+    "gcp.vertex.agent.invocation_id": "e-bf72b5d9-ebac-4289-b1ea-2a9935c72198",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-456",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "generate_content",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generate_content scripted-model-1",
+   "run": "adk_content",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "error.type": "RuntimeError",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.id": "<not specified>",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "FunctionTool"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    },
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "adk_content",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "error.type": "RuntimeError",
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-456",
+    "gen_ai.operation.name": "invoke_agent"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "adk_content",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "error.type": "RuntimeError",
+    "gcp.vertex.agent.invocation_id": "e-bf72b5d9-ebac-4289-b1ea-2a9935c72198",
+    "gen_ai.conversation.id": "sess-456",
+    "gen_ai.operation.name": "invoke_workflow",
+    "gen_ai.workflow.name": "orders_agent"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invoke_workflow orders_agent",
+   "run": "adk_content",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "fbd27080-b93d-4d5e-99cf-30c600d0ed09",
+    "gcp.vertex.agent.invocation_id": "e-a6135ce2-b1fe-45b3-8e08-8de0b47937c5",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.operation.name": "generate_content",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.system": "gemini",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generate_content scripted-model-1",
+   "run": "adk_legacy",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "263b737b-f21a-4adb-93eb-caea8b6e75d7",
+    "gcp.vertex.agent.llm_request": "CONTENT gcp.vertex.agent.llm_request",
+    "gcp.vertex.agent.llm_response": "CONTENT gcp.vertex.agent.llm_response",
+    "gcp.vertex.agent.tool_call_args": "CONTENT gcp.vertex.agent.tool_call_args",
+    "gcp.vertex.agent.tool_response": "CONTENT gcp.vertex.agent.tool_response",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "FunctionTool"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "adk_legacy",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "fbd27080-b93d-4d5e-99cf-30c600d0ed09",
+    "gcp.vertex.agent.invocation_id": "e-a6135ce2-b1fe-45b3-8e08-8de0b47937c5",
+    "gcp.vertex.agent.llm_request": "CONTENT gcp.vertex.agent.llm_request",
+    "gcp.vertex.agent.llm_response": "CONTENT gcp.vertex.agent.llm_response",
+    "gcp.vertex.agent.session_id": "sess-123",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.system": "gcp.vertex.agent",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "call_llm",
+   "run": "adk_legacy",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "264fc80c-8ed5-4d49-8870-808ffd9af8d8",
+    "gcp.vertex.agent.invocation_id": "e-a6135ce2-b1fe-45b3-8e08-8de0b47937c5",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.operation.name": "generate_content",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.system": "gemini",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generate_content scripted-model-1",
+   "run": "adk_legacy",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "264fc80c-8ed5-4d49-8870-808ffd9af8d8",
+    "gcp.vertex.agent.invocation_id": "e-a6135ce2-b1fe-45b3-8e08-8de0b47937c5",
+    "gcp.vertex.agent.llm_request": "CONTENT gcp.vertex.agent.llm_request",
+    "gcp.vertex.agent.llm_response": "CONTENT gcp.vertex.agent.llm_response",
+    "gcp.vertex.agent.session_id": "sess-123",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.system": "gcp.vertex.agent",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "call_llm",
+   "run": "adk_legacy",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-123",
+    "gen_ai.operation.name": "invoke_agent"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "adk_legacy",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {},
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invocation",
+   "run": "adk_legacy",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "78acc778-3eb8-4372-b908-f923400c901e",
+    "gcp.vertex.agent.invocation_id": "e-fc4654f2-733d-45be-9a0f-a4ef906bdc2f",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-456",
+    "gen_ai.operation.name": "generate_content",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.system": "gemini",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generate_content scripted-model-1",
+   "run": "adk_legacy",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "error.type": "RuntimeError",
+    "gcp.vertex.agent.llm_request": "CONTENT gcp.vertex.agent.llm_request",
+    "gcp.vertex.agent.llm_response": "CONTENT gcp.vertex.agent.llm_response",
+    "gcp.vertex.agent.tool_call_args": "CONTENT gcp.vertex.agent.tool_call_args",
+    "gcp.vertex.agent.tool_response": "CONTENT gcp.vertex.agent.tool_response",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.id": "<not specified>",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "FunctionTool"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    },
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "adk_legacy",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "gcp.vertex.agent.event_id": "78acc778-3eb8-4372-b908-f923400c901e",
+    "gcp.vertex.agent.invocation_id": "e-fc4654f2-733d-45be-9a0f-a4ef906bdc2f",
+    "gcp.vertex.agent.llm_request": "CONTENT gcp.vertex.agent.llm_request",
+    "gcp.vertex.agent.llm_response": "CONTENT gcp.vertex.agent.llm_response",
+    "gcp.vertex.agent.session_id": "sess-456",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "scripted-model-1-001",
+    "gen_ai.system": "gcp.vertex.agent",
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 8,
+    "gen_ai.usage.reasoning.output_tokens": 1
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "call_llm",
+   "run": "adk_legacy",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "error.type": "RuntimeError",
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "sess-456",
+    "gen_ai.operation.name": "invoke_agent"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "adk_legacy",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "error.type": "RuntimeError"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invocation",
+   "run": "adk_legacy",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  }
+ ],
+ "langchain": [
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.ls_integration": "langchain_create_agent",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.trace.name": "orders_agent",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_agent",
+   "run": "langchain",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "model:4c060d8b-cb96-ebd6-00e8-e06fddba10e9",
+    "langsmith.metadata.langgraph_node": "model",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"model\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:model\"]",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.ls_integration": "langchain_create_agent",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "graph:step:1",
+    "langsmith.trace.name": "model",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "model",
+   "run": "langchain",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.serialized.name": "ScriptedChat",
+    "gen_ai.system": "langchain",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.total_tokens": 18,
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata._type": "scripted",
+    "langsmith.metadata.checkpoint_ns": "model:4c060d8b-cb96-ebd6-00e8-e06fddba10e9",
+    "langsmith.metadata.langgraph_checkpoint_ns": "model:4c060d8b-cb96-ebd6-00e8-e06fddba10e9",
+    "langsmith.metadata.langgraph_node": "model",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"model\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:model\"]",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.lc_versions": "{\"langchain-core\":\"1.9.4\",\"langchain\":\"1.6.0\"}",
+    "langsmith.metadata.ls_integration": "langchain_chat_model",
+    "langsmith.metadata.ls_model_name": "scripted-model-1",
+    "langsmith.metadata.ls_model_type": "chat",
+    "langsmith.metadata.ls_provider": "scripted",
+    "langsmith.metadata.model_name": "scripted-model-1",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.metadata.usage_metadata": "{\"input_tokens\":11,\"output_tokens\":7,\"total_tokens\":18,\"input_token_details\":{\"cache_creation\":2,\"cache_read\":3}}",
+    "langsmith.span.kind": "llm",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "ScriptedChat",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "ScriptedChat",
+   "run": "langchain",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "tools:c0366739-13b5-7e32-08b8-091234baa631",
+    "langsmith.metadata.langgraph_node": "tools",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_push\",0,false]",
+    "langsmith.metadata.langgraph_step": 2,
+    "langsmith.metadata.langgraph_triggers": "[\"__pregel_push\"]",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.ls_integration": "langchain_create_agent",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "graph:step:2",
+    "langsmith.trace.name": "tools",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "tools",
+   "run": "langchain",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.name": "lookup_order",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.checkpoint_ns": "tools:c0366739-13b5-7e32-08b8-091234baa631",
+    "langsmith.metadata.langgraph_checkpoint_ns": "tools:c0366739-13b5-7e32-08b8-091234baa631",
+    "langsmith.metadata.langgraph_node": "tools",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_push\",0,false]",
+    "langsmith.metadata.langgraph_step": 2,
+    "langsmith.metadata.langgraph_triggers": "[\"__pregel_push\"]",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.ls_integration": "langchain_create_agent",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "tool",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "lookup_order",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "lookup_order",
+   "run": "langchain",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "model:ae0705ad-a10c-8133-c8d2-391ebccce83b",
+    "langsmith.metadata.langgraph_node": "model",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"model\"]",
+    "langsmith.metadata.langgraph_step": 3,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:model\"]",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.ls_integration": "langchain_create_agent",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "graph:step:3",
+    "langsmith.trace.name": "model",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "model",
+   "run": "langchain",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.serialized.name": "ScriptedChat",
+    "gen_ai.system": "langchain",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.total_tokens": 18,
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata._type": "scripted",
+    "langsmith.metadata.checkpoint_ns": "model:ae0705ad-a10c-8133-c8d2-391ebccce83b",
+    "langsmith.metadata.langgraph_checkpoint_ns": "model:ae0705ad-a10c-8133-c8d2-391ebccce83b",
+    "langsmith.metadata.langgraph_node": "model",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"model\"]",
+    "langsmith.metadata.langgraph_step": 3,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:model\"]",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.lc_versions": "{\"langchain-core\":\"1.9.4\",\"langchain\":\"1.6.0\"}",
+    "langsmith.metadata.ls_integration": "langchain_chat_model",
+    "langsmith.metadata.ls_model_name": "scripted-model-1",
+    "langsmith.metadata.ls_model_type": "chat",
+    "langsmith.metadata.ls_provider": "scripted",
+    "langsmith.metadata.model_name": "scripted-model-1",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.metadata.usage_metadata": "{\"input_tokens\":11,\"output_tokens\":7,\"total_tokens\":18,\"input_token_details\":{\"cache_creation\":2,\"cache_read\":3}}",
+    "langsmith.span.kind": "llm",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "ScriptedChat",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "ScriptedChat",
+   "run": "langchain",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.ls_integration": "langchain_create_agent",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.trace.name": "orders_agent",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "Exception"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "orders_agent",
+   "run": "langchain",
+   "status": "ERROR",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "model:c97002aa-37f3-bef6-099f-1683c710ee65",
+    "langsmith.metadata.langgraph_node": "model",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"model\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:model\"]",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.ls_integration": "langchain_create_agent",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "graph:step:1",
+    "langsmith.trace.name": "model",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "model",
+   "run": "langchain",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.serialized.name": "ScriptedChat",
+    "gen_ai.system": "langchain",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.total_tokens": 18,
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata._type": "scripted",
+    "langsmith.metadata.checkpoint_ns": "model:c97002aa-37f3-bef6-099f-1683c710ee65",
+    "langsmith.metadata.langgraph_checkpoint_ns": "model:c97002aa-37f3-bef6-099f-1683c710ee65",
+    "langsmith.metadata.langgraph_node": "model",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"model\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:model\"]",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.lc_versions": "{\"langchain-core\":\"1.9.4\",\"langchain\":\"1.6.0\"}",
+    "langsmith.metadata.ls_integration": "langchain_chat_model",
+    "langsmith.metadata.ls_model_name": "scripted-model-1",
+    "langsmith.metadata.ls_model_type": "chat",
+    "langsmith.metadata.ls_provider": "scripted",
+    "langsmith.metadata.model_name": "scripted-model-1",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.metadata.usage_metadata": "{\"input_tokens\":11,\"output_tokens\":7,\"total_tokens\":18,\"input_token_details\":{\"cache_creation\":2,\"cache_read\":3}}",
+    "langsmith.span.kind": "llm",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "ScriptedChat",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "ScriptedChat",
+   "run": "langchain",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "tools:ac4e98c4-3f1e-c27e-c83e-2788da28a9e4",
+    "langsmith.metadata.langgraph_node": "tools",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_push\",0,false]",
+    "langsmith.metadata.langgraph_step": 2,
+    "langsmith.metadata.langgraph_triggers": "[\"__pregel_push\"]",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.ls_integration": "langchain_create_agent",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "graph:step:2",
+    "langsmith.trace.name": "tools",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "Exception"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "tools",
+   "run": "langchain",
+   "status": "ERROR",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.name": "lookup_order",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.checkpoint_ns": "tools:ac4e98c4-3f1e-c27e-c83e-2788da28a9e4",
+    "langsmith.metadata.langgraph_checkpoint_ns": "tools:ac4e98c4-3f1e-c27e-c83e-2788da28a9e4",
+    "langsmith.metadata.langgraph_node": "tools",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_push\",0,false]",
+    "langsmith.metadata.langgraph_step": 2,
+    "langsmith.metadata.langgraph_triggers": "[\"__pregel_push\"]",
+    "langsmith.metadata.lc_agent_name": "orders_agent",
+    "langsmith.metadata.ls_integration": "langchain_create_agent",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "tool",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "lookup_order",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "Exception"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "lookup_order",
+   "run": "langchain",
+   "status": "ERROR",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.trace.name": "orders_agent",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_agent",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:59a25fb9-3bff-4e91-ffe8-1813a174037f",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "graph:step:1",
+    "langsmith.trace.name": "agent",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "agent",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:59a25fb9-3bff-4e91-ffe8-1813a174037f",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "call_model",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "call_model",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.total_tokens": 18,
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.checkpoint_ns": "agent:59a25fb9-3bff-4e91-ffe8-1813a174037f",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:59a25fb9-3bff-4e91-ffe8-1813a174037f",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "RunnableSequence",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "RunnableSequence",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.checkpoint_ns": "agent:59a25fb9-3bff-4e91-ffe8-1813a174037f",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:59a25fb9-3bff-4e91-ffe8-1813a174037f",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "Prompt",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "Prompt",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.serialized.name": "ScriptedChat",
+    "gen_ai.system": "langchain",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.total_tokens": 18,
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata._type": "scripted",
+    "langsmith.metadata.checkpoint_ns": "agent:59a25fb9-3bff-4e91-ffe8-1813a174037f",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:59a25fb9-3bff-4e91-ffe8-1813a174037f",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.lc_versions": "{\"langchain-core\":\"1.9.4\",\"langchain\":\"1.6.0\"}",
+    "langsmith.metadata.ls_integration": "langchain_chat_model",
+    "langsmith.metadata.ls_model_name": "scripted-model-1",
+    "langsmith.metadata.ls_model_type": "chat",
+    "langsmith.metadata.ls_provider": "scripted",
+    "langsmith.metadata.model_name": "scripted-model-1",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.metadata.usage_metadata": "{\"input_tokens\":11,\"output_tokens\":7,\"total_tokens\":18,\"input_token_details\":{\"cache_creation\":2,\"cache_read\":3}}",
+    "langsmith.span.kind": "llm",
+    "langsmith.span.tags": "seq:step:2",
+    "langsmith.trace.name": "ScriptedChat",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "ScriptedChat",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:59a25fb9-3bff-4e91-ffe8-1813a174037f",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:3",
+    "langsmith.trace.name": "should_continue",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "should_continue",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "tools:a3a452f1-78c9-2e2e-59f3-c03c372198b1",
+    "langsmith.metadata.langgraph_node": "tools",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_push\",0,false]",
+    "langsmith.metadata.langgraph_step": 2,
+    "langsmith.metadata.langgraph_triggers": "[\"__pregel_push\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "graph:step:2",
+    "langsmith.trace.name": "tools",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "tools",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.name": "lookup_order",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.checkpoint_ns": "tools:a3a452f1-78c9-2e2e-59f3-c03c372198b1",
+    "langsmith.metadata.langgraph_checkpoint_ns": "tools:a3a452f1-78c9-2e2e-59f3-c03c372198b1",
+    "langsmith.metadata.langgraph_node": "tools",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_push\",0,false]",
+    "langsmith.metadata.langgraph_step": 2,
+    "langsmith.metadata.langgraph_triggers": "[\"__pregel_push\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "tool",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "lookup_order",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "lookup_order",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:b5a42cad-5b6f-2c7d-20f5-45f6f885db5c",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 3,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "graph:step:3",
+    "langsmith.trace.name": "agent",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "agent",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:b5a42cad-5b6f-2c7d-20f5-45f6f885db5c",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 3,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "call_model",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "call_model",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.total_tokens": 18,
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.checkpoint_ns": "agent:b5a42cad-5b6f-2c7d-20f5-45f6f885db5c",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:b5a42cad-5b6f-2c7d-20f5-45f6f885db5c",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 3,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "RunnableSequence",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "RunnableSequence",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.checkpoint_ns": "agent:b5a42cad-5b6f-2c7d-20f5-45f6f885db5c",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:b5a42cad-5b6f-2c7d-20f5-45f6f885db5c",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 3,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "Prompt",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "Prompt",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.serialized.name": "ScriptedChat",
+    "gen_ai.system": "langchain",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.total_tokens": 18,
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata._type": "scripted",
+    "langsmith.metadata.checkpoint_ns": "agent:b5a42cad-5b6f-2c7d-20f5-45f6f885db5c",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:b5a42cad-5b6f-2c7d-20f5-45f6f885db5c",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 3,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.lc_versions": "{\"langchain-core\":\"1.9.4\",\"langchain\":\"1.6.0\"}",
+    "langsmith.metadata.ls_integration": "langchain_chat_model",
+    "langsmith.metadata.ls_model_name": "scripted-model-1",
+    "langsmith.metadata.ls_model_type": "chat",
+    "langsmith.metadata.ls_provider": "scripted",
+    "langsmith.metadata.model_name": "scripted-model-1",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.metadata.usage_metadata": "{\"input_tokens\":11,\"output_tokens\":7,\"total_tokens\":18,\"input_token_details\":{\"cache_creation\":2,\"cache_read\":3}}",
+    "langsmith.span.kind": "llm",
+    "langsmith.span.tags": "seq:step:2",
+    "langsmith.trace.name": "ScriptedChat",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "ScriptedChat",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:b5a42cad-5b6f-2c7d-20f5-45f6f885db5c",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 3,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:3",
+    "langsmith.trace.name": "should_continue",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "should_continue",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.trace.name": "orders_agent",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "Exception"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "orders_agent",
+   "run": "langchain_react",
+   "status": "ERROR",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:91c09e81-f8b7-f07a-b53e-e7d88f0e9db1",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "graph:step:1",
+    "langsmith.trace.name": "agent",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "agent",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:91c09e81-f8b7-f07a-b53e-e7d88f0e9db1",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "call_model",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "call_model",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.total_tokens": 18,
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.checkpoint_ns": "agent:91c09e81-f8b7-f07a-b53e-e7d88f0e9db1",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:91c09e81-f8b7-f07a-b53e-e7d88f0e9db1",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "RunnableSequence",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "RunnableSequence",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.checkpoint_ns": "agent:91c09e81-f8b7-f07a-b53e-e7d88f0e9db1",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:91c09e81-f8b7-f07a-b53e-e7d88f0e9db1",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "Prompt",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "Prompt",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.serialized.name": "ScriptedChat",
+    "gen_ai.system": "langchain",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.total_tokens": 18,
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata._type": "scripted",
+    "langsmith.metadata.checkpoint_ns": "agent:91c09e81-f8b7-f07a-b53e-e7d88f0e9db1",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:91c09e81-f8b7-f07a-b53e-e7d88f0e9db1",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.lc_versions": "{\"langchain-core\":\"1.9.4\",\"langchain\":\"1.6.0\"}",
+    "langsmith.metadata.ls_integration": "langchain_chat_model",
+    "langsmith.metadata.ls_model_name": "scripted-model-1",
+    "langsmith.metadata.ls_model_type": "chat",
+    "langsmith.metadata.ls_provider": "scripted",
+    "langsmith.metadata.model_name": "scripted-model-1",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.metadata.usage_metadata": "{\"input_tokens\":11,\"output_tokens\":7,\"total_tokens\":18,\"input_token_details\":{\"cache_creation\":2,\"cache_read\":3}}",
+    "langsmith.span.kind": "llm",
+    "langsmith.span.tags": "seq:step:2",
+    "langsmith.trace.name": "ScriptedChat",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "ScriptedChat",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "agent:91c09e81-f8b7-f07a-b53e-e7d88f0e9db1",
+    "langsmith.metadata.langgraph_node": "agent",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_pull\",\"agent\"]",
+    "langsmith.metadata.langgraph_step": 1,
+    "langsmith.metadata.langgraph_triggers": "[\"branch:to:agent\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "seq:step:3",
+    "langsmith.trace.name": "should_continue",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "should_continue",
+   "run": "langchain_react",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "chain",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.langgraph_checkpoint_ns": "tools:fd4ff96b-4a86-31fb-06b4-4ad679b86d90",
+    "langsmith.metadata.langgraph_node": "tools",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_push\",0,false]",
+    "langsmith.metadata.langgraph_step": 2,
+    "langsmith.metadata.langgraph_triggers": "[\"__pregel_push\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "chain",
+    "langsmith.span.tags": "graph:step:2",
+    "langsmith.trace.name": "tools",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "Exception"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "tools",
+   "run": "langchain_react",
+   "status": "ERROR",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.completion": "CONTENT gen_ai.completion",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.prompt": "CONTENT gen_ai.prompt",
+    "gen_ai.system": "langchain",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.name": "lookup_order",
+    "langsmith.metadata.LANGSMITH_OTEL_ENABLED": "true",
+    "langsmith.metadata.LANGSMITH_OTEL_ONLY": "true",
+    "langsmith.metadata.LANGSMITH_TRACING": "true",
+    "langsmith.metadata.checkpoint_ns": "tools:fd4ff96b-4a86-31fb-06b4-4ad679b86d90",
+    "langsmith.metadata.langgraph_checkpoint_ns": "tools:fd4ff96b-4a86-31fb-06b4-4ad679b86d90",
+    "langsmith.metadata.langgraph_node": "tools",
+    "langsmith.metadata.langgraph_path": "[\"__pregel_push\",0,false]",
+    "langsmith.metadata.langgraph_step": 2,
+    "langsmith.metadata.langgraph_triggers": "[\"__pregel_push\"]",
+    "langsmith.metadata.ls_integration": "langgraph",
+    "langsmith.metadata.session_id": "sess-123",
+    "langsmith.metadata.thread_id": "thread-123",
+    "langsmith.span.kind": "tool",
+    "langsmith.span.tags": "seq:step:1",
+    "langsmith.trace.name": "lookup_order",
+    "langsmith.trace.session_name": "default"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "Exception"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "lookup_order",
+   "run": "langchain_react",
+   "status": "ERROR",
+   "status_desc": null
+  }
+ ],
+ "openai_agents_contrib": [
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini-2024-07-18",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "gpt-4o-mini-2024-07-18",
+    "gen_ai.system": "openai",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat gpt-4o-mini-2024-07-18",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.output.type": "json",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.result": "CONTENT gen_ai.tool.call.result",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "function",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini-2024-07-18",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "gpt-4o-mini-2024-07-18",
+    "gen_ai.system": "openai",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat gpt-4o-mini-2024-07-18",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini-2024-07-18",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "invoke_agent orders_agent",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "SERVER",
+   "name": "orders_workflow",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini-2024-07-18",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "gpt-4o-mini-2024-07-18",
+    "gen_ai.system": "openai",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat gpt-4o-mini-2024-07-18",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.output.type": "json",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.result": "CONTENT gen_ai.tool.call.result",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "function",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "oai_contrib_resp",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini-2024-07-18",
+    "gen_ai.response.id": "resp_123",
+    "gen_ai.response.model": "gpt-4o-mini-2024-07-18",
+    "gen_ai.system": "openai",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat gpt-4o-mini-2024-07-18",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini-2024-07-18",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "invoke_agent orders_agent",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "SERVER",
+   "name": "orders_workflow",
+   "run": "oai_contrib_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini",
+    "gen_ai.system": "openai",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "api.example.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat gpt-4o-mini",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.output.type": "json",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.result": "CONTENT gen_ai.tool.call.result",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "function",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini",
+    "gen_ai.system": "openai",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "api.example.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat gpt-4o-mini",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini",
+    "gen_ai.system": "openai",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "invoke_agent orders_agent",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "SERVER",
+   "name": "orders_workflow",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini",
+    "gen_ai.system": "openai",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "api.example.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat gpt-4o-mini",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.output.type": "json",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.result": "CONTENT gen_ai.tool.call.result",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.type": "function",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "oai_contrib_chat",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini",
+    "gen_ai.system": "openai",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "server.address": "api.example.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat gpt-4o-mini",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.output.type": "text",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.request.model": "gpt-4o-mini",
+    "gen_ai.system": "openai",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "invoke_agent orders_agent",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.description": "CONTENT gen_ai.agent.description",
+    "gen_ai.agent.id": "agent",
+    "gen_ai.agent.name": "OpenAI Agent",
+    "gen_ai.operation.name": "unknown",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "unknown",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.system": "openai",
+    "server.address": "api.openai.com",
+    "server.port": 443
+   },
+   "events": [],
+   "kind": "SERVER",
+   "name": "orders_workflow",
+   "run": "oai_contrib_chat",
+   "status": "OK",
+   "status_desc": null
+  }
+ ],
+ "openai_agents_openinference": [
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "llm.finish_reason": "stop",
+    "llm.input_messages.1.message.content": "CONTENT llm.input_messages.1.message.content",
+    "llm.input_messages.1.message.role": "CONTENT llm.input_messages.1.message.role",
+    "llm.invocation_parameters": "CONTENT llm.invocation_parameters",
+    "llm.model_name": "gpt-4o-mini-2024-07-18",
+    "llm.output_messages.0.message.role": "CONTENT llm.output_messages.0.message.role",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.name": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.id": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.id",
+    "llm.system": "openai",
+    "llm.token_count.completion": 7,
+    "llm.token_count.completion_details.reasoning": 1,
+    "llm.token_count.prompt": 11,
+    "llm.token_count.prompt_details.cache_read": 3,
+    "llm.token_count.total": 18,
+    "openinference.span.kind": "LLM",
+    "output.mime_type": "application/json",
+    "output.value": "CONTENT output.value"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "response",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "openinference.span.kind": "TOOL",
+    "output.value": "CONTENT output.value",
+    "tool.description": "CONTENT tool.description",
+    "tool.name": "lookup_order",
+    "tool.parameters": "CONTENT tool.parameters"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "lookup_order",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "turn",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "llm.finish_reason": "stop",
+    "llm.input_messages.1.message.content": "CONTENT llm.input_messages.1.message.content",
+    "llm.input_messages.1.message.role": "CONTENT llm.input_messages.1.message.role",
+    "llm.input_messages.2.message.role": "CONTENT llm.input_messages.2.message.role",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.name": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.function.name",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.id": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.id",
+    "llm.input_messages.3.message.content": "CONTENT llm.input_messages.3.message.content",
+    "llm.input_messages.3.message.role": "CONTENT llm.input_messages.3.message.role",
+    "llm.input_messages.3.message.tool_call_id": "CONTENT llm.input_messages.3.message.tool_call_id",
+    "llm.invocation_parameters": "CONTENT llm.invocation_parameters",
+    "llm.model_name": "gpt-4o-mini-2024-07-18",
+    "llm.output_messages.0.message.content": "CONTENT llm.output_messages.0.message.content",
+    "llm.output_messages.0.message.contents.0.message_content.text": "CONTENT llm.output_messages.0.message.contents.0.message_content.text",
+    "llm.output_messages.0.message.contents.0.message_content.type": "CONTENT llm.output_messages.0.message.contents.0.message_content.type",
+    "llm.output_messages.0.message.role": "CONTENT llm.output_messages.0.message.role",
+    "llm.system": "openai",
+    "llm.token_count.completion": 7,
+    "llm.token_count.completion_details.reasoning": 1,
+    "llm.token_count.prompt": 11,
+    "llm.token_count.prompt_details.cache_read": 3,
+    "llm.token_count.total": 18,
+    "openinference.span.kind": "LLM",
+    "output.mime_type": "application/json",
+    "output.value": "CONTENT output.value"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "response",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "turn",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "agent.name": "orders_agent",
+    "graph.node.id": "orders_agent",
+    "openinference.span.kind": "AGENT"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_agent",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_workflow",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "AGENT",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_workflow",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "llm.finish_reason": "stop",
+    "llm.input_messages.1.message.content": "CONTENT llm.input_messages.1.message.content",
+    "llm.input_messages.1.message.role": "CONTENT llm.input_messages.1.message.role",
+    "llm.invocation_parameters": "CONTENT llm.invocation_parameters",
+    "llm.model_name": "gpt-4o-mini-2024-07-18",
+    "llm.output_messages.0.message.role": "CONTENT llm.output_messages.0.message.role",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.name": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.id": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.id",
+    "llm.system": "openai",
+    "llm.token_count.completion": 7,
+    "llm.token_count.completion_details.reasoning": 1,
+    "llm.token_count.prompt": 11,
+    "llm.token_count.prompt_details.cache_read": 3,
+    "llm.token_count.total": 18,
+    "openinference.span.kind": "LLM",
+    "output.mime_type": "application/json",
+    "output.value": "CONTENT output.value"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "response",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "openinference.span.kind": "TOOL",
+    "output.value": "CONTENT output.value",
+    "tool.description": "CONTENT tool.description",
+    "tool.name": "lookup_order",
+    "tool.parameters": "CONTENT tool.parameters"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "lookup_order",
+   "run": "oai_oi_resp",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "turn",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "llm.finish_reason": "stop",
+    "llm.input_messages.1.message.content": "CONTENT llm.input_messages.1.message.content",
+    "llm.input_messages.1.message.role": "CONTENT llm.input_messages.1.message.role",
+    "llm.input_messages.2.message.role": "CONTENT llm.input_messages.2.message.role",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.name": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.function.name",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.id": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.id",
+    "llm.input_messages.3.message.content": "CONTENT llm.input_messages.3.message.content",
+    "llm.input_messages.3.message.role": "CONTENT llm.input_messages.3.message.role",
+    "llm.input_messages.3.message.tool_call_id": "CONTENT llm.input_messages.3.message.tool_call_id",
+    "llm.invocation_parameters": "CONTENT llm.invocation_parameters",
+    "llm.model_name": "gpt-4o-mini-2024-07-18",
+    "llm.output_messages.0.message.content": "CONTENT llm.output_messages.0.message.content",
+    "llm.output_messages.0.message.contents.0.message_content.text": "CONTENT llm.output_messages.0.message.contents.0.message_content.text",
+    "llm.output_messages.0.message.contents.0.message_content.type": "CONTENT llm.output_messages.0.message.contents.0.message_content.type",
+    "llm.output_messages.0.message.role": "CONTENT llm.output_messages.0.message.role",
+    "llm.system": "openai",
+    "llm.token_count.completion": 7,
+    "llm.token_count.completion_details.reasoning": 1,
+    "llm.token_count.prompt": 11,
+    "llm.token_count.prompt_details.cache_read": 3,
+    "llm.token_count.total": 18,
+    "openinference.span.kind": "LLM",
+    "output.mime_type": "application/json",
+    "output.value": "CONTENT output.value"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "response",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "turn",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "agent.name": "orders_agent",
+    "graph.node.id": "orders_agent",
+    "openinference.span.kind": "AGENT"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_agent",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_workflow",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "AGENT",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_workflow",
+   "run": "oai_oi_resp",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "llm.input_messages.0.message.content": "CONTENT llm.input_messages.0.message.content",
+    "llm.input_messages.0.message.role": "CONTENT llm.input_messages.0.message.role",
+    "llm.input_messages.1.message.content": "CONTENT llm.input_messages.1.message.content",
+    "llm.input_messages.1.message.role": "CONTENT llm.input_messages.1.message.role",
+    "llm.invocation_parameters": "CONTENT llm.invocation_parameters",
+    "llm.model_name": "gpt-4o-mini",
+    "llm.output_messages.0.message.role": "CONTENT llm.output_messages.0.message.role",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.name": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.id": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.id",
+    "llm.system": "openai",
+    "llm.token_count.completion": 7,
+    "llm.token_count.completion_details.reasoning": 1,
+    "llm.token_count.prompt": 11,
+    "llm.token_count.prompt_details.cache_read": 3,
+    "llm.token_count.prompt_details.cache_write": 0,
+    "llm.token_count.total": 18,
+    "llm.tools.0.tool.json_schema": "CONTENT llm.tools.0.tool.json_schema",
+    "openinference.span.kind": "LLM",
+    "output.mime_type": "application/json",
+    "output.value": "CONTENT output.value"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generation",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "openinference.span.kind": "TOOL",
+    "output.value": "CONTENT output.value",
+    "tool.description": "CONTENT tool.description",
+    "tool.name": "lookup_order",
+    "tool.parameters": "CONTENT tool.parameters"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "lookup_order",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "turn",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "llm.input_messages.0.message.content": "CONTENT llm.input_messages.0.message.content",
+    "llm.input_messages.0.message.role": "CONTENT llm.input_messages.0.message.role",
+    "llm.input_messages.1.message.content": "CONTENT llm.input_messages.1.message.content",
+    "llm.input_messages.1.message.role": "CONTENT llm.input_messages.1.message.role",
+    "llm.input_messages.2.message.role": "CONTENT llm.input_messages.2.message.role",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.name": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.function.name",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.id": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.id",
+    "llm.input_messages.3.message.content": "CONTENT llm.input_messages.3.message.content",
+    "llm.input_messages.3.message.role": "CONTENT llm.input_messages.3.message.role",
+    "llm.input_messages.3.message.tool_call_id": "CONTENT llm.input_messages.3.message.tool_call_id",
+    "llm.invocation_parameters": "CONTENT llm.invocation_parameters",
+    "llm.model_name": "gpt-4o-mini",
+    "llm.output_messages.0.message.content": "CONTENT llm.output_messages.0.message.content",
+    "llm.output_messages.0.message.role": "CONTENT llm.output_messages.0.message.role",
+    "llm.system": "openai",
+    "llm.token_count.completion": 7,
+    "llm.token_count.completion_details.reasoning": 1,
+    "llm.token_count.prompt": 11,
+    "llm.token_count.prompt_details.cache_read": 3,
+    "llm.token_count.prompt_details.cache_write": 0,
+    "llm.token_count.total": 18,
+    "llm.tools.0.tool.json_schema": "CONTENT llm.tools.0.tool.json_schema",
+    "openinference.span.kind": "LLM",
+    "output.mime_type": "application/json",
+    "output.value": "CONTENT output.value"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generation",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "turn",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "agent.name": "orders_agent",
+    "graph.node.id": "orders_agent",
+    "openinference.span.kind": "AGENT"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_agent",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_workflow",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "AGENT",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_workflow",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "llm.input_messages.0.message.content": "CONTENT llm.input_messages.0.message.content",
+    "llm.input_messages.0.message.role": "CONTENT llm.input_messages.0.message.role",
+    "llm.input_messages.1.message.content": "CONTENT llm.input_messages.1.message.content",
+    "llm.input_messages.1.message.role": "CONTENT llm.input_messages.1.message.role",
+    "llm.invocation_parameters": "CONTENT llm.invocation_parameters",
+    "llm.model_name": "gpt-4o-mini",
+    "llm.output_messages.0.message.role": "CONTENT llm.output_messages.0.message.role",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.function.name": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+    "llm.output_messages.0.message.tool_calls.0.tool_call.id": "CONTENT llm.output_messages.0.message.tool_calls.0.tool_call.id",
+    "llm.system": "openai",
+    "llm.token_count.completion": 7,
+    "llm.token_count.completion_details.reasoning": 1,
+    "llm.token_count.prompt": 11,
+    "llm.token_count.prompt_details.cache_read": 3,
+    "llm.token_count.prompt_details.cache_write": 0,
+    "llm.token_count.total": 18,
+    "llm.tools.0.tool.json_schema": "CONTENT llm.tools.0.tool.json_schema",
+    "openinference.span.kind": "LLM",
+    "output.mime_type": "application/json",
+    "output.value": "CONTENT output.value"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generation",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "openinference.span.kind": "TOOL",
+    "output.value": "CONTENT output.value",
+    "tool.description": "CONTENT tool.description",
+    "tool.name": "lookup_order",
+    "tool.parameters": "CONTENT tool.parameters"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "lookup_order",
+   "run": "oai_oi_chat",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "turn",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "input.mime_type": "application/json",
+    "input.value": "CONTENT input.value",
+    "llm.input_messages.0.message.content": "CONTENT llm.input_messages.0.message.content",
+    "llm.input_messages.0.message.role": "CONTENT llm.input_messages.0.message.role",
+    "llm.input_messages.1.message.content": "CONTENT llm.input_messages.1.message.content",
+    "llm.input_messages.1.message.role": "CONTENT llm.input_messages.1.message.role",
+    "llm.input_messages.2.message.role": "CONTENT llm.input_messages.2.message.role",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.function.arguments",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.function.name": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.function.name",
+    "llm.input_messages.2.message.tool_calls.0.tool_call.id": "CONTENT llm.input_messages.2.message.tool_calls.0.tool_call.id",
+    "llm.input_messages.3.message.content": "CONTENT llm.input_messages.3.message.content",
+    "llm.input_messages.3.message.role": "CONTENT llm.input_messages.3.message.role",
+    "llm.input_messages.3.message.tool_call_id": "CONTENT llm.input_messages.3.message.tool_call_id",
+    "llm.invocation_parameters": "CONTENT llm.invocation_parameters",
+    "llm.model_name": "gpt-4o-mini",
+    "llm.output_messages.0.message.content": "CONTENT llm.output_messages.0.message.content",
+    "llm.output_messages.0.message.role": "CONTENT llm.output_messages.0.message.role",
+    "llm.system": "openai",
+    "llm.token_count.completion": 7,
+    "llm.token_count.completion_details.reasoning": 1,
+    "llm.token_count.prompt": 11,
+    "llm.token_count.prompt_details.cache_read": 3,
+    "llm.token_count.prompt_details.cache_write": 0,
+    "llm.token_count.total": 18,
+    "llm.tools.0.tool.json_schema": "CONTENT llm.tools.0.tool.json_schema",
+    "openinference.span.kind": "LLM",
+    "output.mime_type": "application/json",
+    "output.value": "CONTENT output.value"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "generation",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "turn",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "agent.name": "orders_agent",
+    "graph.node.id": "orders_agent",
+    "openinference.span.kind": "AGENT"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_agent",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "CHAIN"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_workflow",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "openinference.span.kind": "AGENT",
+    "session.id": "sess-123"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "orders_workflow",
+   "run": "oai_oi_chat",
+   "status": "OK",
+   "status_desc": null
+  }
+ ],
+ "pydantic_ai": [
+  {
+   "attributes": {
+    "gen_ai.agent.call.id": "01a26220-a16a-70df-a16b-74a815c1f4b6",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "01a26220-a16a-70df-a16b-74a910fa85f3",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "function",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.system": "function",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.details.cache_read_tokens": 3,
+    "gen_ai.usage.details.cache_write_tokens": 2,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "logfire.json_schema": "CONTENT logfire.json_schema",
+    "model_request_parameters": "CONTENT model_request_parameters",
+    "pydantic_ai.cache.established_tokens": 5,
+    "pydantic_ai.cache.hit_ratio": 0.2727272727272727
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat scripted-model-1",
+   "run": "pydantic_ai",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.call.id": "01a26220-a16a-70df-a16b-74a815c1f4b6",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "01a26220-a16a-70df-a16b-74a910fa85f3",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.call.result": "CONTENT gen_ai.tool.call.result",
+    "gen_ai.tool.name": "lookup_order",
+    "logfire.json_schema": "CONTENT logfire.json_schema",
+    "logfire.msg": "CONTENT logfire.msg"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "pydantic_ai",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.call.id": "01a26220-a16a-70df-a16b-74a815c1f4b6",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "01a26220-a16a-70df-a16b-74a910fa85f3",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "function",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.system": "function",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.details.cache_read_tokens": 3,
+    "gen_ai.usage.details.cache_write_tokens": 2,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "logfire.json_schema": "CONTENT logfire.json_schema",
+    "model_request_parameters": "CONTENT model_request_parameters",
+    "pydantic_ai.cache.established_tokens": 5,
+    "pydantic_ai.cache.hit_ratio": 0.2727272727272727
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat scripted-model-1",
+   "run": "pydantic_ai",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "agent_name": "orders_agent",
+    "final_result": "CONTENT final_result",
+    "gen_ai.agent.call.id": "01a26220-a16a-70df-a16b-74a815c1f4b6",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.aggregated_usage.cache_creation.input_tokens": 4,
+    "gen_ai.aggregated_usage.cache_read.input_tokens": 6,
+    "gen_ai.aggregated_usage.details.cache_read_tokens": 6,
+    "gen_ai.aggregated_usage.details.cache_write_tokens": 4,
+    "gen_ai.aggregated_usage.input_tokens": 22,
+    "gen_ai.aggregated_usage.output_tokens": 14,
+    "gen_ai.conversation.id": "01a26220-a16a-70df-a16b-74a910fa85f3",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "logfire.json_schema": "CONTENT logfire.json_schema",
+    "logfire.msg": "CONTENT logfire.msg",
+    "model_name": "scripted-model-1",
+    "pydantic_ai.all_messages": "CONTENT pydantic_ai.all_messages"
+   },
+   "events": [],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "pydantic_ai",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.call.id": "01a26220-a1bf-73fe-8b74-0bee503ae3b2",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "01a26220-a1bf-73fe-8b74-0bef73d515ec",
+    "gen_ai.input.messages": "CONTENT gen_ai.input.messages",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.output.messages": "CONTENT gen_ai.output.messages",
+    "gen_ai.provider.name": "function",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.response.model": "scripted-model-1",
+    "gen_ai.system": "function",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.tool.definitions": "CONTENT gen_ai.tool.definitions",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.details.cache_read_tokens": 3,
+    "gen_ai.usage.details.cache_write_tokens": 2,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "logfire.json_schema": "CONTENT logfire.json_schema",
+    "model_request_parameters": "CONTENT model_request_parameters",
+    "pydantic_ai.cache.established_tokens": 5,
+    "pydantic_ai.cache.hit_ratio": 0.2727272727272727
+   },
+   "events": [],
+   "kind": "CLIENT",
+   "name": "chat scripted-model-1",
+   "run": "pydantic_ai",
+   "status": "UNSET",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.call.id": "01a26220-a1bf-73fe-8b74-0bee503ae3b2",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.conversation.id": "01a26220-a1bf-73fe-8b74-0bef73d515ec",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.name": "lookup_order",
+    "logfire.json_schema": "CONTENT logfire.json_schema",
+    "logfire.msg": "CONTENT logfire.msg"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "pydantic_ai",
+   "status": "ERROR",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "agent_name": "orders_agent",
+    "gen_ai.agent.call.id": "01a26220-a1bf-73fe-8b74-0bee503ae3b2",
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.aggregated_usage.cache_creation.input_tokens": 2,
+    "gen_ai.aggregated_usage.cache_read.input_tokens": 3,
+    "gen_ai.aggregated_usage.details.cache_read_tokens": 3,
+    "gen_ai.aggregated_usage.details.cache_write_tokens": 2,
+    "gen_ai.aggregated_usage.input_tokens": 11,
+    "gen_ai.aggregated_usage.output_tokens": 7,
+    "gen_ai.conversation.id": "01a26220-a1bf-73fe-8b74-0bef73d515ec",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "logfire.json_schema": "CONTENT logfire.json_schema",
+    "logfire.msg": "CONTENT logfire.msg",
+    "model_name": "scripted-model-1",
+    "pydantic_ai.all_messages": "CONTENT pydantic_ai.all_messages"
+   },
+   "events": [
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "pydantic_ai",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  }
+ ],
+ "strands": [
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.483045+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.482702+00:00",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.server.request.duration": 5,
+    "gen_ai.system": "strands-agents",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.cache_read_input_tokens": 3,
+    "gen_ai.usage.cache_write_input_tokens": 2,
+    "gen_ai.usage.completion_tokens": 7,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.prompt_tokens": 11,
+    "gen_ai.usage.total_tokens": 18,
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.system.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.user.message"
+    },
+    {
+     "attributes": {
+      "finish_reason": "CONTENT event finish_reason",
+      "message": "CONTENT event message"
+     },
+     "name": "gen_ai.choice"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "chat",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.484942+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.483769+00:00",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.system": "strands-agents",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.json_schema": "CONTENT gen_ai.tool.json_schema",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.status": "success",
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content",
+      "id": "CONTENT event id",
+      "role": "CONTENT event role"
+     },
+     "name": "gen_ai.tool.message"
+    },
+    {
+     "attributes": {
+      "id": "CONTENT event id",
+      "message": "CONTENT event message"
+     },
+     "name": "gen_ai.choice"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "event_loop.cycle_id": "ed82913d-61e1-49c0-8b82-81e2a59403f9",
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.485464+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.482354+00:00",
+    "gen_ai.operation.name": "execute_event_loop_cycle",
+    "gen_ai.system": "strands-agents",
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.user.message"
+    },
+    {
+     "attributes": {
+      "message": "CONTENT event message",
+      "tool.result": "CONTENT event tool.result"
+     },
+     "name": "gen_ai.choice"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_event_loop_cycle",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.486244+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.485922+00:00",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.server.request.duration": 5,
+    "gen_ai.system": "strands-agents",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.cache_read_input_tokens": 3,
+    "gen_ai.usage.cache_write_input_tokens": 2,
+    "gen_ai.usage.completion_tokens": 7,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.prompt_tokens": 11,
+    "gen_ai.usage.total_tokens": 18,
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.system.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.user.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.assistant.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.tool.message"
+    },
+    {
+     "attributes": {
+      "finish_reason": "CONTENT event finish_reason",
+      "message": "CONTENT event message"
+     },
+     "name": "gen_ai.choice"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "chat",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "event_loop.cycle_id": "1085e76d-2fbd-4ce1-a510-69fa6a3ab43c",
+    "event_loop.parent_cycle_id": "ed82913d-61e1-49c0-8b82-81e2a59403f9",
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.486349+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.485611+00:00",
+    "gen_ai.operation.name": "execute_event_loop_cycle",
+    "gen_ai.system": "strands-agents",
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.user.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.assistant.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.tool.message"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_event_loop_cycle",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.agent.tools": "CONTENT gen_ai.agent.tools",
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.486588+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.481814+00:00",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.system": "strands-agents",
+    "gen_ai.usage.cache_creation.input_tokens": 4,
+    "gen_ai.usage.cache_read.input_tokens": 6,
+    "gen_ai.usage.cache_read_input_tokens": 6,
+    "gen_ai.usage.cache_write_input_tokens": 4,
+    "gen_ai.usage.completion_tokens": 14,
+    "gen_ai.usage.input_tokens": 22,
+    "gen_ai.usage.output_tokens": 14,
+    "gen_ai.usage.prompt_tokens": 22,
+    "gen_ai.usage.total_tokens": 36,
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.system.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.user.message"
+    },
+    {
+     "attributes": {
+      "finish_reason": "CONTENT event finish_reason",
+      "message": "CONTENT event message"
+     },
+     "name": "gen_ai.choice"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.490460+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.490197+00:00",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.server.request.duration": 5,
+    "gen_ai.system": "strands-agents",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.cache_read_input_tokens": 3,
+    "gen_ai.usage.cache_write_input_tokens": 2,
+    "gen_ai.usage.completion_tokens": 7,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.prompt_tokens": 11,
+    "gen_ai.usage.total_tokens": 18
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.user.message"
+    },
+    {
+     "attributes": {
+      "finish_reason": "CONTENT event finish_reason",
+      "message": "CONTENT event message"
+     },
+     "name": "gen_ai.choice"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "chat",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.493217+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.491233+00:00",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.system": "strands-agents",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.json_schema": "CONTENT gen_ai.tool.json_schema",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.status": "error"
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content",
+      "id": "CONTENT event id",
+      "role": "CONTENT event role"
+     },
+     "name": "gen_ai.tool.message"
+    },
+    {
+     "attributes": {
+      "id": "CONTENT event id",
+      "message": "CONTENT event message"
+     },
+     "name": "gen_ai.choice"
+    },
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "strands_default",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "event_loop.cycle_id": "9afaa757-745b-4af6-8d21-f0e569bd0477",
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.494493+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.489905+00:00",
+    "gen_ai.operation.name": "execute_event_loop_cycle",
+    "gen_ai.system": "strands-agents"
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.user.message"
+    },
+    {
+     "attributes": {
+      "message": "CONTENT event message",
+      "tool.result": "CONTENT event tool.result"
+     },
+     "name": "gen_ai.choice"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_event_loop_cycle",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.495337+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.495054+00:00",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.server.request.duration": 5,
+    "gen_ai.system": "strands-agents",
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.cache_read_input_tokens": 3,
+    "gen_ai.usage.cache_write_input_tokens": 2,
+    "gen_ai.usage.completion_tokens": 7,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.prompt_tokens": 11,
+    "gen_ai.usage.total_tokens": 18
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.user.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.assistant.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.tool.message"
+    },
+    {
+     "attributes": {
+      "finish_reason": "CONTENT event finish_reason",
+      "message": "CONTENT event message"
+     },
+     "name": "gen_ai.choice"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "chat",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "event_loop.cycle_id": "29f9326b-cdc4-48eb-9dc7-bf3f5067bcea",
+    "event_loop.parent_cycle_id": "9afaa757-745b-4af6-8d21-f0e569bd0477",
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.495431+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.494606+00:00",
+    "gen_ai.operation.name": "execute_event_loop_cycle",
+    "gen_ai.system": "strands-agents"
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.user.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.assistant.message"
+    },
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.tool.message"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_event_loop_cycle",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.name": "orders_agent_fail",
+    "gen_ai.agent.tools": "CONTENT gen_ai.agent.tools",
+    "gen_ai.event.end_time": "2026-12-10T22:39:22.495643+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:22.489589+00:00",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.system": "strands-agents",
+    "gen_ai.usage.cache_creation.input_tokens": 4,
+    "gen_ai.usage.cache_read.input_tokens": 6,
+    "gen_ai.usage.cache_read_input_tokens": 6,
+    "gen_ai.usage.cache_write_input_tokens": 4,
+    "gen_ai.usage.completion_tokens": 14,
+    "gen_ai.usage.input_tokens": 22,
+    "gen_ai.usage.output_tokens": 14,
+    "gen_ai.usage.prompt_tokens": 22,
+    "gen_ai.usage.total_tokens": 36
+   },
+   "events": [
+    {
+     "attributes": {
+      "content": "CONTENT event content"
+     },
+     "name": "gen_ai.user.message"
+    },
+    {
+     "attributes": {
+      "finish_reason": "CONTENT event finish_reason",
+      "message": "CONTENT event message"
+     },
+     "name": "gen_ai.choice"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent_fail",
+   "run": "strands_default",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.410078+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.409745+00:00",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.server.request.duration": 5,
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.completion_tokens": 7,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.prompt_tokens": 11,
+    "gen_ai.usage.total_tokens": 18,
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.system_instructions": "CONTENT event gen_ai.system_instructions"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.output.messages": "CONTENT event gen_ai.output.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "chat",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.413153+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.410703+00:00",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.call.result": "CONTENT gen_ai.tool.call.result",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.json_schema": "CONTENT gen_ai.tool.json_schema",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.status": "success",
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.output.messages": "CONTENT event gen_ai.output.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "event_loop.cycle_id": "a98c5fa4-6d5c-4c6b-83d0-fada3937f76e",
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.413634+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.409457+00:00",
+    "gen_ai.operation.name": "execute_event_loop_cycle",
+    "gen_ai.provider.name": "strands-agents",
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_event_loop_cycle",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.414341+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.414059+00:00",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.server.request.duration": 5,
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.completion_tokens": 7,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.prompt_tokens": 11,
+    "gen_ai.usage.total_tokens": 18,
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.system_instructions": "CONTENT event gen_ai.system_instructions"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.output.messages": "CONTENT event gen_ai.output.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "chat",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "event_loop.cycle_id": "c00dbe71-c33e-407a-a1b1-bcafbe8e281f",
+    "event_loop.parent_cycle_id": "a98c5fa4-6d5c-4c6b-83d0-fada3937f76e",
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.414441+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.413757+00:00",
+    "gen_ai.operation.name": "execute_event_loop_cycle",
+    "gen_ai.provider.name": "strands-agents",
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_event_loop_cycle",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.name": "orders_agent",
+    "gen_ai.agent.tools": "CONTENT gen_ai.agent.tools",
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.414658+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.409005+00:00",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.system_instructions": "CONTENT gen_ai.system_instructions",
+    "gen_ai.usage.cache_creation.input_tokens": 4,
+    "gen_ai.usage.cache_read.input_tokens": 6,
+    "gen_ai.usage.completion_tokens": 14,
+    "gen_ai.usage.input_tokens": 22,
+    "gen_ai.usage.output_tokens": 14,
+    "gen_ai.usage.prompt_tokens": 22,
+    "gen_ai.usage.total_tokens": 36,
+    "session.id": "sess-123"
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.output.messages": "CONTENT event gen_ai.output.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.417957+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.417750+00:00",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.server.request.duration": 5,
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.completion_tokens": 7,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.prompt_tokens": 11,
+    "gen_ai.usage.total_tokens": 18
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.output.messages": "CONTENT event gen_ai.output.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "chat",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.419154+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.418363+00:00",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.tool.call.arguments": "CONTENT gen_ai.tool.call.arguments",
+    "gen_ai.tool.call.id": "call_001",
+    "gen_ai.tool.description": "CONTENT gen_ai.tool.description",
+    "gen_ai.tool.json_schema": "CONTENT gen_ai.tool.json_schema",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.status": "error"
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.output.messages": "CONTENT event gen_ai.output.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "exception.escaped": "CONTENT event exception.escaped",
+      "exception.message": "CONTENT event exception.message",
+      "exception.stacktrace": "CONTENT event exception.stacktrace",
+      "exception.type": "RuntimeError"
+     },
+     "name": "exception"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_tool lookup_order",
+   "run": "strands_latest",
+   "status": "ERROR",
+   "status_desc": "CONTENT status"
+  },
+  {
+   "attributes": {
+    "event_loop.cycle_id": "53964c81-0931-43e3-8f12-e2d80c4a6bb5",
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.420310+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.417558+00:00",
+    "gen_ai.operation.name": "execute_event_loop_cycle",
+    "gen_ai.provider.name": "strands-agents"
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_event_loop_cycle",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.420904+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.420637+00:00",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.server.request.duration": 5,
+    "gen_ai.usage.cache_creation.input_tokens": 2,
+    "gen_ai.usage.cache_read.input_tokens": 3,
+    "gen_ai.usage.completion_tokens": 7,
+    "gen_ai.usage.input_tokens": 11,
+    "gen_ai.usage.output_tokens": 7,
+    "gen_ai.usage.prompt_tokens": 11,
+    "gen_ai.usage.total_tokens": 18
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.output.messages": "CONTENT event gen_ai.output.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "chat",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "event_loop.cycle_id": "4b7e6223-9da3-418d-bb85-19b5b62d354f",
+    "event_loop.parent_cycle_id": "53964c81-0931-43e3-8f12-e2d80c4a6bb5",
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.420990+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.420422+00:00",
+    "gen_ai.operation.name": "execute_event_loop_cycle",
+    "gen_ai.provider.name": "strands-agents"
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "execute_event_loop_cycle",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  },
+  {
+   "attributes": {
+    "gen_ai.agent.name": "orders_agent_fail",
+    "gen_ai.agent.tools": "CONTENT gen_ai.agent.tools",
+    "gen_ai.event.end_time": "2026-12-10T22:39:34.421232+00:00",
+    "gen_ai.event.start_time": "2026-12-10T22:39:34.417348+00:00",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.provider.name": "strands-agents",
+    "gen_ai.request.model": "scripted-model-1",
+    "gen_ai.usage.cache_creation.input_tokens": 4,
+    "gen_ai.usage.cache_read.input_tokens": 6,
+    "gen_ai.usage.completion_tokens": 14,
+    "gen_ai.usage.input_tokens": 22,
+    "gen_ai.usage.output_tokens": 14,
+    "gen_ai.usage.prompt_tokens": 22,
+    "gen_ai.usage.total_tokens": 36
+   },
+   "events": [
+    {
+     "attributes": {
+      "gen_ai.input.messages": "CONTENT event gen_ai.input.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    },
+    {
+     "attributes": {
+      "gen_ai.output.messages": "CONTENT event gen_ai.output.messages"
+     },
+     "name": "gen_ai.client.inference.operation.details"
+    }
+   ],
+   "kind": "INTERNAL",
+   "name": "invoke_agent orders_agent_fail",
+   "run": "strands_latest",
+   "status": "OK",
+   "status_desc": null
+  }
+ ]
+}
