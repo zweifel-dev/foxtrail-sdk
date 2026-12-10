@@ -2,8 +2,9 @@
  * Real framework runs (installs from the AG-4 survey in /tmp/survey-ts) with
  * start() pointed at a local capture server. Skipped when an install is missing.
  */
-import { spawn } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type Capture, startCapture } from "../helpers/capture.js";
@@ -146,4 +147,38 @@ function check(spans: DecodedSpan[], c: Case, repo: { dir: string; head: string 
     expect(failed.length, `${c.framework}: a failed span`).toBeGreaterThan(0);
     if (c.errorType) expect(failed.some((s) => typeof s.attributes["error.type"] === "string"), `${c.framework}: error.type on a failed span`).toBe(true);
   }
+  throughFoxtrail(c);
+}
+
+/** Foxtrail's own intake (`otlp.decode` + `ingest.batch`) reads what was sent:
+ * every record accepted, autonomous runs named by the agent setting, model
+ * calls with tokens, tool calls, head and branch refs. Skipped without a
+ * Foxtrail checkout and virtualenv (FOXTRAIL_REPO, default /home/claude/foxtrail). */
+function throughFoxtrail(c: Case) {
+  const repo = process.env.FOXTRAIL_REPO ?? "/home/claude/foxtrail";
+  const py = join(repo, ".venv", "bin", "python");
+  if (!existsSync(py)) return;
+  const dir = mkdtempSync(join(tmpdir(), "foxtrail-e2e-"));
+  const files = cap.requests.filter((r) => r.path === "/api/otel/v1/traces").map((r, i) => {
+    const f = join(dir, `body-${i}.bin`);
+    writeFileSync(f, r.body);
+    return f;
+  });
+  const script = join(__dirname, "..", "..", "..", "python", "tests", "integration", "foxtrail_batch.py");
+  const out = spawnSync(py, [script, ...files], { cwd: repo, encoding: "utf8" });
+  expect(out.status, out.stderr).toBe(0);
+  const seen = JSON.parse(out.stdout);
+  expect(seen.rejected, `${c.framework}: rejected by Foxtrail`).toBe(0);
+  const runs = seen.runs.filter((r: any) => r.models.length || r.tools.length);
+  expect(runs.length, `${c.framework}: ${out.stdout}`).toBeGreaterThan(0);
+  for (const r of runs) {
+    expect(r.harness).toBe("genai");
+    expect(r.autonomous).toBe(true);
+    expect(r.agent).toBe("orders-agent");
+    expect(r.repository).toBe("acme/orders");
+    expect(r.refs).toEqual(expect.arrayContaining(["branch", "head"]));
+  }
+  const tools = runs.flatMap((r: any) => r.tools);
+  expect(tools.length, `${c.framework}: tool calls`).toBeGreaterThan(0);
+  if (c.failedTool) expect(tools.some((t: any) => t[1] === false), `${c.framework}: a failed tool call`).toBe(true);
 }
