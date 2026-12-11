@@ -85,3 +85,11 @@ Then write the release notes on the repository's releases page: what changed, an
 
 - PyPI never lets a version number be reused. If an upload is broken, yank it on PyPI and release the next patch version.
 - On npm, `npm deprecate foxtrail-sdk@0.2.0 "use 0.2.1"` and release the next patch version. Unpublishing is only possible within 72 hours and breaks anyone who installed it.
+
+## Integration tests
+
+The unit tests need nothing. The integration tests run real agent frameworks with a scripted model and skip unless you point them at installs:
+
+- `FOXTRAIL_SURVEY_VENVS`: a folder of Python virtualenvs, one per framework (`strands`, `lc`, `oai`, `maf`, `adk`, `pai`, `cas`), each with its framework and this package (`uv pip install -e python/`) installed.
+- `FOXTRAIL_SURVEY_TS`: a folder of npm installs, one per framework (`strands`, `vercel`, `langgraph`, `openai`, `mastra`, `otel1`, `openai3`, `claude`).
+- `FOXTRAIL_REPO`: a Foxtrail checkout with its `.venv`. With it, every run's output is also read by Foxtrail's own intake, so a change on either side that breaks the other fails here.

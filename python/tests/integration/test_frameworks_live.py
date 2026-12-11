@@ -4,8 +4,8 @@ model API, no network) and a failing tool. The captured OTLP bodies are
 decoded and checked: no content anywhere, operation markers present, head
 commit and branch on every span.
 
-Virtualenvs come from AG-4's survey (FOXTRAIL_SURVEY_VENVS, default
-/tmp/survey-py/venvs), each with this package installed
+Virtualenvs, one per framework, live under FOXTRAIL_SURVEY_VENVS (strands,
+lc, oai, maf, adk, pai, cas), each with its framework and this package installed
 (`uv pip install --python <venv>/bin/python -e python/`). A test skips
 when its virtualenv or the package in it is missing.
 """
@@ -18,7 +18,7 @@ from conftest import git, make_repo
 
 pytestmark = pytest.mark.integration
 
-VENVS = os.environ.get("FOXTRAIL_SURVEY_VENVS", "/tmp/survey-py/venvs")
+VENVS = os.environ.get("FOXTRAIL_SURVEY_VENVS", "")
 APPS = os.path.join(os.path.dirname(__file__), "apps")
 SECRETS = ("SECRET-PROMPT", "SECRET-SYSTEM", "SECRET-RESULT", "SECRET-ANSWER", "SECRET-ERROR", "A-1001")
 CONTENT_KEYS = {
@@ -41,7 +41,7 @@ CASES = {
 def _python(venv):
     exe = os.path.join(VENVS, venv, "bin", "python")
     if not os.path.exists(exe):
-        pytest.skip(f"virtualenv {venv} not found under {VENVS}")
+        pytest.skip(f"virtualenv {venv} not found (set FOXTRAIL_SURVEY_VENVS)")
     found = subprocess.run([exe, "-c", "import foxtrail_sdk"], capture_output=True)
     if found.returncode != 0:
         pytest.skip(f"foxtrail-sdk is not installed in {venv}")

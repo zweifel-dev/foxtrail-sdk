@@ -32,6 +32,12 @@ dependencies = [
     "opentelemetry-exporter-otlp-proto-http>=1.25",
 ]
 
+
+[project.urls]
+Homepage = "https://github.com/zweifel-dev/foxtrail-sdk"
+Repository = "https://github.com/zweifel-dev/foxtrail-sdk"
+Issues = "https://github.com/zweifel-dev/foxtrail-sdk/issues"
+
 [project.optional-dependencies]
 openai-agents = ["openinference-instrumentation-openai-agents>=1.0"]
 langchain = ["langsmith[otel]>=0.4"]

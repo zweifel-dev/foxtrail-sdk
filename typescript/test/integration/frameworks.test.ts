@@ -1,5 +1,5 @@
 /**
- * Real framework runs (installs from the AG-4 survey in /tmp/survey-ts) with
+ * Real framework runs (installs under FOXTRAIL_SURVEY_TS, one folder per framework) with
  * start() pointed at a local capture server. Skipped when an install is missing.
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -153,9 +153,10 @@ function check(spans: DecodedSpan[], c: Case, repo: { dir: string; head: string 
 /** Foxtrail's own intake (`otlp.decode` + `ingest.batch`) reads what was sent:
  * every record accepted, autonomous runs named by the agent setting, model
  * calls with tokens, tool calls, head and branch refs. Skipped without a
- * Foxtrail checkout and virtualenv (FOXTRAIL_REPO, default /home/claude/foxtrail). */
+ * Foxtrail checkout and virtualenv (FOXTRAIL_REPO). */
 function throughFoxtrail(c: Case) {
-  const repo = process.env.FOXTRAIL_REPO ?? "/home/claude/foxtrail";
+  const repo = process.env.FOXTRAIL_REPO;
+  if (!repo) return;
   const py = join(repo, ".venv", "bin", "python");
   if (!existsSync(py)) return;
   const dir = mkdtempSync(join(tmpdir(), "foxtrail-e2e-"));

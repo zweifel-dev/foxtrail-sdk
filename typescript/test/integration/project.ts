@@ -11,7 +11,8 @@ import { fileURLToPath } from "node:url";
 import { tempDir } from "../helpers/fixtures.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
-export const SURVEY = "/tmp/survey-ts";
+/** Framework installs, one folder per framework (FOXTRAIL_SURVEY_TS); tests skip without it. */
+export const SURVEY = process.env.FOXTRAIL_SURVEY_TS ?? "";
 
 function major(dir: string): number | undefined {
   try {
@@ -38,7 +39,7 @@ function linkModules(from: string, to: string): void {
 }
 
 export function surveyInstalled(framework: string, needs: string[]): boolean {
-  return needs.every((n) => existsSync(join(SURVEY, framework, "node_modules", n, "package.json")));
+  return !!SURVEY && needs.every((n) => existsSync(join(SURVEY, framework, "node_modules", n, "package.json")));
 }
 
 export function makeProject(framework: string): string {

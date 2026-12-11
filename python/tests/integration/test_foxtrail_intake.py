@@ -1,7 +1,7 @@
 """End to end with Foxtrail's own intake: each real framework's output, as the
 package sends it, decoded by Foxtrail's `otlp.decode` and read by
 `ingest.batch`. Needs a Foxtrail checkout with its virtualenv
-(FOXTRAIL_REPO, default /home/claude/foxtrail); skips otherwise.
+(FOXTRAIL_REPO); skips when it is not set.
 
 Checks per framework: every record accepted, one autonomous run named by
 the package's agent setting, model calls with tokens, tool calls with one
@@ -17,12 +17,12 @@ from test_frameworks_live import APPS, CASES, _python, _run
 
 pytestmark = pytest.mark.integration
 
-FOXTRAIL = os.environ.get("FOXTRAIL_REPO", "/home/claude/foxtrail")
-FOXTRAIL_PY = os.path.join(FOXTRAIL, ".venv", "bin", "python")
+FOXTRAIL = os.environ.get("FOXTRAIL_REPO", "")
+FOXTRAIL_PY = os.path.join(FOXTRAIL, ".venv", "bin", "python") if FOXTRAIL else ""
 
 
 def _intake(server, tmp_path):
-    if not os.path.exists(FOXTRAIL_PY):
+    if not FOXTRAIL_PY or not os.path.exists(FOXTRAIL_PY):
         pytest.skip("no Foxtrail checkout with a virtualenv")
     files = []
     for i, req in enumerate(server.requests):
