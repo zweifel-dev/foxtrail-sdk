@@ -47,7 +47,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "foxtrail-sdk": "./dist/bin.js"
+    "foxtrail-sdk": "dist/bin.js"
   },
   "files": [
     "dist",
