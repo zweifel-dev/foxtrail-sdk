@@ -22,7 +22,7 @@ export function runScript(
 ): Promise<ChildResult> {
   const dir = opts.cwd ?? tempDir("foxtrail-child-");
   const file = join(dir, `script${opts.ext ?? ".mjs"}`);
-  writeFileSync(file, source.replaceAll("PKG", DIST_URL).replaceAll("DISTDIR", DIST));
+  writeFileSync(file, source.replaceAll("PKG", DIST_URL).replaceAll("DISTDIR", JSON.stringify(DIST).slice(1, -1)));
   const env: Record<string, string | undefined> = { ...process.env, FOXTRAIL_URL: undefined, FOXTRAIL_TOKEN: undefined, FOXTRAIL_REPO_PATH: undefined, FOXTRAIL_DEBUG: undefined, ...opts.env };
   for (const k of Object.keys(env)) if (env[k] === undefined) delete env[k];
   const started = Date.now();

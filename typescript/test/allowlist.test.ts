@@ -82,7 +82,7 @@ describe("allowlist", () => {
 
   const python = new URL("../../python/src/foxtrail_sdk/allowlist.py", import.meta.url);
   it.skipIf(!existsSync(python))("matches the Python package's allowlist", () => {
-    const text = readFileSync(python, "utf8");
+    const text = readFileSync(python, "utf8").replace(/\r\n/g, "\n");
     const block = (name: string) => {
       const start = text.indexOf(`${name} = frozenset(`);
       const end = text.indexOf("\n)\n", start);
@@ -95,7 +95,7 @@ describe("allowlist", () => {
 
   const docs = new URL("../../docs/what-is-sent.md", import.meta.url);
   it.skipIf(!existsSync(docs))("every allowed key is listed in docs/what-is-sent.md", () => {
-    const text = readFileSync(docs, "utf8");
+    const text = readFileSync(docs, "utf8").replace(/\r\n/g, "\n");
     for (const key of SPAN_ATTRIBUTES) expect(text, key).toContain(key);
   });
 });

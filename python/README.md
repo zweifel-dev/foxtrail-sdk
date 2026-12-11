@@ -1,6 +1,6 @@
 # foxtrail-sdk (Python)
 
-Send your AI agents' runs to [Foxtrail](https://github.com/) with two settings and one line.
+Send your AI agents' runs to Foxtrail with two settings and one line.
 Only structural fields leave the machine: prompts, outputs, tool arguments and results, and error messages never do.
 
 ```
@@ -16,4 +16,4 @@ Or with no code change: `foxtrail-sdk run python my_agent.py`.
 
 Check the setup: `foxtrail-sdk check`.
 
-Full documentation, the list of what is sent and the framework notes are in the repository's README and `docs/` folder.
+Full documentation is in the [repository](https://github.com/zweifel-dev/foxtrail-sdk): [what is sent](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/docs/what-is-sent.md), [framework notes](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/docs/frameworks.md) and [security](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/SECURITY.md).

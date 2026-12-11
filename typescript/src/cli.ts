@@ -7,7 +7,10 @@
  *   foxtrail-sdk check                    # sends one test record and says what Foxtrail answered
  *   foxtrail-sdk env --format bash        # bash | powershell | dockerfile | github-actions | kubernetes
  */
-import { type ChildProcess, spawn } from "node:child_process";
+import type { ChildProcess } from "node:child_process";
+// cross-spawn finds Windows commands through PATHEXT (claude.cmd, npx.cmd), quotes
+// arguments for cmd.exe and reports a missing command as ENOENT, like on Linux.
+import spawn from "cross-spawn";
 import { randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
 import { basename, dirname, join } from "node:path";
@@ -154,7 +157,7 @@ export async function run(command: string[], io: Out = STD): Promise<number> {
 
   let child: ChildProcess;
   try {
-    child = spawn(cmd, args, { stdio: "inherit", env, shell: process.platform === "win32" });
+    child = spawn(cmd, args, { stdio: "inherit", env });
   } catch (e) {
     io.err(`foxtrail-sdk: could not start ${cmd}: ${e instanceof Error ? e.message : String(e)}`);
     return 127;

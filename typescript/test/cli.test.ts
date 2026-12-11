@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { check, commandKind, envText, main, registerFlag, run, withNodeOptions, withSessionId } from "../src/cli.js";
 import { _resetForTests } from "../src/core.js";
@@ -219,10 +219,10 @@ process.exitCode = 4;`,
     const binDir = join(fake, "bin");
     mkdirSync(binDir);
     const log = join(fake, "claude.json");
+    const fakeJs = join(binDir, "fake-claude.cjs");
     writeFileSync(
-      join(binDir, "claude"),
-      `#!${process.execPath}
-const { writeFileSync } = require("node:fs");
+      fakeJs,
+      `const { writeFileSync } = require("node:fs");
 const { execFileSync } = require("node:child_process");
 writeFileSync(${JSON.stringify(log)}, JSON.stringify({ args: process.argv.slice(2), env: process.env }));
 writeFileSync(${JSON.stringify(join(repo.dir, "fix.txt"))}, "fixed");
@@ -231,8 +231,14 @@ g("add", "."); g("commit", "-q", "-m", "agent fix");
 process.exit(5);
 `,
     );
-    chmodSync(join(binDir, "claude"), 0o755);
-    process.env.PATH = `${binDir}:${process.env.PATH}`;
+    if (process.platform === "win32") {
+      // found through PATHEXT before any real claude
+      writeFileSync(join(binDir, "claude.cmd"), `@"${process.execPath}" "%~dp0fake-claude.cjs" %*\r\n`);
+    } else {
+      writeFileSync(join(binDir, "claude"), `#!${process.execPath}\nrequire(${JSON.stringify(fakeJs)});\n`);
+      chmodSync(join(binDir, "claude"), 0o755);
+    }
+    process.env.PATH = `${binDir}${delimiter}${process.env.PATH}`;
     process.env.FOXTRAIL_URL = cap.url;
     process.env.FOXTRAIL_TOKEN = "tok";
     process.env.FOXTRAIL_REPO_PATH = repo.dir;
@@ -264,7 +270,7 @@ process.exit(5);
   it("other commands run unchanged; a missing command is 127", async () => {
     process.env.FOXTRAIL_URL = cap.url;
     process.env.FOXTRAIL_TOKEN = "tok";
-    expect(await run(["sh", "-c", "exit 3"], io())).toBe(3);
+    expect(await run([process.execPath, "-e", "process.exit(3)"], io())).toBe(3);
     const o = io();
     expect(await run(["definitely-not-a-command-acme"], o)).toBe(127);
     expect(o.lines.err.join()).toContain("could not run");
@@ -275,11 +281,12 @@ process.exit(5);
     delete process.env.FOXTRAIL_URL;
     delete process.env.FOXTRAIL_TOKEN;
     const o = io();
-    expect(await run(["sh", "-c", "exit 0"], o)).toBe(0);
+    expect(await run([process.execPath, "-e", "process.exit(0)"], o)).toBe(0);
     expect(o.lines.err.join()).toContain("without Foxtrail");
   });
 
-  it("forwards SIGTERM to the command and ends the way it did", async () => {
+  // Windows has no SIGTERM a process can catch.
+  it.skipIf(process.platform === "win32")("forwards SIGTERM to the command and ends the way it did", async () => {
     const env = { FOXTRAIL_URL: cap.url, FOXTRAIL_TOKEN: "tok" };
     const handled = await bin(["run", "node", "-e", "process.on('SIGTERM', () => process.exit(9)); setInterval(() => {}, 1000)"], env, { killAfterMs: 700 });
     expect(handled.code).toBe(9);

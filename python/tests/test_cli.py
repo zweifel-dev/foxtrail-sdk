@@ -120,6 +120,7 @@ def test_env_formats_never_print_the_token(env_settings, capsys, fmt):
     assert cli.TOKEN_REFS[fmt] in out
 
 
+@pytest.mark.skipif(os.name == "nt", reason="runs the bash format in bash")
 def test_env_bash_runs(env_settings, capsys):
     cli.main(["env", "--autonomous"])
     script = capsys.readouterr().out
@@ -279,6 +280,7 @@ def test_run_command_not_found(server):
     assert result.returncode == 127
 
 
+@pytest.mark.skipif(os.name == "nt", reason="POSIX signals: Windows has no SIGTERM exit status")
 def test_run_signal_exit_code(server):
     code = "import os, signal; os.kill(os.getpid(), signal.SIGTERM)"
     result = _run(sys.executable, "-c", code, env={"FOXTRAIL_URL": server.url, "FOXTRAIL_TOKEN": "t"})
@@ -286,34 +288,53 @@ def test_run_signal_exit_code(server):
 
 
 def test_run_other_command_gets_claude_env(server, tmp_path):
-    result = _run("sh", "-c", "echo $CLAUDE_CODE_ENABLE_TELEMETRY $OTEL_EXPORTER_OTLP_LOGS_ENDPOINT; echo ${PYTHONPATH:-none}",
+    # `git` is not Python, so it gets the environment only (no start-up hook on PYTHONPATH)
+    out = tmp_path / "env.txt"
+    result = _run("git", "-c", "alias.envdump=!" + sys.executable.replace("\\", "/") + " -c \"import os; "
+                  "print(os.environ.get('CLAUDE_CODE_ENABLE_TELEMETRY'), os.environ.get('OTEL_EXPORTER_OTLP_LOGS_ENDPOINT')); "
+                  "print(os.environ.get('PYTHONPATH') or 'none')\"", "envdump",
                   env={"FOXTRAIL_URL": server.url, "FOXTRAIL_TOKEN": "t", "PYTHONPATH": ""})
     first, second = result.stdout.splitlines()
     assert first == f"1 {server.url}/api/otel/v1/logs"
     assert second == "none"
 
 
-FAKE_CLAUDE = """#!/bin/sh
-printf '%s\\n' "$@" > "$ACME_OUT/argv"
-env > "$ACME_OUT/env"
-cd "$ACME_REPO"
-echo change >> change.txt
-git add change.txt
-git commit -q -m "agent change"
-sleep 0.6
-git checkout -q -b feature/orders-export
-sleep 0.6
-exit 7
-"""
+# A stand-in for `claude`, in Python so it runs the same on every system: it
+# records its arguments and environment, commits, then switches branch.
+FAKE_CLAUDE = textwrap.dedent(
+    """
+    import os, subprocess, sys, time
+    out = os.environ["ACME_OUT"]
+    with open(os.path.join(out, "argv"), "w") as f:
+        f.write("\\n".join(sys.argv[1:]) + "\\n")
+    with open(os.path.join(out, "env"), "w") as f:
+        f.write("\\n".join(f"{k}={v}" for k, v in os.environ.items()) + "\\n")
+    os.chdir(os.environ["ACME_REPO"])
+    with open("change.txt", "a") as f:
+        f.write("change\\n")
+    subprocess.run(["git", "add", "change.txt"], check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "agent change"], check=True)
+    time.sleep(0.6)
+    subprocess.run(["git", "checkout", "-q", "-b", "feature/orders-export"], check=True)
+    time.sleep(0.6)
+    sys.exit(7)
+    """
+)
 
 
 @pytest.fixture
 def fake_claude(tmp_path, monkeypatch, repo):
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    exe = bin_dir / "claude"
-    exe.write_text(FAKE_CLAUDE)
-    exe.chmod(exe.stat().st_mode | stat.S_IEXEC)
+    script = bin_dir / "fake_claude.py"
+    script.write_text(FAKE_CLAUDE)
+    if os.name == "nt":
+        # Found before any real claude on PATH (PATHEXT has .CMD)
+        (bin_dir / "claude.cmd").write_text(f'@"{sys.executable}" "%~dp0fake_claude.py" %*\r\n')
+    else:
+        exe = bin_dir / "claude"
+        exe.write_text(f"#!{sys.executable}\n" + FAKE_CLAUDE)
+        exe.chmod(exe.stat().st_mode | stat.S_IEXEC)
     out = tmp_path / "out"
     out.mkdir()
     monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
