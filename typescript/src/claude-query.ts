@@ -1,5 +1,5 @@
 /**
- * The `query()` wrapper behind `foxtrail-agent-trail/claude`.
+ * The `query()` wrapper behind `foxtrail-sdk/claude`.
  *
  * - Calls the real `query()` with the same arguments.
  * - The CLI child's environment: the SDK copies `process.env` when the

@@ -1,4 +1,4 @@
-from foxtrail_trail.settings import Settings, base_url, truthy
+from foxtrail_sdk.settings import Settings, base_url, truthy
 
 
 def test_reads_environment():

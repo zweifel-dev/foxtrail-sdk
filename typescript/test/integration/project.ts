@@ -1,5 +1,5 @@
 /**
- * A throwaway app folder laid out the way `npm install foxtrail-agent-trail`
+ * A throwaway app folder laid out the way `npm install foxtrail-sdk`
  * would lay it out next to a survey framework install: the framework's
  * node_modules linked in, a real copy of this package (package.json + dist),
  * and this package's dependencies placed as npm would (shared when the app
@@ -46,7 +46,7 @@ export function makeProject(framework: string): string {
   const nm = join(proj, "node_modules");
   mkdirSync(nm);
   linkModules(join(SURVEY, framework, "node_modules"), nm);
-  const pkg = join(nm, "foxtrail-agent-trail");
+  const pkg = join(nm, "foxtrail-sdk");
   mkdirSync(pkg);
   cpSync(join(ROOT, "package.json"), join(pkg, "package.json"));
   cpSync(join(ROOT, "dist"), join(pkg, "dist"), { recursive: true });

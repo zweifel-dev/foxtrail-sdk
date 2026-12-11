@@ -1,5 +1,5 @@
 // Strands Agents: nothing to switch on; any global provider is enough.
-import { shutdown, start } from "foxtrail-agent-trail";
+import { shutdown, start } from "foxtrail-sdk";
 import { Agent, Model, tool } from "@strands-agents/sdk";
 import { z } from "zod";
 

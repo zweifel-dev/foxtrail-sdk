@@ -74,7 +74,7 @@ describe("start() with no provider registered", () => {
     expect(tool.events).toBe(0);
     expect(agent.resource).toMatchObject({
       "service.name": "orders-agent",
-      "telemetry.distro.name": "foxtrail-agent-trail",
+      "telemetry.distro.name": "foxtrail-sdk",
       "foxtrail.agent": "orders-agent",
       "foxtrail.step": "review",
       "foxtrail.autonomous": true,

@@ -140,7 +140,7 @@ def server():
 def reset_otel_globals():
     from opentelemetry.util._once import Once
 
-    from foxtrail_trail import provider
+    from foxtrail_sdk import provider
 
     current = trace._TRACER_PROVIDER
     if current is not None and hasattr(current, "shutdown"):
@@ -162,7 +162,7 @@ def clean_state(monkeypatch, tmp_path):
     (the variables start() may set are removed before and after)."""
     for name in FOXTRAIL_VARS + CI_VARS + OTHER_VARS:
         monkeypatch.delenv(name, raising=False)
-    from foxtrail_trail import runtime, vcs
+    from foxtrail_sdk import runtime, vcs
 
     runtime._reset_for_tests()
     reset_otel_globals()

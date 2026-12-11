@@ -12,10 +12,10 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.trace import SpanKind, Status, StatusCode
 
-from foxtrail_trail.processor import FoxtrailSpanProcessor
-from foxtrail_trail.resource import Resources
-from foxtrail_trail.settings import Settings
-from foxtrail_trail.vcs import Refs
+from foxtrail_sdk.processor import FoxtrailSpanProcessor
+from foxtrail_sdk.resource import Resources
+from foxtrail_sdk.settings import Settings
+from foxtrail_sdk.vcs import Refs
 
 DATA = os.path.join(os.path.dirname(__file__), "data", "survey_spans.json")
 HEAD1 = "1111111111111111111111111111111111111111"

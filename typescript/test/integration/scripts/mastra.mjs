@@ -1,5 +1,5 @@
 // Mastra: the app adds the OpenTelemetry bridge to its Mastra config (docs); start() provides the provider.
-import { shutdown, start } from "foxtrail-agent-trail";
+import { shutdown, start } from "foxtrail-sdk";
 import { Mastra } from "@mastra/core";
 import { Agent } from "@mastra/core/agent";
 import { createTool } from "@mastra/core/tools";

@@ -1,5 +1,5 @@
 // Vercel AI SDK 7: start() registers the @ai-sdk/otel integration; no per-call option.
-import { shutdown, start } from "foxtrail-agent-trail";
+import { shutdown, start } from "foxtrail-sdk";
 import { generateText, stepCountIs, tool } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { z } from "zod";

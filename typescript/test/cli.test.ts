@@ -49,7 +49,7 @@ function bin(args: string[], env: Record<string, string | undefined> = {}, opts:
   });
 }
 
-describe("foxtrail-trail check", () => {
+describe("foxtrail-sdk check", () => {
   const settings = () => resolveSettings({ url: cap.url, token: "tok" }, {});
 
   it("200: all good, and the test record arrives", async () => {
@@ -101,7 +101,7 @@ describe("foxtrail-trail check", () => {
   });
 });
 
-describe("foxtrail-trail env", () => {
+describe("foxtrail-sdk env", () => {
   const s = resolveSettings({ url: "https://foxtrail.example.com", token: "ftk_live_secret", agent: "release-notes" }, {});
 
   it("bash and PowerShell print ready-to-paste lines that refer to FOXTRAIL_TOKEN", () => {
@@ -155,7 +155,7 @@ describe("foxtrail-trail env", () => {
   });
 });
 
-describe("foxtrail-trail run", () => {
+describe("foxtrail-sdk run", () => {
   it("knows node and claude commands", () => {
     expect(commandKind("node")).toBe("node");
     expect(commandKind("/usr/local/bin/npx")).toBe("node");
@@ -182,12 +182,12 @@ describe("foxtrail-trail run", () => {
   });
 
   it("adds the register module to NODE_OPTIONS once", () => {
-    expect(withNodeOptions(undefined, "--import=foxtrail-agent-trail/register")).toBe("--import=foxtrail-agent-trail/register");
+    expect(withNodeOptions(undefined, "--import=foxtrail-sdk/register")).toBe("--import=foxtrail-sdk/register");
     expect(withNodeOptions("--max-old-space-size=4096", "--import=x")).toBe("--max-old-space-size=4096 --import=x");
-    expect(withNodeOptions("--import=foxtrail-agent-trail/register", "--import=foxtrail-agent-trail/register")).toBe("--import=foxtrail-agent-trail/register");
+    expect(withNodeOptions("--import=foxtrail-sdk/register", "--import=foxtrail-sdk/register")).toBe("--import=foxtrail-sdk/register");
     expect(registerFlag(tempDir())).toMatch(/^--import=file:\/\/.*\/register\.js$/);
     expect(registerFlag(tempDir(), false)).toMatch(/^--require=".*register\.cjs"$/);
-    expect(registerFlag(process.cwd())).toBe("--import=foxtrail-agent-trail/register");
+    expect(registerFlag(process.cwd())).toBe("--import=foxtrail-sdk/register");
   });
 
   it("node commands: start before the app, exit code passed through", async () => {
@@ -283,7 +283,7 @@ process.exit(5);
     const env = { FOXTRAIL_URL: cap.url, FOXTRAIL_TOKEN: "tok" };
     const handled = await bin(["run", "node", "-e", "process.on('SIGTERM', () => process.exit(9)); setInterval(() => {}, 1000)"], env, { killAfterMs: 700 });
     expect(handled.code).toBe(9);
-    // no handler of the app's: the command ends by SIGTERM, and so does foxtrail-trail
+    // no handler of the app's: the command ends by SIGTERM, and so does foxtrail-sdk
     const killed = await bin(["run", "--", "node", "-e", "setInterval(() => {}, 1000)"], env, { killAfterMs: 700 });
     expect(killed.signal).toBe("SIGTERM");
   });

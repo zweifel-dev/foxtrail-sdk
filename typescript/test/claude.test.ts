@@ -78,7 +78,7 @@ function configure() {
   for (const k of Object.keys(process.env)) if (k.startsWith("OTEL_") || k.startsWith("CLAUDE_CODE")) delete process.env[k];
 }
 
-describe("foxtrail-agent-trail/claude query()", () => {
+describe("foxtrail-sdk/claude query()", () => {
   it("passes every message through unchanged and keeps the control methods working", async () => {
     configure();
     let made: FakeQuery | undefined;

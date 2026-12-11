@@ -1,5 +1,5 @@
 {
-  "name": "foxtrail-agent-trail",
+  "name": "foxtrail-sdk",
   "version": "0.1.0",
   "description": "Send agent runs (who ran, steps, tokens, cost, commits) to Foxtrail over OpenTelemetry. Prompts and outputs never leave the machine.",
   "license": "Apache-2.0",
@@ -38,7 +38,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "foxtrail-trail": "./dist/bin.js"
+    "foxtrail-sdk": "./dist/bin.js"
   },
   "files": [
     "dist",

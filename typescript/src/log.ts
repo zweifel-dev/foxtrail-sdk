@@ -2,11 +2,11 @@
  * The package's only output. Warnings go to stderr once each; everything
  * else is silent unless FOXTRAIL_DEBUG=1 (or `debug: true`).
  */
-const PREFIX = "[foxtrail-agent-trail]";
+const PREFIX = "[foxtrail-sdk]";
 // Shared by every copy of this module in the process (ESM and CommonJS builds).
 const shared = (() => {
   const g = globalThis as unknown as Record<symbol, { debug: boolean; warned: Set<string> }>;
-  const key = Symbol.for("foxtrail-agent-trail.log");
+  const key = Symbol.for("foxtrail-sdk.log");
   if (!g[key]) g[key] = { debug: false, warned: new Set<string>() };
   return g[key];
 })();

@@ -1,4 +1,4 @@
-"""`foxtrail-trail check`, `env` and `run`."""
+"""`foxtrail-sdk check`, `env` and `run`."""
 
 import json
 import os
@@ -11,7 +11,7 @@ import textwrap
 import pytest
 from conftest import git
 
-from foxtrail_trail import cli
+from foxtrail_sdk import cli
 
 UUID_LEN = 36
 
@@ -41,7 +41,7 @@ def test_check_accepted(server, repo, monkeypatch, capsys):
     [span] = server.spans()
     assert span.name == "foxtrail.check"
     assert span.attrs["foxtrail.check"] is True
-    assert span.resource["telemetry.distro.name"] == "foxtrail-agent-trail"
+    assert span.resource["telemetry.distro.name"] == "foxtrail-sdk"
 
 
 def test_check_reads_environment(server, monkeypatch, capsys):
@@ -225,7 +225,7 @@ def test_command_kinds(tmp_path):
 def _run(*args, env=None, cwd=None):
     full = dict(os.environ)
     full.update(env or {})
-    return subprocess.run([sys.executable, "-m", "foxtrail_trail.cli", "run", *args],
+    return subprocess.run([sys.executable, "-m", "foxtrail_sdk.cli", "run", *args],
                           capture_output=True, text=True, env=full, cwd=cwd, timeout=60)
 
 
@@ -233,7 +233,7 @@ CHILD = textwrap.dedent(
     """
     import sys
     from opentelemetry import trace
-    from foxtrail_trail import runtime
+    from foxtrail_sdk import runtime
     assert runtime.current() is not None, "start() ran before the program"
     with trace.get_tracer("orders").start_as_current_span(
             "invoke_agent orders_agent",
@@ -260,7 +260,7 @@ def test_run_chains_an_existing_sitecustomize(server, tmp_path):
     other = tmp_path / "other"
     other.mkdir()
     (other / "sitecustomize.py").write_text("import os\nos.environ['ACME_SITE'] = 'ran'\n")
-    code = "import os, sys; from foxtrail_trail import runtime; " \
+    code = "import os, sys; from foxtrail_sdk import runtime; " \
            "sys.exit(0 if os.environ.get('ACME_SITE') == 'ran' and runtime.current() else 9)"
     result = _run(sys.executable, "-c", code,
                   env={"FOXTRAIL_URL": server.url, "FOXTRAIL_TOKEN": "t", "PYTHONPATH": str(other)})
@@ -388,4 +388,4 @@ def test_run_without_command(capsys):
 def test_version(capsys):
     with pytest.raises(SystemExit):
         cli.main(["--version"])
-    assert "foxtrail-agent-trail" in capsys.readouterr().out
+    assert "foxtrail-sdk" in capsys.readouterr().out

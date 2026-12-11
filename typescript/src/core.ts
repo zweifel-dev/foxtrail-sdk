@@ -1,7 +1,7 @@
 /**
  * The package's single state, shared by the ESM and CommonJS builds (it
- * lives on `globalThis`), so `--import foxtrail-agent-trail/register` and a
- * `require("foxtrail-agent-trail")` in the same process use one exporter.
+ * lives on `globalThis`), so `--import foxtrail-sdk/register` and a
+ * `require("foxtrail-sdk")` in the same process use one exporter.
  */
 import { BatchSpanProcessor, type BasicTracerProvider } from "@opentelemetry/sdk-trace-base";
 import { applyClaudeEnv } from "./claude-env.js";
@@ -42,7 +42,7 @@ interface State {
   shutdown?: Promise<void>;
 }
 
-const KEY = Symbol.for("foxtrail-agent-trail.state");
+const KEY = Symbol.for("foxtrail-sdk.state");
 
 export function state(): State {
   const g = globalThis as unknown as Record<symbol, State>;
@@ -239,5 +239,5 @@ export function _resetForTests(): void {
   removeExitHooks();
   restoreGlobals();
   const g = globalThis as unknown as Record<symbol, unknown>;
-  delete g[Symbol.for("foxtrail-agent-trail.state")];
+  delete g[Symbol.for("foxtrail-sdk.state")];
 }

@@ -10,7 +10,7 @@
  * - Mastra: needs `new Observability({ configs: { default: { serviceName, bridge: new OtelBridge() } } })`
  *   in the app's Mastra config (docs only).
  * - Claude Agent SDK: environment for the CLI child (claude-env.ts) and the
- *   `foxtrail-agent-trail/claude` drop-in.
+ *   `foxtrail-sdk/claude` drop-in.
  */
 import { debug } from "../log.js";
 import { switchOnAiSdk } from "./aisdk.js";

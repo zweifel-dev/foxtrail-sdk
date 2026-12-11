@@ -1,6 +1,6 @@
 """A program that already sends OpenTelemetry somewhere else.
 
-    pip install foxtrail-agent-trail strands-agents
+    pip install foxtrail-sdk strands-agents
     export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
     python existing_provider_example.py
 
@@ -22,9 +22,9 @@ provider.add_span_processor(
 )
 trace.set_tracer_provider(provider)
 
-import foxtrail_trail  # noqa: E402
+import foxtrail_sdk  # noqa: E402
 
-foxtrail_trail.start(agent="orders-assistant")
+foxtrail_sdk.start(agent="orders-assistant")
 
 from strands import Agent  # noqa: E402
 

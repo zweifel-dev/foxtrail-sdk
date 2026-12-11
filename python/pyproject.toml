@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "foxtrail-agent-trail"
+name = "foxtrail-sdk"
 dynamic = ["version"]
 description = "Send AI agent runs to Foxtrail: OpenTelemetry with Foxtrail's defaults, structural fields only."
 readme = "README.md"
@@ -42,16 +42,16 @@ all = [
 test = ["pytest>=7", "opentelemetry-proto>=1.25"]
 
 [project.scripts]
-foxtrail-trail = "foxtrail_trail.cli:main"
+foxtrail-sdk = "foxtrail_sdk.cli:main"
 
 [tool.hatch.version]
-path = "src/foxtrail_trail/_version.py"
+path = "src/foxtrail_sdk/_version.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/foxtrail_trail"]
+packages = ["src/foxtrail_sdk"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/foxtrail_trail", "tests", "README.md", "LICENSE", "pyproject.toml"]
+include = ["src/foxtrail_sdk", "tests", "README.md", "LICENSE", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

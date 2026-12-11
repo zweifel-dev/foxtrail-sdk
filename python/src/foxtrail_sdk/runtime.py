@@ -74,7 +74,7 @@ def start(
             return False
         if not settings.configured:
             _warn_once(
-                "foxtrail-trail: FOXTRAIL_URL and FOXTRAIL_TOKEN are not set, so agent runs "
+                "foxtrail-sdk: FOXTRAIL_URL and FOXTRAIL_TOKEN are not set, so agent runs "
                 "are not sent to Foxtrail. The agent runs as usual."
             )
             return False

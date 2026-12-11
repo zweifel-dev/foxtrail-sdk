@@ -8,11 +8,11 @@ import pytest
 from conftest import commit, git
 from helpers import HEAD1, HEAD2
 
-import foxtrail_trail
-from foxtrail_trail import runtime
-from foxtrail_trail.frameworks.claude import Observer, patch
-from foxtrail_trail.refs import NAME, Watcher, record
-from foxtrail_trail.vcs import Refs
+import foxtrail_sdk
+from foxtrail_sdk import runtime
+from foxtrail_sdk.frameworks.claude import Observer, patch
+from foxtrail_sdk.refs import NAME, Watcher, record
+from foxtrail_sdk.vcs import Refs
 
 SID = "11111111-2222-3333-4444-555555555555"
 
@@ -109,7 +109,7 @@ def test_bridge_sends_refs_when_head_moves_and_at_end(server, repo, fake_sdk, mo
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
     monkeypatch.chdir(elsewhere)  # the session's own folder comes from the init message
-    assert foxtrail_trail.start(url=server.url, token="t", agent="orders-bot") is True
+    assert foxtrail_sdk.start(url=server.url, token="t", agent="orders-bot") is True
     # the CLI child's environment
     assert os.environ["CLAUDE_CODE_ENABLE_TELEMETRY"] == "1"
     assert os.environ["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"] == server.url + "/api/otel/v1/logs"
@@ -120,13 +120,13 @@ def test_bridge_sends_refs_when_head_moves_and_at_end(server, repo, fake_sdk, mo
 
     start_head = git(repo, "rev-parse", "HEAD")
     claude_agent_sdk.process(frames(repo))  # query() path
-    foxtrail_trail.flush()
+    foxtrail_sdk.flush()
     assert server.spans() == []  # nothing moved yet
     made = commit(repo)
     claude_agent_sdk.receive([{"type": "assistant", "session_id": SID, "message": {"model": "m"}}])  # client path
     git(repo, "checkout", "-q", "-b", "feature/orders-export")
     claude_agent_sdk.process([{"type": "result", "subtype": "success", "session_id": SID, "total_cost_usd": 0.01}])
-    foxtrail_trail.flush()
+    foxtrail_sdk.flush()
     refs = [s for s in server.spans() if s.name == NAME]
     assert [(r.attrs["vcs.ref.head.revision"], r.attrs["vcs.ref.head.name"]) for r in refs] == [
         (made, "main"),
@@ -153,11 +153,11 @@ def test_refs_never_go_through_the_global_tracer(server, repo, fake_sdk, monkeyp
     team.add_span_processor(SimpleSpanProcessor(team_exporter))
     trace.set_tracer_provider(team)
     monkeypatch.chdir(repo)
-    assert foxtrail_trail.start(url=server.url, token="t") is True
+    assert foxtrail_sdk.start(url=server.url, token="t") is True
     import claude_agent_sdk
 
     claude_agent_sdk.process(frames(repo) + [{"type": "result", "subtype": "success", "session_id": SID}])
-    foxtrail_trail.flush()
+    foxtrail_sdk.flush()
     assert [s.name for s in server.spans()] == [NAME]
     assert team_exporter.get_finished_spans() == ()
 
@@ -167,7 +167,7 @@ def test_bridge_off_when_sdk_internals_change(tmp_path, monkeypatch, server):
     make_fake_sdk(root, with_parser=False)
     monkeypatch.syspath_prepend(str(root))
     try:
-        assert foxtrail_trail.start(url=server.url, token="t") is True
+        assert foxtrail_sdk.start(url=server.url, token="t") is True
         import claude_agent_sdk
 
         assert claude_agent_sdk.process([]) == []
@@ -291,10 +291,10 @@ def test_observer_routes_messages():
 
 def test_bridge_not_set_up_without_sdk(server, monkeypatch):
     monkeypatch.setitem(sys.modules, "claude_agent_sdk", None)
-    from foxtrail_trail import hooks
+    from foxtrail_sdk import hooks
 
     monkeypatch.setattr(hooks, "installed", lambda name: False)
-    assert foxtrail_trail.start(url=server.url, token="t") is True
+    assert foxtrail_sdk.start(url=server.url, token="t") is True
     assert "CLAUDE_CODE_ENABLE_TELEMETRY" not in os.environ
 
 

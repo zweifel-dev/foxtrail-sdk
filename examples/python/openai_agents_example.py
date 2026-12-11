@@ -1,6 +1,6 @@
 """OpenAI Agents SDK.
 
-    pip install "foxtrail-agent-trail[openai-agents]" openai-agents
+    pip install "foxtrail-sdk[openai-agents]" openai-agents
     export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
     export OPENAI_API_KEY=...
     python openai_agents_example.py
@@ -9,9 +9,9 @@ The extra installs the OpenInference bridge. Traces still reach the OpenAI
 dashboard as before.
 """
 
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-assistant")
+foxtrail_sdk.start(agent="orders-assistant")
 
 from agents import Agent, Runner, function_tool  # noqa: E402
 

@@ -185,7 +185,7 @@ describe("FoxtrailSpanProcessor", () => {
     expect(copy.resource.attributes).toEqual({
       "service.name": "orders-api",
       "deployment.environment": "prod",
-      "telemetry.distro.name": "foxtrail-agent-trail",
+      "telemetry.distro.name": "foxtrail-sdk",
       "telemetry.distro.version": expect.any(String),
       "foxtrail.autonomous": true,
       "foxtrail.agent": "orders-agent",

@@ -1,8 +1,8 @@
 """The environment that points the Claude Code CLI's telemetry at Foxtrail.
 
 Used for the Claude Agent SDK's child process (set in `os.environ`, which
-the SDK passes on), for `foxtrail-trail run claude ...`, and printed by
-`foxtrail-trail env`.
+the SDK passes on), for `foxtrail-sdk run claude ...`, and printed by
+`foxtrail-sdk env`.
 
 Only the LOGS settings are set, and only where not already set:
 

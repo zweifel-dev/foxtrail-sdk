@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-export function tempDir(prefix = "foxtrail-trail-"): string {
+export function tempDir(prefix = "foxtrail-sdk-"): string {
   return mkdtempSync(join(tmpdir(), prefix));
 }
 

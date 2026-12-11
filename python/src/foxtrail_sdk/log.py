@@ -10,7 +10,7 @@ from __future__ import annotations
 import logging
 import sys
 
-logger = logging.getLogger("foxtrail_trail")
+logger = logging.getLogger("foxtrail_sdk")
 _debug_on = False
 
 
@@ -20,7 +20,7 @@ def enable_debug() -> None:
         return
     _debug_on = True
     handler = logging.StreamHandler(sys.stderr)
-    handler.setFormatter(logging.Formatter("foxtrail-trail: %(levelname)s %(message)s"))
+    handler.setFormatter(logging.Formatter("foxtrail-sdk: %(levelname)s %(message)s"))
     logger.addHandler(handler)
     logger.setLevel(logging.DEBUG)
 

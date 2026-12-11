@@ -8,11 +8,11 @@
   resource are not touched.
 - Anything else (a no-op provider set on purpose, a vendor's own
   provider): leave it, say so in debug output, and let the team add
-  `foxtrail_trail.span_processor()` themselves.
+  `foxtrail_sdk.span_processor()` themselves.
 
 The provider the package installs gives way: when the program later sets
 its own provider with `trace.set_tracer_provider` (its Datadog or New
-Relic setup running after `start()`, or after `foxtrail-trail run`), that
+Relic setup running after `start()`, or after `foxtrail-sdk run`), that
 provider becomes the global one, as it would have without the package,
 and Foxtrail's processor joins it.
 """
@@ -101,7 +101,7 @@ def attach(processor, resources) -> str:
         current = now
     debug(
         "the global tracer provider is %s, not an OpenTelemetry SDK provider; add "
-        "foxtrail_trail.span_processor() to your provider to send agent runs",
+        "foxtrail_sdk.span_processor() to your provider to send agent runs",
         type(current).__name__,
     )
     return MANUAL

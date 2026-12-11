@@ -1,6 +1,6 @@
 """LangChain / LangGraph (through LangSmith's OpenTelemetry mode).
 
-    pip install foxtrail-agent-trail langchain langchain-anthropic
+    pip install foxtrail-sdk langchain langchain-anthropic
     export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
     export ANTHROPIC_API_KEY=...
     python langgraph_example.py
@@ -9,9 +9,9 @@ start() must run before the first agent run. If you already use LangSmith
 (LANGSMITH_TRACING=true and a key), runs keep going there too.
 """
 
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-assistant")
+foxtrail_sdk.start(agent="orders-assistant")
 
 from langchain.agents import create_agent  # noqa: E402
 from langchain_core.tools import tool  # noqa: E402

@@ -1,8 +1,8 @@
 """Claude Agent SDK query() over a stand-in transport that replays Claude Code frames and
 makes a commit in the middle of the session, as an agent would."""
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-bot")
+foxtrail_sdk.start(agent="orders-bot")
 
 import asyncio  # noqa: E402
 import json  # noqa: E402

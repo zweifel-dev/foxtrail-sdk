@@ -1,8 +1,8 @@
-"""Started by `foxtrail-trail run python ...` through PYTHONPATH.
+"""Started by `foxtrail-sdk run python ...` through PYTHONPATH.
 
 First runs the `sitecustomize` this file hides (a distribution's own, or
 OpenTelemetry auto-instrumentation's), so the team's setup comes first;
-then calls `foxtrail_trail.start()`. Never stops the program.
+then calls `foxtrail_sdk.start()`. Never stops the program.
 """
 
 import os
@@ -36,15 +36,15 @@ def _report():
 
 def _start():
     try:
-        import foxtrail_trail
+        import foxtrail_sdk
     except ImportError:
         sys.stderr.write(
-            "foxtrail-trail: this Python can't import foxtrail_trail, so its agent runs are not "
-            "sent. Install foxtrail-agent-trail in the environment the program runs in.\n"
+            "foxtrail-sdk: this Python can't import foxtrail_sdk, so its agent runs are not "
+            "sent. Install foxtrail-sdk in the environment the program runs in.\n"
         )
         return
     try:
-        foxtrail_trail.start()
+        foxtrail_sdk.start()
     except Exception:
         pass
 

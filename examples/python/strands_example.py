@@ -1,6 +1,6 @@
 """Strands Agents (also on Bedrock AgentCore).
 
-    pip install foxtrail-agent-trail strands-agents
+    pip install foxtrail-sdk strands-agents
     export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
     python strands_example.py
 
@@ -8,9 +8,9 @@ Uses Strands' default model (Claude on Amazon Bedrock; AWS credentials needed).
 On AgentCore, where ADOT already sends to CloudWatch, Foxtrail is added next to it.
 """
 
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-assistant")
+foxtrail_sdk.start(agent="orders-assistant")
 
 from strands import Agent, tool  # noqa: E402
 

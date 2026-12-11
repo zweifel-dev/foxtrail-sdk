@@ -1,7 +1,7 @@
 """Strands Agents with a scripted model: one tool call, then an answer; then a failing tool."""
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-bot", step="triage")
+foxtrail_sdk.start(agent="orders-bot", step="triage")
 
 from strands import Agent, tool  # noqa: E402
 from strands.models.model import Model  # noqa: E402

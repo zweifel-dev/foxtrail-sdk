@@ -1,7 +1,7 @@
 """LangChain create_agent (LangGraph) with a scripted chat model; LangSmith not configured."""
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-bot")
+foxtrail_sdk.start(agent="orders-bot")
 
 from typing import Any, List, Optional  # noqa: E402
 

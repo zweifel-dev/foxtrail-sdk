@@ -3,8 +3,8 @@
 import pytest
 from helpers import never_key, survey
 
-from foxtrail_trail import allowlist
-from foxtrail_trail.allowlist import clean_value, filter_attributes, is_agent_span, span_key_allowed
+from foxtrail_sdk import allowlist
+from foxtrail_sdk.allowlist import clean_value, filter_attributes, is_agent_span, span_key_allowed
 
 FRAMEWORKS = sorted(survey())
 

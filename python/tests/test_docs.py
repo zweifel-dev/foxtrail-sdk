@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from foxtrail_trail import allowlist
+from foxtrail_sdk import allowlist
 
 DOC = os.path.join(os.path.dirname(__file__), "..", "..", "docs", "what-is-sent.md")
 

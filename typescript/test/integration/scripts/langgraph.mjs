@@ -1,5 +1,5 @@
 // LangGraph: start() switches the OpenInference LangChain instrumentation on.
-import { shutdown, start } from "foxtrail-agent-trail";
+import { shutdown, start } from "foxtrail-sdk";
 import { BaseChatModel } from "@langchain/core/language_models/chat_models";
 import { AIMessage } from "@langchain/core/messages";
 import { tool } from "@langchain/core/tools";

@@ -1,6 +1,6 @@
 """Microsoft Agent Framework.
 
-    pip install foxtrail-agent-trail agent-framework-core agent-framework-openai
+    pip install foxtrail-sdk agent-framework-core agent-framework-openai
     export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
     export OPENAI_API_KEY=...
     python agent_framework_example.py
@@ -8,9 +8,9 @@
 The framework's instrumentation is on by default (ENABLE_INSTRUMENTATION).
 """
 
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-assistant")
+foxtrail_sdk.start(agent="orders-assistant")
 
 import asyncio  # noqa: E402
 

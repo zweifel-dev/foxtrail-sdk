@@ -1,6 +1,6 @@
 // LangChain / LangGraph (through the OpenInference LangChain instrumentation).
 //
-//   npm install foxtrail-agent-trail @arizeai/openinference-instrumentation-langchain \
+//   npm install foxtrail-sdk @arizeai/openinference-instrumentation-langchain \
 //     @langchain/core @langchain/langgraph @langchain/anthropic zod
 //   export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
 //   export ANTHROPIC_API_KEY=...
@@ -9,7 +9,7 @@
 // start() switches the instrumentation on when it is installed. Call it before
 // the first agent run.
 
-import { shutdown, start } from "foxtrail-agent-trail";
+import { shutdown, start } from "foxtrail-sdk";
 import { ChatAnthropic } from "@langchain/anthropic";
 import { tool } from "@langchain/core/tools";
 import { createReactAgent } from "@langchain/langgraph/prebuilt";

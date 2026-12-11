@@ -1,6 +1,6 @@
-// Claude Agent SDK: the drop-in query() from foxtrail-agent-trail/claude, against a fake Claude Code CLI.
-import { query } from "foxtrail-agent-trail/claude";
-import { shutdown } from "foxtrail-agent-trail";
+// Claude Agent SDK: the drop-in query() from foxtrail-sdk/claude, against a fake Claude Code CLI.
+import { query } from "foxtrail-sdk/claude";
+import { shutdown } from "foxtrail-sdk";
 import { writeFileSync } from "node:fs";
 
 const seen = [];

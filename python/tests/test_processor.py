@@ -8,9 +8,9 @@ from helpers import HEAD1, HEAD2, Setup, never_key, survey
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.trace import SpanKind, Status, StatusCode
 
-from foxtrail_trail.exporter import FoxtrailExporter
-from foxtrail_trail.processor import error_type_from_events, langsmith_cache_tokens
-from foxtrail_trail.vcs import Refs
+from foxtrail_sdk.exporter import FoxtrailExporter
+from foxtrail_sdk.processor import error_type_from_events, langsmith_cache_tokens
+from foxtrail_sdk.vcs import Refs
 
 
 @pytest.fixture
@@ -160,7 +160,7 @@ def test_resource_merged_into_copy_only():
         attrs = dict(copy.resource.attributes)
         assert attrs["service.name"] == "orders-api"
         assert attrs["deployment.environment"] == "prod"
-        assert attrs["telemetry.distro.name"] == "foxtrail-agent-trail"
+        assert attrs["telemetry.distro.name"] == "foxtrail-sdk"
         assert attrs["foxtrail.agent"] == "orders-bot" and attrs["foxtrail.step"] == "triage"
         assert attrs["vcs.repository.url.full"] == "https://github.com/acme/orders.git"
         assert "host.name" not in attrs and "process.command_line" not in attrs

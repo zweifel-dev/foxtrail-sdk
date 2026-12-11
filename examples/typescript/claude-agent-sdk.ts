@@ -1,18 +1,18 @@
 // Claude Agent SDK.
 //
-//   npm install foxtrail-agent-trail @anthropic-ai/claude-agent-sdk
+//   npm install foxtrail-sdk @anthropic-ai/claude-agent-sdk
 //   export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
 //   export ANTHROPIC_API_KEY=...
 //   cd /path/to/your/repository
 //   npx tsx claude-agent-sdk.ts
 //
-// Import query() from foxtrail-agent-trail/claude instead of the SDK. It is the
+// Import query() from foxtrail-sdk/claude instead of the SDK. It is the
 // SDK's own query(): it also switches on Claude Code's telemetry for the session
 // and reports the commits the session makes. Everything else in the SDK is
 // re-exported unchanged.
 
-import { query } from "foxtrail-agent-trail/claude";
-import { shutdown } from "foxtrail-agent-trail";
+import { query } from "foxtrail-sdk/claude";
+import { shutdown } from "foxtrail-sdk";
 
 const messages = query({
   prompt: "Add a CHANGELOG.md entry for the new orders export, then commit it.",

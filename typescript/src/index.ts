@@ -1,12 +1,12 @@
 /**
- * foxtrail-agent-trail: send agent runs to Foxtrail.
+ * foxtrail-sdk: send agent runs to Foxtrail.
  *
  * ```ts
- * import { start } from "foxtrail-agent-trail";
+ * import { start } from "foxtrail-sdk";
  * start(); // reads FOXTRAIL_URL and FOXTRAIL_TOKEN
  * ```
  *
- * or with no code change: `node --import foxtrail-agent-trail/register agent.js`.
+ * or with no code change: `node --import foxtrail-sdk/register agent.js`.
  */
 import type { SpanProcessor } from "@opentelemetry/sdk-trace-base";
 import { ensureCore, flushCore, shutdownCore, startCore, state } from "./core.js";

@@ -1,4 +1,4 @@
-# Foxtrail agent trail
+# Foxtrail SDK
 
 Send your AI agents' runs to Foxtrail: which agent ran, its steps and tool calls, the model, tokens and cost, whether each step worked, and the commits the run made.
 
@@ -26,14 +26,14 @@ Set them as environment variables wherever your agent runs (your shell, the CI j
 Python 3.9 or later.
 
 ```
-pip install foxtrail-agent-trail
+pip install foxtrail-sdk
 ```
 
 Add these two lines at the very top of your program, before your agent framework runs anything:
 
 ```python
-import foxtrail_trail
-foxtrail_trail.start()
+import foxtrail_sdk
+foxtrail_sdk.start()
 ```
 
 That's all. Run your agent as usual and its runs appear in Foxtrail.
@@ -41,15 +41,15 @@ That's all. Run your agent as usual and its runs appear in Foxtrail.
 Or, with no code change, run your program through the wrapper:
 
 ```
-foxtrail-trail run python my_agent.py
+foxtrail-sdk run python my_agent.py
 ```
 
-The wrapper works with anything that starts Python: `foxtrail-trail run uv run my_agent.py`, `foxtrail-trail run pytest`, or a script installed by pip.
+The wrapper works with anything that starts Python: `foxtrail-sdk run uv run my_agent.py`, `foxtrail-sdk run pytest`, or a script installed by pip.
 
 ### Check the setup
 
 ```
-foxtrail-trail check
+foxtrail-sdk check
 ```
 
 It sends one test record and tells you, in plain words, one of:
@@ -64,10 +64,10 @@ It exits with a non-zero code when something is wrong, so you can use it in CI.
 ### Name the agent and step (optional)
 
 ```python
-foxtrail_trail.start(agent="release-notes", step="docs")
+foxtrail_sdk.start(agent="release-notes", step="docs")
 ```
 
-or `FOXTRAIL_AGENT=release-notes` and `FOXTRAIL_STEP=docs`, or `foxtrail-trail run --agent release-notes --step docs python my_agent.py`.
+or `FOXTRAIL_AGENT=release-notes` and `FOXTRAIL_STEP=docs`, or `foxtrail-sdk run --agent release-notes --step docs python my_agent.py`.
 
 ### Settings
 
@@ -94,7 +94,7 @@ Without `FOXTRAIL_URL` and `FOXTRAIL_TOKEN`, `start()` prints one warning and do
 | Claude Agent SDK | Nothing more. |
 | Strands Agents (also on AgentCore) | Nothing more. |
 | LangChain, LangGraph | Nothing more, but `start()` must run before the first agent run. |
-| OpenAI Agents SDK | Install with the extra: `pip install "foxtrail-agent-trail[openai-agents]"`. |
+| OpenAI Agents SDK | Install with the extra: `pip install "foxtrail-sdk[openai-agents]"`. |
 | Microsoft Agent Framework | Nothing more. |
 | Google ADK | Nothing more. |
 | Pydantic AI | Nothing more. |
@@ -111,8 +111,8 @@ If your program sets up its tracer provider after `start()`, that works too: you
 If your program uses a tracer provider that isn't the OpenTelemetry SDK's, add Foxtrail's processor yourself, after `start()`:
 
 ```python
-foxtrail_trail.start()
-my_provider.add_span_processor(foxtrail_trail.span_processor())
+foxtrail_sdk.start()
+my_provider.add_span_processor(foxtrail_sdk.span_processor())
 ```
 
 ### Short-lived functions
@@ -120,7 +120,7 @@ my_provider.add_span_processor(foxtrail_trail.span_processor())
 The package sends what is left when the program exits. In a function that is frozen between calls (AWS Lambda, Cloud Functions), send at the end of each call:
 
 ```python
-foxtrail_trail.flush()
+foxtrail_sdk.flush()
 ```
 
 ### Claude Code and `claude -p`
@@ -128,7 +128,7 @@ foxtrail_trail.flush()
 Run Claude Code through the wrapper and its sessions, and the commits they make, appear in Foxtrail:
 
 ```
-foxtrail-trail run claude -p "update the changelog"
+foxtrail-sdk run claude -p "update the changelog"
 ```
 
 The wrapper switches on Claude Code's telemetry, gives the session an id (unless you pass `--session-id`, `--resume` or `--continue`), and reports the commit and branch whenever they change during the session.
@@ -136,20 +136,20 @@ The wrapper switches on Claude Code's telemetry, gives the session an id (unless
 If you can't use the wrapper (Claude Code in a container, a GitHub Actions job, a Kubernetes job), print the settings to add:
 
 ```
-foxtrail-trail env                          # bash
-foxtrail-trail env --format powershell
-foxtrail-trail env --format dockerfile
-foxtrail-trail env --format github-actions
-foxtrail-trail env --format kubernetes
+foxtrail-sdk env                          # bash
+foxtrail-sdk env --format powershell
+foxtrail-sdk env --format dockerfile
+foxtrail-sdk env --format github-actions
+foxtrail-sdk env --format kubernetes
 ```
 
 The printed lines refer to your token through `FOXTRAIL_TOKEN` (or a secret); they never contain the token itself.
 
 ### Troubleshooting
 
-- **Nothing arrives.** Run `foxtrail-trail check` in the same environment. Then run your agent with `FOXTRAIL_DEBUG=1` to see each batch and any error.
-- **LangChain runs don't arrive.** `start()` must run before the first agent run; put it at the top of the program, or use `foxtrail-trail run`.
-- **`this Python can't import foxtrail_trail`.** `foxtrail-trail run` started a Python that doesn't have the package. Install it in the environment your program runs in.
+- **Nothing arrives.** Run `foxtrail-sdk check` in the same environment. Then run your agent with `FOXTRAIL_DEBUG=1` to see each batch and any error.
+- **LangChain runs don't arrive.** `start()` must run before the first agent run; put it at the top of the program, or use `foxtrail-sdk run`.
+- **`this Python can't import foxtrail_sdk`.** `foxtrail-sdk run` started a Python that doesn't have the package. Install it in the environment your program runs in.
 - **Commits made by a person show up on an agent's run.** The package reads the checkout's current commit. If a person commits in the same checkout while an agent runs, that commit is reported too. Give agents their own checkout or worktree.
 
 ## TypeScript
@@ -157,32 +157,32 @@ The printed lines refer to your token through `FOXTRAIL_TOKEN` (or a secret); th
 Node.js 18 or later.
 
 ```
-npm install foxtrail-agent-trail
+npm install foxtrail-sdk
 ```
 
 Start it once, at the top of your program:
 
 ```ts
-import { start } from "foxtrail-agent-trail";
+import { start } from "foxtrail-sdk";
 
 await start();
 ```
 
-That's all. Run your agent as usual and its runs appear in Foxtrail. In CommonJS, `require("foxtrail-agent-trail").start()` works the same way; awaiting it is optional.
+That's all. Run your agent as usual and its runs appear in Foxtrail. In CommonJS, `require("foxtrail-sdk").start()` works the same way; awaiting it is optional.
 
 Or, with no code change, load it when Node starts:
 
 ```
-node --import foxtrail-agent-trail/register agent.js
+node --import foxtrail-sdk/register agent.js
 ```
 
-(`node --require foxtrail-agent-trail/register agent.js` on Node versions before 18.19 and 20.6.) Or run your program through the wrapper:
+(`node --require foxtrail-sdk/register agent.js` on Node versions before 18.19 and 20.6.) Or run your program through the wrapper:
 
 ```
-npx foxtrail-trail run node agent.js
+npx foxtrail-sdk run node agent.js
 ```
 
-The wrapper works with `node`, `npx`, `npm`, `pnpm`, `yarn`, `tsx` and `ts-node`, for example `foxtrail-trail run npm start`. It installs the same `foxtrail-trail` command as the Python package, so `check`, `env` and `run claude` work the same way (see [Check the setup](#check-the-setup) and [Claude Code and `claude -p`](#claude-code-and-claude--p)).
+The wrapper works with `node`, `npx`, `npm`, `pnpm`, `yarn`, `tsx` and `ts-node`, for example `foxtrail-sdk run npm start`. It installs the same `foxtrail-sdk` command as the Python package, so `check`, `env` and `run claude` work the same way (see [Check the setup](#check-the-setup) and [Claude Code and `claude -p`](#claude-code-and-claude--p)).
 
 ### Name the agent and step (optional)
 
@@ -202,7 +202,7 @@ Without `FOXTRAIL_URL` and `FOXTRAIL_TOKEN`, `start()` prints one warning and do
 
 | Framework | What you do |
 | --- | --- |
-| Claude Agent SDK | Import `query` from `foxtrail-agent-trail/claude` instead of `@anthropic-ai/claude-agent-sdk` (see below). |
+| Claude Agent SDK | Import `query` from `foxtrail-sdk/claude` instead of `@anthropic-ai/claude-agent-sdk` (see below). |
 | Strands Agents (also on AgentCore) | Nothing more. |
 | Vercel AI SDK 7 | Install `@ai-sdk/otel`. `start()` registers it, so every call is traced. |
 | Vercel AI SDK 4 to 6 | Add `experimental_telemetry: { isEnabled: true }` to each `generateText` or `streamText` call. |
@@ -220,7 +220,7 @@ Your exporters, sampling and `OTEL_*` settings stay as they are, and they keep r
 OpenTelemetry JS 2.x and 3.x (and tracers built on them, such as ADOT and Datadog's) don't let a package join a tracer provider after it is built. Add Foxtrail's processor to the list where you build yours:
 
 ```ts
-import { foxtrailSpanProcessor } from "foxtrail-agent-trail";
+import { foxtrailSpanProcessor } from "foxtrail-sdk";
 
 const provider = new NodeTracerProvider({
   spanProcessors: [yourProcessor, foxtrailSpanProcessor()],
@@ -236,7 +236,7 @@ If the register entry or the wrapper loads before your own setup, your provider,
 The package sends what is left when the program ends on its own, or on `SIGTERM` or `SIGINT`. `process.exit()` stops Node at once, so send first:
 
 ```ts
-import { shutdown } from "foxtrail-agent-trail";
+import { shutdown } from "foxtrail-sdk";
 
 await shutdown();
 process.exit(0);
@@ -247,14 +247,14 @@ In a function that is frozen between calls (AWS Lambda, Cloud Functions), call `
 ### Claude Agent SDK
 
 ```ts
-import { query } from "foxtrail-agent-trail/claude";
+import { query } from "foxtrail-sdk/claude";
 ```
 
 It is the SDK's own `query()`, and everything else in the SDK is re-exported unchanged. It also switches on Claude Code's telemetry for the session (in `options.env` when you pass one; your values win) and reports the commits the session makes in `options.cwd`.
 
 ### Troubleshooting
 
-- **Nothing arrives.** Run `npx foxtrail-trail check` in the same environment. Then run your agent with `FOXTRAIL_DEBUG=1` to see each batch and any error.
+- **Nothing arrives.** Run `npx foxtrail-sdk check` in the same environment. Then run your agent with `FOXTRAIL_DEBUG=1` to see each batch and any error.
 - **Your program builds its own tracer provider and nothing arrives.** Add `foxtrailSpanProcessor()` to it, as above. With `FOXTRAIL_DEBUG=1` the package says when this is needed.
 - **The last runs are missing after `process.exit()`.** Call `await shutdown()` before it.
 - **npm prints `ERESOLVE overriding peer dependency` with OpenTelemetry JS 3.x.** The package keeps its own copy of the OpenTelemetry 2.x SDK it uses, and works with `@opentelemetry/api` 1.10. The warning is harmless.

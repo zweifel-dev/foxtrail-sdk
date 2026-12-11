@@ -80,7 +80,7 @@ describe("allowlist", () => {
     expect(RESOURCE_ATTRIBUTES.has("host.name")).toBe(false);
   });
 
-  const python = new URL("../../python/src/foxtrail_trail/allowlist.py", import.meta.url);
+  const python = new URL("../../python/src/foxtrail_sdk/allowlist.py", import.meta.url);
   it.skipIf(!existsSync(python))("matches the Python package's allowlist", () => {
     const text = readFileSync(python, "utf8");
     const block = (name: string) => {

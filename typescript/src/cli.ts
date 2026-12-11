@@ -1,11 +1,11 @@
 /**
- * `foxtrail-trail`: run an agent with Foxtrail on, check the settings, or
+ * `foxtrail-sdk`: run an agent with Foxtrail on, check the settings, or
  * print the environment lines for Claude Code.
  *
- *   foxtrail-trail run node agent.js        # node: adds --import foxtrail-agent-trail/register
- *   foxtrail-trail run claude -p "..."      # claude: telemetry environment, session id, commits
- *   foxtrail-trail check                    # sends one test record and says what Foxtrail answered
- *   foxtrail-trail env --format bash        # bash | powershell | dockerfile | github-actions | kubernetes
+ *   foxtrail-sdk run node agent.js        # node: adds --import foxtrail-sdk/register
+ *   foxtrail-sdk run claude -p "..."      # claude: telemetry environment, session id, commits
+ *   foxtrail-sdk check                    # sends one test record and says what Foxtrail answered
+ *   foxtrail-sdk env --format bash        # bash | powershell | dockerfile | github-actions | kubernetes
  */
 import { type ChildProcess, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -30,13 +30,13 @@ export type Out = {
 };
 const STD: Out = { out: (s) => process.stdout.write(`${s}\n`), err: (s) => process.stderr.write(`${s}\n`) };
 
-const USAGE = `foxtrail-trail ${VERSION}: send agent runs to Foxtrail
+const USAGE = `foxtrail-sdk ${VERSION}: send agent runs to Foxtrail
 
 Usage:
-  foxtrail-trail run <command> [args...]   Run a command with Foxtrail on
-  foxtrail-trail check [--url URL] [--token TOKEN]
+  foxtrail-sdk run <command> [args...]   Run a command with Foxtrail on
+  foxtrail-sdk check [--url URL] [--token TOKEN]
                                            Send one test record and say what Foxtrail answered
-  foxtrail-trail env [--format FORMAT] [--url URL] [--token TOKEN] [--agent NAME] [--step NAME]
+  foxtrail-sdk env [--format FORMAT] [--url URL] [--token TOKEN] [--agent NAME] [--step NAME]
                                            Print the environment for Claude Code and claude -p
                                            FORMAT: bash (default), powershell, dockerfile,
                                            github-actions, kubernetes
@@ -108,12 +108,12 @@ function supportsImportFlag(version = process.versions.node): boolean {
 export function registerFlag(cwd = process.cwd(), useImport = supportsImportFlag()): string {
   let byName = false;
   try {
-    createRequire(join(cwd, "noop.js")).resolve("foxtrail-agent-trail/register");
+    createRequire(join(cwd, "noop.js")).resolve("foxtrail-sdk/register");
     byName = true;
   } catch {
     byName = false;
   }
-  if (byName) return useImport ? "--import=foxtrail-agent-trail/register" : "--require=foxtrail-agent-trail/register";
+  if (byName) return useImport ? "--import=foxtrail-sdk/register" : "--require=foxtrail-sdk/register";
   const here = dirname(fileURLToPath(import.meta.url));
   if (useImport) return `--import=${pathToFileURL(join(here, "register.js")).href}`;
   return `--require="${join(here, "register.cjs").replace(/"/g, '\\"')}"`;
@@ -121,7 +121,7 @@ export function registerFlag(cwd = process.cwd(), useImport = supportsImportFlag
 
 export function withNodeOptions(existing: string | undefined, flag: string): string {
   const current = (existing ?? "").trim();
-  if (current.includes("foxtrail-agent-trail/register") || current.includes(flag)) return current;
+  if (current.includes("foxtrail-sdk/register") || current.includes(flag)) return current;
   return current ? `${current} ${flag}` : flag;
 }
 
@@ -129,14 +129,14 @@ const FORWARD: NodeJS.Signals[] = ["SIGTERM", "SIGHUP", "SIGQUIT", "SIGINT"];
 
 export async function run(command: string[], io: Out = STD): Promise<number> {
   if (command.length === 0) {
-    io.err("foxtrail-trail run: give the command to run, for example: foxtrail-trail run node agent.js");
+    io.err("foxtrail-sdk run: give the command to run, for example: foxtrail-sdk run node agent.js");
     return 2;
   }
   const settings = resolveSettings({});
   if (settings.debug) setDebug(true);
   const configured = !!(settings.url && settings.token) && !settings.disabled;
   if (!configured && !settings.disabled) {
-    io.err("foxtrail-trail: FOXTRAIL_URL and FOXTRAIL_TOKEN are not both set: running the command without Foxtrail.");
+    io.err("foxtrail-sdk: FOXTRAIL_URL and FOXTRAIL_TOKEN are not both set: running the command without Foxtrail.");
   }
   const [cmd, ...rest] = command;
   let args = rest;
@@ -156,7 +156,7 @@ export async function run(command: string[], io: Out = STD): Promise<number> {
   try {
     child = spawn(cmd, args, { stdio: "inherit", env, shell: process.platform === "win32" });
   } catch (e) {
-    io.err(`foxtrail-trail: could not start ${cmd}: ${e instanceof Error ? e.message : String(e)}`);
+    io.err(`foxtrail-sdk: could not start ${cmd}: ${e instanceof Error ? e.message : String(e)}`);
     return 127;
   }
 
@@ -206,7 +206,7 @@ export async function run(command: string[], io: Out = STD): Promise<number> {
   for (const [sig, h] of handlers) process.removeListener(sig, h);
   if (result.error) {
     const code = (result.error as NodeJS.ErrnoException).code === "ENOENT" ? 127 : 126;
-    io.err(`foxtrail-trail: could not run ${cmd}: ${result.error.message}`);
+    io.err(`foxtrail-sdk: could not run ${cmd}: ${result.error.message}`);
     return code;
   }
   if (result.signal) {
@@ -363,7 +363,7 @@ export async function main(argv: string[], io: Out = STD): Promise<number> {
     if (command === "env") {
       const format = (flagValue(rest, "--format") ?? "bash") as Format;
       if (!FORMATS.includes(format)) {
-        io.err(`foxtrail-trail env: unknown format "${format}". Use one of: ${FORMATS.join(", ")}.`);
+        io.err(`foxtrail-sdk env: unknown format "${format}". Use one of: ${FORMATS.join(", ")}.`);
         return 2;
       }
       const settings = resolveSettings({
@@ -373,16 +373,16 @@ export async function main(argv: string[], io: Out = STD): Promise<number> {
         step: flagValue(rest, "--step"),
       });
       if (!settings.url) {
-        io.err("foxtrail-trail env: set FOXTRAIL_URL or pass --url https://foxtrail.example.com");
+        io.err("foxtrail-sdk env: set FOXTRAIL_URL or pass --url https://foxtrail.example.com");
         return 2;
       }
       io.out(envText(settings, format));
       return 0;
     }
-    io.err(`foxtrail-trail: unknown command "${command}".\n\n${USAGE}`);
+    io.err(`foxtrail-sdk: unknown command "${command}".\n\n${USAGE}`);
     return 2;
   } catch (e) {
-    io.err(`foxtrail-trail: ${e instanceof Error ? e.message : String(e)}`);
+    io.err(`foxtrail-sdk: ${e instanceof Error ? e.message : String(e)}`);
     return 1;
   }
 }

@@ -1,5 +1,5 @@
 /**
- * `node -r foxtrail-agent-trail/register agent.js` (CommonJS preload).
+ * `node -r foxtrail-sdk/register agent.js` (CommonJS preload).
  * Framework switches finish in the background, before the app's first
  * asynchronous step in practice.
  */

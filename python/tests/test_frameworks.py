@@ -7,11 +7,11 @@ from urllib.parse import unquote
 
 import pytest
 
-from foxtrail_trail import hooks
-from foxtrail_trail.frameworks import claude_env, langsmith, openai_agents, pydantic_ai
-from foxtrail_trail.resource import parse_resource_attributes
-from foxtrail_trail.settings import Settings
-from foxtrail_trail.vcs import Refs
+from foxtrail_sdk import hooks
+from foxtrail_sdk.frameworks import claude_env, langsmith, openai_agents, pydantic_ai
+from foxtrail_sdk.resource import parse_resource_attributes
+from foxtrail_sdk.settings import Settings
+from foxtrail_sdk.vcs import Refs
 
 SETTINGS = Settings(url="https://foxtrail.example.com", token="foxtrail_otel_abc", agent="orders-bot", step="triage")
 REFS = Refs("https://github.com/acme/orders.git", "feature/a,b=c", "a" * 40)
@@ -21,20 +21,20 @@ REFS = Refs("https://github.com/acme/orders.git", "feature/a,b=c", "a" * 40)
 
 
 def test_framework_switch_failure_is_contained(monkeypatch, server):
-    import foxtrail_trail
-    from foxtrail_trail import frameworks
+    import foxtrail_sdk
+    from foxtrail_sdk import frameworks
 
     monkeypatch.setattr(frameworks.langsmith, "configure", lambda *a: 1 / 0)
     monkeypatch.setattr(frameworks.hooks, "installed", lambda name: True)
-    assert foxtrail_trail.start(url=server.url, token="t") is True
+    assert foxtrail_sdk.start(url=server.url, token="t") is True
 
 
 def test_switch_on_failure_is_contained(monkeypatch, server):
-    import foxtrail_trail
-    from foxtrail_trail import frameworks
+    import foxtrail_sdk
+    from foxtrail_sdk import frameworks
 
     monkeypatch.setattr(frameworks, "switch_on", lambda trail: 1 / 0)
-    assert foxtrail_trail.start(url=server.url, token="t") is True
+    assert foxtrail_sdk.start(url=server.url, token="t") is True
 
 
 # ------------------------------------------------------------ LangSmith

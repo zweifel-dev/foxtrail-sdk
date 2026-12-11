@@ -1,8 +1,8 @@
 /**
- * `foxtrail-agent-trail/claude`: the Claude Agent SDK with Foxtrail on.
+ * `foxtrail-sdk/claude`: the Claude Agent SDK with Foxtrail on.
  *
  * ```ts
- * import { query } from "foxtrail-agent-trail/claude"; // instead of "@anthropic-ai/claude-agent-sdk"
+ * import { query } from "foxtrail-sdk/claude"; // instead of "@anthropic-ai/claude-agent-sdk"
  * ```
  *
  * Everything the SDK exports is re-exported; `query` is wrapped (see

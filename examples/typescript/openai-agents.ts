@@ -1,6 +1,6 @@
 // OpenAI Agents SDK.
 //
-//   npm install foxtrail-agent-trail @arizeai/openinference-instrumentation-openai-agents \
+//   npm install foxtrail-sdk @arizeai/openinference-instrumentation-openai-agents \
 //     @openai/agents zod
 //   export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
 //   export OPENAI_API_KEY=...
@@ -9,7 +9,7 @@
 // start() adds the OpenInference bridge as an extra trace processor. Traces
 // still reach the OpenAI dashboard as before.
 
-import { shutdown, start } from "foxtrail-agent-trail";
+import { shutdown, start } from "foxtrail-sdk";
 import { Agent, run, tool } from "@openai/agents";
 import { z } from "zod";
 

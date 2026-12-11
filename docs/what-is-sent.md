@@ -1,4 +1,4 @@
-# What the agent trail sends
+# What the Foxtrail SDK sends
 
 The package sends Foxtrail the shape of each agent run: which agent ran, which steps and tools it used, which model it called, how many tokens that took, whether each step worked, and which commits the run worked on. It never sends what the agent read or wrote.
 
@@ -103,7 +103,7 @@ And any attribute whose name starts with `vcs.` or `foxtrail.`.
 Each batch names its sender with:
 
 - `service.name`: your own (from `OTEL_SERVICE_NAME`, `OTEL_RESOURCE_ATTRIBUTES` or your tracer provider), else the agent name, else the script name.
-- `telemetry.distro.name` (`foxtrail-agent-trail`) and `telemetry.distro.version`.
+- `telemetry.distro.name` (`foxtrail-sdk`) and `telemetry.distro.version`.
 - `foxtrail.autonomous`: `true` unless you start the package with `autonomous=False` (an assistant a person drives).
 - `foxtrail.agent` and `foxtrail.step`, when you set them.
 - `vcs.repository.url.full`: the `origin` remote of the working copy, with any user name, password or token removed. Local folder paths are not sent.
@@ -113,7 +113,7 @@ When the package joins a tracer provider you already have, it also keeps these f
 
 ## Commit records for Claude Code
 
-For Claude Code sessions (through the Claude Agent SDK, or `foxtrail-trail run claude`), the package sends a small record named `foxtrail.refs` when the checkout's commit or branch changes during the session, and once when the session ends. It carries only:
+For Claude Code sessions (through the Claude Agent SDK, or `foxtrail-sdk run claude`), the package sends a small record named `foxtrail.refs` when the checkout's commit or branch changes during the session, and once when the session ends. It carries only:
 
 - `foxtrail.harness` (`claude_code`)
 - `session.id` (Claude Code's session id)

@@ -1,6 +1,6 @@
 """Pydantic AI.
 
-    pip install foxtrail-agent-trail "pydantic-ai-slim[anthropic]"
+    pip install foxtrail-sdk "pydantic-ai-slim[anthropic]"
     export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
     export ANTHROPIC_API_KEY=...
     python pydantic_ai_example.py
@@ -9,9 +9,9 @@ The package turns on Pydantic AI's instrumentation (Agent.instrument_all()),
 unless you have set it up yourself (for example with Logfire).
 """
 
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-assistant")
+foxtrail_sdk.start(agent="orders-assistant")
 
 from pydantic_ai import Agent  # noqa: E402
 

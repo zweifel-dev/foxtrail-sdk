@@ -33,7 +33,7 @@ def instrument(_module=None) -> bool:
     try:
         from openinference.instrumentation.openai_agents import OpenAIAgentsInstrumentor
     except Exception:
-        debug("OpenAI Agents: install foxtrail-agent-trail[openai-agents] to send its runs")
+        debug("OpenAI Agents: install foxtrail-sdk[openai-agents] to send its runs")
         return False
     instrumentor = OpenAIAgentsInstrumentor()
     if instrumentor.is_instrumented_by_opentelemetry:

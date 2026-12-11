@@ -1,6 +1,6 @@
 // A program that already sends OpenTelemetry somewhere else.
 //
-//   npm install foxtrail-agent-trail @strands-agents/sdk
+//   npm install foxtrail-sdk @strands-agents/sdk
 //   export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
 //   npx tsx existing-provider.ts
 //
@@ -14,7 +14,7 @@
 // from @opentelemetry/sdk-trace. On 1.x, start() alone adds Foxtrail to your
 // provider.
 
-import { foxtrailSpanProcessor, shutdown, start } from "foxtrail-agent-trail";
+import { foxtrailSpanProcessor, shutdown, start } from "foxtrail-sdk";
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-proto";
 import { resourceFromAttributes } from "@opentelemetry/resources";
 import { BatchSpanProcessor, NodeTracerProvider } from "@opentelemetry/sdk-trace-node";

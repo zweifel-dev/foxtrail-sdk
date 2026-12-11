@@ -42,9 +42,9 @@ def _python(venv):
     exe = os.path.join(VENVS, venv, "bin", "python")
     if not os.path.exists(exe):
         pytest.skip(f"virtualenv {venv} not found under {VENVS}")
-    found = subprocess.run([exe, "-c", "import foxtrail_trail"], capture_output=True)
+    found = subprocess.run([exe, "-c", "import foxtrail_sdk"], capture_output=True)
     if found.returncode != 0:
-        pytest.skip(f"foxtrail-agent-trail is not installed in {venv}")
+        pytest.skip(f"foxtrail-sdk is not installed in {venv}")
     return exe
 
 
@@ -155,7 +155,7 @@ def test_existing_provider_is_joined(server, tmp_path):
         "team = InMemorySpanExporter(); p = TracerProvider(); p.add_span_processor(SimpleSpanProcessor(team))\n"
         "trace.set_tracer_provider(p)\n"
         f"exec(open({os.path.join(APPS, 'strands_app.py')!r}).read())\n"
-        "from foxtrail_trail import runtime\n"
+        "from foxtrail_sdk import runtime\n"
         "assert runtime.current().mode == 'attached'\n"
         "spans = team.get_finished_spans()\n"
         "assert any(e for s in spans for e in s.events), 'the team still gets everything'\n"

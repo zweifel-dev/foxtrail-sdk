@@ -138,7 +138,7 @@ function check(spans: DecodedSpan[], c: Case, repo: { dir: string; head: string 
     expect(s.resource["foxtrail.agent"]).toBe("orders-agent");
     expect(s.resource["foxtrail.autonomous"]).toBe(true);
     expect(s.resource["vcs.repository.url.full"]).toBe("https://github.com/acme/orders.git");
-    expect(s.resource["telemetry.distro.name"]).toBe("foxtrail-agent-trail");
+    expect(s.resource["telemetry.distro.name"]).toBe("foxtrail-sdk");
   }
   const found = new Set(spans.flatMap((s) => Object.entries(s.attributes).map(([k, v]) => `${k}=${v}`)));
   for (const m of c.markers) expect(found.has(m), `${c.framework}: missing ${m}; have ${[...found].filter((x) => /operation|kind|type/.test(x)).join(", ")}`).toBe(true);

@@ -1,7 +1,7 @@
 """OpenAI Agents SDK with its real OpenAI client over a mocked HTTP transport (no network)."""
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-bot")
+foxtrail_sdk.start(agent="orders-bot")
 
 import asyncio  # noqa: E402
 import json  # noqa: E402

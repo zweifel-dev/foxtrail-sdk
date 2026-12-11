@@ -1,7 +1,7 @@
 """Pydantic AI with a function model."""
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-bot")
+foxtrail_sdk.start(agent="orders-bot")
 
 from pydantic_ai import Agent  # noqa: E402
 from pydantic_ai.messages import ModelResponse, RetryPromptPart, TextPart, ToolCallPart, ToolReturnPart  # noqa: E402

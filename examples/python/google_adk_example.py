@@ -1,14 +1,14 @@
 """Google Agent Development Kit (ADK).
 
-    pip install foxtrail-agent-trail google-adk
+    pip install foxtrail-sdk google-adk
     export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
     export GOOGLE_API_KEY=...
     python google_adk_example.py
 """
 
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-assistant")
+foxtrail_sdk.start(agent="orders-assistant")
 
 import asyncio  # noqa: E402
 

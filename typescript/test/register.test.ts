@@ -20,7 +20,7 @@ trace.getTracer("demo").startSpan("invoke_agent LABEL", { attributes: { "gen_ai.
 `;
 
 describe("register entry", () => {
-  it("node --import foxtrail-agent-trail/register (ESM)", async () => {
+  it("node --import foxtrail-sdk/register (ESM)", async () => {
     const r = await runScript(ESM_AGENT.replace("LABEL", "esm"), { env, nodeArgs: ["--import", `${DIST}register.js`] });
     expect(r.stderr).toBe("");
     expect(r.code).toBe(0);
@@ -30,7 +30,7 @@ describe("register entry", () => {
     expect(span.attributes["vcs.ref.head.name"]).toBe("main");
   });
 
-  it("node -r foxtrail-agent-trail/register (CommonJS)", async () => {
+  it("node -r foxtrail-sdk/register (CommonJS)", async () => {
     const src = `const { trace } = require(require("node:path").join("DISTDIR", "../node_modules/@opentelemetry/api"));
 trace.getTracer("demo").startSpan("invoke_agent cjs", { attributes: { "gen_ai.operation.name": "invoke_agent" } }).end();`;
     const r = await runScript(src, { env, ext: ".cjs", nodeArgs: ["-r", `${DIST}register.cjs`] });

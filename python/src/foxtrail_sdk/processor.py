@@ -70,7 +70,7 @@ class FoxtrailSpanProcessor(SpanProcessor):
     """Copies agent spans, cleaned, to Foxtrail's own batch processor.
 
     Add it to a `TracerProvider` the team builds when the package cannot
-    do it for them: `provider.add_span_processor(foxtrail_trail.span_processor())`.
+    do it for them: `provider.add_span_processor(foxtrail_sdk.span_processor())`.
     """
 
     def __init__(

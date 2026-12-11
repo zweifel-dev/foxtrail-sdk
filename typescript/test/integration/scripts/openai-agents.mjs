@@ -1,5 +1,5 @@
 // OpenAI Agents JS: start() adds the OpenInference bridge as an extra trace processor.
-import { shutdown, start } from "foxtrail-agent-trail";
+import { shutdown, start } from "foxtrail-sdk";
 import { Agent, OpenAIChatCompletionsModel, run, tool } from "@openai/agents";
 import { z } from "zod";
 

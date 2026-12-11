@@ -1,7 +1,7 @@
 """Send agent runs to Foxtrail.
 
-    import foxtrail_trail
-    foxtrail_trail.start()   # reads FOXTRAIL_URL and FOXTRAIL_TOKEN
+    import foxtrail_sdk
+    foxtrail_sdk.start()   # reads FOXTRAIL_URL and FOXTRAIL_TOKEN
 
 Only structural fields leave the process (see docs/what-is-sent.md):
 prompts, outputs, tool arguments and results, and error messages never

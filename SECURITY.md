@@ -1,6 +1,6 @@
 # Security
 
-The agent trail runs inside your agents, so we treat any way it could send more than [What is sent](docs/what-is-sent.md) lists, send it somewhere other than your Foxtrail address, or stop or slow down an agent as a security problem.
+The Foxtrail SDK runs inside your agents, so we treat any way it could send more than [What is sent](docs/what-is-sent.md) lists, send it somewhere other than your Foxtrail address, or stop or slow down an agent as a security problem.
 
 ## Report a problem
 

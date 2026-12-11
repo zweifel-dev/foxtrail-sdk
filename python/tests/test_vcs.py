@@ -3,8 +3,8 @@ import os
 import pytest
 from conftest import commit, git, make_repo
 
-from foxtrail_trail import vcs
-from foxtrail_trail.vcs import Reader, Refs, ci_refs, clean_url, discover, remote_url
+from foxtrail_sdk import vcs
+from foxtrail_sdk.vcs import Reader, Refs, ci_refs, clean_url, discover, remote_url
 
 
 def test_branch_head_and_remote(repo):

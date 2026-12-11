@@ -1,8 +1,8 @@
-"""`foxtrail-trail`: run, check, env.
+"""`foxtrail-sdk`: run, check, env.
 
-    foxtrail-trail run [--agent NAME] [--step NAME] [--] <command...>
-    foxtrail-trail check [--url URL] [--token TOKEN]
-    foxtrail-trail env [--format bash|powershell|dockerfile|github-actions|kubernetes]
+    foxtrail-sdk run [--agent NAME] [--step NAME] [--] <command...>
+    foxtrail-sdk check [--url URL] [--token TOKEN]
+    foxtrail-sdk env [--format bash|powershell|dockerfile|github-actions|kubernetes]
 """
 
 from __future__ import annotations
@@ -128,7 +128,7 @@ class _Watch:
         self.session_id = session_id
         self.path = path
         self._stop = threading.Event()
-        self._thread = threading.Thread(target=self._loop, name="foxtrail-trail-watch", daemon=True)
+        self._thread = threading.Thread(target=self._loop, name="foxtrail-sdk-watch", daemon=True)
 
     def start(self) -> None:
         self.trail.watcher.begin(self.session_id, self.path)
@@ -156,10 +156,10 @@ def _run_child(cmd: List[str], env: Dict[str, str]) -> int:
     try:
         child = subprocess.Popen([resolved] + cmd[1:], env=env)
     except FileNotFoundError:
-        _err(f"foxtrail-trail: command not found: {cmd[0]}")
+        _err(f"foxtrail-sdk: command not found: {cmd[0]}")
         return 127
     except PermissionError:
-        _err(f"foxtrail-trail: permission denied: {cmd[0]}")
+        _err(f"foxtrail-sdk: permission denied: {cmd[0]}")
         return 126
     previous = {}
 
@@ -191,7 +191,7 @@ def _run_child(cmd: List[str], env: Dict[str, str]) -> int:
 
 def run(cmd: List[str], agent: Optional[str] = None, step: Optional[str] = None) -> int:
     if not cmd:
-        _err("foxtrail-trail run: give a command, for example: foxtrail-trail run python agent.py")
+        _err("foxtrail-sdk run: give a command, for example: foxtrail-sdk run python agent.py")
         return 2
     env = dict(os.environ)
     if agent:
@@ -202,7 +202,7 @@ def run(cmd: List[str], agent: Optional[str] = None, step: Optional[str] = None)
     if not settings.active:
         if not settings.disabled:
             _err(
-                "foxtrail-trail: FOXTRAIL_URL and FOXTRAIL_TOKEN are not set, so agent runs are "
+                "foxtrail-sdk: FOXTRAIL_URL and FOXTRAIL_TOKEN are not set, so agent runs are "
                 "not sent to Foxtrail. Running the command as usual."
             )
         return _run_child(cmd, env)
@@ -398,7 +398,7 @@ def render_env(variables: List[Tuple[str, str]], fmt: str) -> str:
 def env(fmt: str = "bash", autonomous: Optional[bool] = None) -> int:
     settings = Settings.load()
     if not settings.url:
-        _err(f"foxtrail-trail: FOXTRAIL_URL is not set; {PLACEHOLDER_URL} is shown in its place.")
+        _err(f"foxtrail-sdk: FOXTRAIL_URL is not set; {PLACEHOLDER_URL} is shown in its place.")
     _out(render_env(env_variables(settings, fmt, autonomous), fmt))
     return 0
 
@@ -408,16 +408,16 @@ def env(fmt: str = "bash", autonomous: Optional[bool] = None) -> int:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="foxtrail-trail",
+        prog="foxtrail-sdk",
         description="Send AI agent runs to Foxtrail. Settings: FOXTRAIL_URL and FOXTRAIL_TOKEN.",
     )
-    parser.add_argument("--version", action="version", version=f"foxtrail-agent-trail {__version__}")
+    parser.add_argument("--version", action="version", version=f"foxtrail-sdk {__version__}")
     sub = parser.add_subparsers(dest="command", metavar="{run,check,env}")
     p_run = sub.add_parser(
         "run",
         help="run a command with agent telemetry switched on",
         description="Run a command with agent telemetry switched on: Python programs call "
-        "foxtrail_trail.start() at startup; `claude` gets Claude Code's telemetry settings and "
+        "foxtrail_sdk.start() at startup; `claude` gets Claude Code's telemetry settings and "
         "a session id, and the commits it makes are reported; any other command gets Claude "
         "Code's telemetry settings in its environment. The command's exit code is returned.",
     )

@@ -3,7 +3,7 @@
 const { trace, context } = require("@opentelemetry/api");
 const { TracerProvider, InMemorySpanExporter, SimpleSpanProcessor } = require("@opentelemetry/sdk-trace");
 const { AsyncLocalStorageContextManager } = require("@opentelemetry/context-async-hooks");
-const { foxtrailSpanProcessor, shutdown, start } = require("foxtrail-agent-trail");
+const { foxtrailSpanProcessor, shutdown, start } = require("foxtrail-sdk");
 
 const theirs = new InMemorySpanExporter();
 const provider = new TracerProvider({ spanProcessors: [new SimpleSpanProcessor({ exporter: theirs }), foxtrailSpanProcessor({ agent: "orders-agent" })] });

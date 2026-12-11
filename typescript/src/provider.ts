@@ -14,7 +14,7 @@
  *   `spanProcessors` list of the provider they build.
  *
  * When the package registered its own provider and the program registers one
- * later (the register entry and `foxtrail-trail run` load before the
+ * later (the register entry and `foxtrail-sdk run` load before the
  * program's own setup), the program's provider, context manager and
  * propagator take over as if the package had not been there, and the
  * package then joins the new provider by the rules above. Without this the
@@ -88,7 +88,7 @@ export function join(provider: object | undefined, processor: SpanProcessor): At
   return "manual";
 }
 
-const GIVE_WAY = Symbol.for("foxtrail-agent-trail.giveWay");
+const GIVE_WAY = Symbol.for("foxtrail-sdk.giveWay");
 type Patched = Record<PropertyKey, unknown>;
 
 /** Undo the give-way patches (tests, and once the program has taken over). */

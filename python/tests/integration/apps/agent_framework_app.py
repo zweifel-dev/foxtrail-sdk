@@ -1,7 +1,7 @@
 """Microsoft Agent Framework with a scripted chat client."""
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-bot")
+foxtrail_sdk.start(agent="orders-bot")
 
 import asyncio  # noqa: E402
 

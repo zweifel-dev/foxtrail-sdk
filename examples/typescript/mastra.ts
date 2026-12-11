@@ -1,6 +1,6 @@
 // Mastra.
 //
-//   npm install foxtrail-agent-trail @mastra/core @mastra/observability @mastra/otel-bridge zod
+//   npm install foxtrail-sdk @mastra/core @mastra/observability @mastra/otel-bridge zod
 //   export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
 //   export ANTHROPIC_API_KEY=...
 //   npx tsx mastra.ts
@@ -8,7 +8,7 @@
 // Mastra sends OpenTelemetry only through its bridge, so add the bridge to your
 // Mastra config (the `observability` block below). start() provides the rest.
 
-import { shutdown, start } from "foxtrail-agent-trail";
+import { shutdown, start } from "foxtrail-sdk";
 import { Mastra } from "@mastra/core";
 import { Agent } from "@mastra/core/agent";
 import { createTool } from "@mastra/core/tools";

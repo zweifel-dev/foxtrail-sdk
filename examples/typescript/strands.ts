@@ -1,13 +1,13 @@
 // Strands Agents (also on Bedrock AgentCore).
 //
-//   npm install foxtrail-agent-trail @strands-agents/sdk zod
+//   npm install foxtrail-sdk @strands-agents/sdk zod
 //   export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
 //   npx tsx strands.ts
 //
 // Uses Strands' default model (Claude on Amazon Bedrock; AWS credentials needed).
 // On AgentCore, where ADOT already sends to CloudWatch, Foxtrail is added next to it.
 
-import { shutdown, start } from "foxtrail-agent-trail";
+import { shutdown, start } from "foxtrail-sdk";
 import { Agent, tool } from "@strands-agents/sdk";
 import { z } from "zod";
 

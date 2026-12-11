@@ -1,6 +1,6 @@
 """Claude Agent SDK.
 
-    pip install foxtrail-agent-trail claude-agent-sdk
+    pip install foxtrail-sdk claude-agent-sdk
     export FOXTRAIL_URL=https://foxtrail.example.com FOXTRAIL_TOKEN=foxtrail_otel_...
     export ANTHROPIC_API_KEY=...
     cd /path/to/your/repository
@@ -10,9 +10,9 @@ The package switches on Claude Code's telemetry for the session, and
 reports the commits the session makes.
 """
 
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="changelog-writer", step="docs")
+foxtrail_sdk.start(agent="changelog-writer", step="docs")
 
 import anyio  # noqa: E402
 from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query  # noqa: E402

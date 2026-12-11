@@ -6,7 +6,7 @@
  * schemas, error messages and stack traces, span events, links, status
  * descriptions, user ids and anything a framework adds later.
  *
- * The Python package (`foxtrail_trail/allowlist.py`) and
+ * The Python package (`foxtrail_sdk/allowlist.py`) and
  * docs/what-is-sent.md list the same keys; tests keep them in step.
  */
 import type { AttributeValue, Attributes } from "@opentelemetry/api";

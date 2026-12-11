@@ -11,9 +11,9 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.trace import NoOpTracerProvider
 
-import foxtrail_trail
-from foxtrail_trail import provider, runtime
-from foxtrail_trail.exporter import FoxtrailExporter
+import foxtrail_sdk
+from foxtrail_sdk import provider, runtime
+from foxtrail_sdk.exporter import FoxtrailExporter
 
 
 def _chat(name="chat orders-model"):
@@ -24,25 +24,25 @@ def _chat(name="chat orders-model"):
 
 
 def _start(server, **kw):
-    return foxtrail_trail.start(url=server.url, token="foxtrail_otel_test", **kw)
+    return foxtrail_sdk.start(url=server.url, token="foxtrail_otel_test", **kw)
 
 
 def test_not_configured_warns_once_and_does_nothing(caplog):
-    caplog.set_level(logging.WARNING, logger="foxtrail_trail")
-    assert foxtrail_trail.start() is False
-    assert foxtrail_trail.start() is False
+    caplog.set_level(logging.WARNING, logger="foxtrail_sdk")
+    assert foxtrail_sdk.start() is False
+    assert foxtrail_sdk.start() is False
     warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
     assert len(warnings) == 1
     assert "FOXTRAIL_URL and FOXTRAIL_TOKEN" in warnings[0].getMessage()
     assert isinstance(trace.get_tracer_provider(), trace.ProxyTracerProvider)
-    assert foxtrail_trail.span_processor() is None
-    foxtrail_trail.shutdown()
-    assert foxtrail_trail.flush() is True
+    assert foxtrail_sdk.span_processor() is None
+    foxtrail_sdk.shutdown()
+    assert foxtrail_sdk.flush() is True
 
 
 def test_disabled(monkeypatch, server, caplog):
     monkeypatch.setenv("FOXTRAIL_DISABLED", "1")
-    caplog.set_level(logging.WARNING, logger="foxtrail_trail")
+    caplog.set_level(logging.WARNING, logger="foxtrail_sdk")
     assert _start(server) is False
     assert not caplog.records
     assert isinstance(trace.get_tracer_provider(), trace.ProxyTracerProvider)
@@ -56,7 +56,7 @@ def test_installs_provider_and_sends(server, repo, monkeypatch):
     _chat()
     _chat("GET /orders")  # agent span too (has the marker)
     trace.get_tracer("web").start_span("GET /health").end()  # not an agent span
-    foxtrail_trail.flush()
+    foxtrail_sdk.flush()
     req = server.requests[0]
     assert req.path == "/api/otel/v1/traces"
     assert req.headers["Authorization"] == "Bearer foxtrail_otel_test"
@@ -67,7 +67,7 @@ def test_installs_provider_and_sends(server, repo, monkeypatch):
     s = spans[0]
     assert "gen_ai.input.messages" not in s.attrs
     assert s.resource["foxtrail.agent"] == "orders-bot"
-    assert s.resource["telemetry.distro.name"] == "foxtrail-agent-trail"
+    assert s.resource["telemetry.distro.name"] == "foxtrail-sdk"
     assert s.resource["vcs.repository.url.full"] == "https://github.com/acme/orders.git"
     assert s.resource["vcs.ref.head.name"] == "main"
     assert s.attrs["vcs.ref.head.name"] == "main"
@@ -78,7 +78,7 @@ def test_start_is_idempotent(server):
     assert _start(server) is True
     trail = runtime.current()
     assert _start(server, agent="other") is True
-    assert foxtrail_trail.start() is True
+    assert foxtrail_sdk.start() is True
     assert runtime.current() is trail
     tp = trace.get_tracer_provider()
     assert sum(p is trail.processor for p in tp._active_span_processor._span_processors) == 1
@@ -93,7 +93,7 @@ def test_joins_existing_sdk_provider(server):
     assert runtime.current().mode == provider.ATTACHED
     assert trace.get_tracer_provider() is team
     _chat()
-    foxtrail_trail.flush()
+    foxtrail_sdk.flush()
     assert [s.name for s in server.spans()] == ["chat orders-model"]
     # the team's own export is unchanged, content included
     mine = team_exporter.get_finished_spans()
@@ -105,14 +105,14 @@ def test_non_sdk_provider_is_left_alone(server):
     assert _start(server) is True
     assert runtime.current().mode == provider.MANUAL
     assert isinstance(trace.get_tracer_provider(), NoOpTracerProvider)
-    processor = foxtrail_trail.span_processor()
+    processor = foxtrail_sdk.span_processor()
     assert processor is not None
     # the team can add it to a provider of their own
     mine = TracerProvider()
     mine.add_span_processor(processor)
     with mine.get_tracer("x").start_as_current_span("chat", attributes={"gen_ai.operation.name": "chat"}):
         pass
-    foxtrail_trail.flush()
+    foxtrail_sdk.flush()
     assert [s.name for s in server.spans()] == ["chat"]
     mine.shutdown()
 
@@ -126,7 +126,7 @@ def test_program_provider_set_later_takes_over(server):
     trace.set_tracer_provider(team)  # the program's own setup, after start()
     assert trace.get_tracer_provider() is team is not ours
     _chat()
-    foxtrail_trail.flush()
+    foxtrail_sdk.flush()
     assert len(team_exporter.get_finished_spans()) == 1
     assert [s.name for s in server.spans()] == ["chat orders-model"]
     # a third provider is refused as usual
@@ -137,8 +137,8 @@ def test_program_provider_set_later_takes_over(server):
 def test_shutdown_flushes_and_is_idempotent(server):
     assert _start(server) is True
     _chat()
-    foxtrail_trail.shutdown()
-    foxtrail_trail.shutdown()
+    foxtrail_sdk.shutdown()
+    foxtrail_sdk.shutdown()
     assert len(server.spans()) == 1
     _chat()  # after shutdown: dropped quietly
 
@@ -161,7 +161,7 @@ def test_export_failures_are_silent(server, caplog):
     server.status = 500
     assert _start(server) is True
     _chat()
-    assert foxtrail_trail.flush() in (True, False)
+    assert foxtrail_sdk.flush() in (True, False)
     assert len(server.requests) == 1  # 500 is not retried
     assert not [r for r in caplog.records if r.levelno >= logging.WARNING]
 
@@ -203,7 +203,7 @@ def test_team_otlp_settings_never_reach_foxtrail(server, monkeypatch):
     monkeypatch.setenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "http://127.0.0.1:9/elsewhere")
     assert _start(server) is True
     _chat()
-    foxtrail_trail.flush()
+    foxtrail_sdk.flush()
     req = server.requests[0]
     assert req.path == "/api/otel/v1/traces"
     joined = " ".join(f"{k}={v}" for k, v in req.headers.items()).lower()
@@ -216,7 +216,7 @@ def test_debug_logs_export_failures(monkeypatch, server, capsys):
     server.status = 401
     assert _start(server) is True
     _chat()
-    foxtrail_trail.flush()
+    foxtrail_sdk.flush()
     assert "failed (401)" in capsys.readouterr().err
 
 

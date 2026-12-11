@@ -3,7 +3,7 @@
  *
  * Used for the Claude Agent SDK's child process (set in `process.env`, which
  * the SDK passes on, or merged into `options.env` by the `/claude` drop-in),
- * for `foxtrail-trail run claude ...`, and printed by `foxtrail-trail env`.
+ * for `foxtrail-sdk run claude ...`, and printed by `foxtrail-sdk env`.
  *
  * Only the LOGS settings are set, and only where not already set:
  *

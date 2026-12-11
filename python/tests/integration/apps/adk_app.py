@@ -1,7 +1,7 @@
 """Google ADK with a scripted model."""
-import foxtrail_trail
+import foxtrail_sdk
 
-foxtrail_trail.start(agent="orders-bot")
+foxtrail_sdk.start(agent="orders-bot")
 
 import asyncio  # noqa: E402
 from typing import AsyncGenerator  # noqa: E402

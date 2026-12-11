@@ -24,7 +24,7 @@ from .vcs import Refs
 
 NAME = "foxtrail.refs"
 HARNESS = "claude_code"
-_SCOPE = InstrumentationScope("foxtrail_trail", __version__)
+_SCOPE = InstrumentationScope("foxtrail_sdk", __version__)
 _rng = random.SystemRandom()
 
 
