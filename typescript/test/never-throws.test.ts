@@ -79,7 +79,7 @@ describe("never breaks the agent", () => {
     expect(cap.spans().map((s) => s.name)).toContain("invoke_agent orders");
   });
 
-  it("SIGTERM with no handler of the app's: flushes, then ends by SIGTERM as before", async () => {
+  it.skipIf(process.platform === "win32")("SIGTERM with no handler of the app's: flushes, then ends by SIGTERM as before", async () => {
     cap.requests.length = 0;
     const r = await runScript(
       withApi(`const m = await import("PKG/index.js"); await m.start(); ${AGENT_SPAN} setInterval(() => {}, 1000); setTimeout(() => process.kill(process.pid, "SIGTERM"), 50);`),
@@ -89,7 +89,7 @@ describe("never breaks the agent", () => {
     expect(cap.spans().map((s) => s.name)).toContain("invoke_agent orders");
   });
 
-  it("SIGTERM with the app's own handler: the app decides", async () => {
+  it.skipIf(process.platform === "win32")("SIGTERM with the app's own handler: the app decides", async () => {
     const r = await runScript(
       withApi(
         `const m = await import("PKG/index.js"); await m.start(); process.on("SIGTERM", () => { console.log("app cleanup"); process.exit(7); }); ${AGENT_SPAN} setInterval(() => {}, 1000); setTimeout(() => process.kill(process.pid, "SIGTERM"), 50);`,

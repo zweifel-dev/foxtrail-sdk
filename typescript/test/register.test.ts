@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type Capture, startCapture } from "./helpers/capture.js";
-import { DIST, runScript } from "./helpers/child.js";
+import { DIST, DIST_URL, runScript } from "./helpers/child.js";
 import { makeRepo } from "./helpers/fixtures.js";
 
 let cap: Capture;
@@ -21,7 +21,7 @@ trace.getTracer("demo").startSpan("invoke_agent LABEL", { attributes: { "gen_ai.
 
 describe("register entry", () => {
   it("node --import foxtrail-sdk/register (ESM)", async () => {
-    const r = await runScript(ESM_AGENT.replace("LABEL", "esm"), { env, nodeArgs: ["--import", `${DIST}register.js`] });
+    const r = await runScript(ESM_AGENT.replace("LABEL", "esm"), { env, nodeArgs: ["--import", `${DIST_URL}register.js`] });
     expect(r.stderr).toBe("");
     expect(r.code).toBe(0);
     const spans = await cap.waitFor((s) => s.some((x) => x.name === "invoke_agent esm"));
@@ -50,7 +50,7 @@ const { trace } = require("@opentelemetry/api");
 trace.getTracer("demo").startSpan("invoke_agent shared", { attributes: { "gen_ai.operation.name": "invoke_agent" } }).end();
 await cjs.shutdown();
 `;
-    const r = await runScript(src, { env, nodeArgs: ["--import", `${DIST}register.js`] });
+    const r = await runScript(src, { env, nodeArgs: ["--import", `${DIST_URL}register.js`] });
     expect(r.stderr).toBe("");
     const spans = await cap.waitFor((s) => s.some((x) => x.name === "invoke_agent shared"));
     expect(spans.filter((x) => x.name === "invoke_agent shared")).toHaveLength(1);
@@ -74,7 +74,7 @@ await provider.forceFlush();
 await shutdown();
 console.log(theirs.getFinishedSpans().map((s) => s.name).join(","));
 `;
-    const r = await runScript(src, { env, nodeArgs: ["--import", `${DIST}register.js`] });
+    const r = await runScript(src, { env, nodeArgs: ["--import", `${DIST_URL}register.js`] });
     expect(r.stderr).toBe("");
     expect(r.stdout.trim()).toBe("invoke_agent orders");
     await cap.waitFor((s) => s.some((x) => x.name === "invoke_agent orders"));
@@ -83,7 +83,7 @@ console.log(theirs.getFinishedSpans().map((s) => s.name).join(","));
   });
 
   it("without settings the app runs as before (one warning)", async () => {
-    const r = await runScript(`${ESM_AGENT.replace("LABEL", "x")}\nconsole.log("ran");`, { nodeArgs: ["--import", `${DIST}register.js`] });
+    const r = await runScript(`${ESM_AGENT.replace("LABEL", "x")}\nconsole.log("ran");`, { nodeArgs: ["--import", `${DIST_URL}register.js`] });
     expect(r.code).toBe(0);
     expect(r.stdout).toContain("ran");
     expect(r.stderr.trim().split("\n")).toHaveLength(1);

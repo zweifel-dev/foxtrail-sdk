@@ -49,6 +49,8 @@ python -m twine check dist/*
 python -m twine upload dist/*
 ```
 
+If your PyPI token lives somewhere other than `~/.pypirc`, point twine at it: `python -m twine upload --config-file <path>/.pypirc dist/*`.
+
 Check the result in a clean environment:
 
 ```
@@ -65,6 +67,8 @@ cd typescript
 npm ci
 npm publish --access public
 ```
+
+If your npm token lives in its own file rather than `~/.npmrc`, add `--userconfig <path>/.npmrc`.
 
 `npm publish` builds first (`prepack`). Check the result:
 
