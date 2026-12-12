@@ -20,6 +20,6 @@ Check the setup: `foxtrail-sdk check`.
 
 Python 3.9 or later. The OpenAI Agents SDK needs the `[openai-agents]` extra, and LangChain may need `[langchain]`; the guide says when.
 
-Documentation is on [foxtrail.tech/docs/developers](https://foxtrail.tech/docs/developers/overview): the [guide](https://foxtrail.tech/docs/developers/sdk-python), the [SDK reference](https://foxtrail.tech/docs/developers/sdk-reference), [what the SDK sends](https://foxtrail.tech/docs/developers/what-is-sent) and [frameworks](https://foxtrail.tech/docs/developers/frameworks). Source, [changelog](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/CHANGELOG.md) and [security](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/SECURITY.md) are in the [repository](https://github.com/zweifel-dev/foxtrail-sdk).
+Documentation is on [docs.foxtrail.tech/developers](https://docs.foxtrail.tech/developers/overview): the [guide](https://docs.foxtrail.tech/developers/sdk-python), the [SDK reference](https://docs.foxtrail.tech/developers/sdk-reference), [what the SDK sends](https://docs.foxtrail.tech/developers/what-is-sent) and [frameworks](https://docs.foxtrail.tech/developers/frameworks). Source, [changelog](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/CHANGELOG.md) and [security](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/SECURITY.md) are in the [repository](https://github.com/zweifel-dev/foxtrail-sdk).
 
 Apache-2.0.

@@ -23,6 +23,6 @@ Check the setup: `npx foxtrail-sdk check`.
 
 Node.js 18 or later, ESM and CommonJS.
 
-Documentation is on [foxtrail.tech/docs/developers](https://foxtrail.tech/docs/developers/overview): the [guide](https://foxtrail.tech/docs/developers/sdk-typescript), the [SDK reference](https://foxtrail.tech/docs/developers/sdk-reference), [what the SDK sends](https://foxtrail.tech/docs/developers/what-is-sent) and [frameworks](https://foxtrail.tech/docs/developers/frameworks). Source, [changelog](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/CHANGELOG.md) and [security](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/SECURITY.md) are in the [repository](https://github.com/zweifel-dev/foxtrail-sdk).
+Documentation is on [docs.foxtrail.tech/developers](https://docs.foxtrail.tech/developers/overview): the [guide](https://docs.foxtrail.tech/developers/sdk-typescript), the [SDK reference](https://docs.foxtrail.tech/developers/sdk-reference), [what the SDK sends](https://docs.foxtrail.tech/developers/what-is-sent) and [frameworks](https://docs.foxtrail.tech/developers/frameworks). Source, [changelog](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/CHANGELOG.md) and [security](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/SECURITY.md) are in the [repository](https://github.com/zweifel-dev/foxtrail-sdk).
 
 Apache-2.0.
