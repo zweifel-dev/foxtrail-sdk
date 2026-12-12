@@ -12,17 +12,17 @@ It is OpenTelemetry underneath, with Foxtrail's defaults, so you don't need to k
 - **Works next to your other observability.** If your program already sends OpenTelemetry to Datadog, New Relic, Honeycomb, CloudWatch or anywhere else, Foxtrail is added as a second destination. Your existing setup isn't changed.
 - **Links runs to commits without setup.** The repository, branch and current commit are read from the working copy (or your CI system), including each commit the agent makes during the run.
 
-**Documentation: [foxtrail.tech/docs/developers](https://foxtrail.tech/docs/developers/overview)**
+**Documentation: [docs.foxtrail.tech/developers](https://docs.foxtrail.tech/developers/overview)**
 
 | Guide | |
 | --- | --- |
-| [Python](https://foxtrail.tech/docs/developers/sdk-python) | Install, start, the wrapper command, frameworks, existing OpenTelemetry, short-lived functions, troubleshooting |
-| [TypeScript](https://foxtrail.tech/docs/developers/sdk-typescript) | The same for Node.js, plus the Claude Agent SDK import |
-| [Claude Code and `claude -p`](https://foxtrail.tech/docs/developers/claude-code) | Running Claude Code through the SDK, or printing the settings for CI and containers |
-| [Frameworks](https://foxtrail.tech/docs/developers/frameworks) | What each framework sends, what the SDK switches on, versions checked |
-| [SDK reference](https://foxtrail.tech/docs/developers/sdk-reference) | Every function, option, environment variable, command and exit code |
-| [What the SDK sends](https://foxtrail.tech/docs/developers/what-is-sent) | Every field that leaves your machine, and what never does |
-| [Versions, networks and support](https://foxtrail.tech/docs/developers/versions-and-support) | Supported runtimes, releases, proxies and certificates, getting help |
+| [Python](https://docs.foxtrail.tech/developers/sdk-python) | Install, start, the wrapper command, frameworks, existing OpenTelemetry, short-lived functions, troubleshooting |
+| [TypeScript](https://docs.foxtrail.tech/developers/sdk-typescript) | The same for Node.js, plus the Claude Agent SDK import |
+| [Claude Code and `claude -p`](https://docs.foxtrail.tech/developers/claude-code) | Running Claude Code through the SDK, or printing the settings for CI and containers |
+| [Frameworks](https://docs.foxtrail.tech/developers/frameworks) | What each framework sends, what the SDK switches on, versions checked |
+| [SDK reference](https://docs.foxtrail.tech/developers/sdk-reference) | Every function, option, environment variable, command and exit code |
+| [What the SDK sends](https://docs.foxtrail.tech/developers/what-is-sent) | Every field that leaves your machine, and what never does |
+| [Versions, networks and support](https://docs.foxtrail.tech/developers/versions-and-support) | Supported runtimes, releases, proxies and certificates, getting help |
 
 ## Before you start
 
@@ -59,7 +59,7 @@ import foxtrail_sdk
 foxtrail_sdk.start()
 ```
 
-Or, with no code change: `foxtrail-sdk run python my_agent.py`. The OpenAI Agents SDK needs `pip install "foxtrail-sdk[openai-agents]"`; see [Frameworks](https://foxtrail.tech/docs/developers/frameworks#python) for the others.
+Or, with no code change: `foxtrail-sdk run python my_agent.py`. The OpenAI Agents SDK needs `pip install "foxtrail-sdk[openai-agents]"`; see [Frameworks](https://docs.foxtrail.tech/developers/frameworks#python) for the others.
 
 ## TypeScript quick start
 
