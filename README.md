@@ -4,13 +4,27 @@ Send your AI agents' runs to Foxtrail: which agent ran, its steps and tool calls
 
 It is OpenTelemetry underneath, with Foxtrail's defaults, so you don't need to know OpenTelemetry. You set two values and add one line, or run your agent through a wrapper command with no code change.
 
+[Foxtrail](https://foxtrail.tech) follows each change from ticket to production and shows how many held up, with and without AI tools. This package is the optional piece that tells Foxtrail which agent did a step and what it cost. Whether the step was right still comes from the trail itself (review, CI, reverts, rework, deploys), never from the agent's own report.
+
 - **Optional.** Foxtrail works from git, pull requests and tickets alone. The trail adds agent runs on top.
 - **Never breaks your agent.** No settings, a wrong token, Foxtrail down or an unknown framework version: the agent runs exactly as before. Sending happens in the background and failures are silent unless you set `FOXTRAIL_DEBUG=1`.
 - **Prompts and outputs stay on your machine.** Only structural fields are sent: names, models, token counts, ids, times, ok or failed, and commit ids. [What is sent](docs/what-is-sent.md) lists every field.
 - **Works next to your other observability.** If your program already sends OpenTelemetry to Datadog, New Relic, Honeycomb, CloudWatch or anywhere else, Foxtrail is added as a second destination. Your existing setup isn't changed.
 - **Links runs to commits without setup.** The repository, branch and current commit are read from the working copy (or your CI system), including each commit the agent makes during the run.
 
+Contents: [Before you start](#before-you-start) · [Python](#python) · [TypeScript](#typescript) · [Networks, proxies and certificates](#networks-proxies-and-certificates) · [Versions and compatibility](#versions-and-compatibility) · [Getting help](#getting-help)
+
+More pages: [Reference](docs/reference.md) (every function, option, command and exit code) · [What is sent](docs/what-is-sent.md) · [Frameworks](docs/frameworks.md) · [Changelog](CHANGELOG.md) · [Foxtrail's own guide to agent telemetry](https://foxtrail.tech/docs/delivery/agent-telemetry)
+
 ## Before you start
+
+You need a running Foxtrail that your agents can reach over HTTPS:
+
+- **Your company runs Foxtrail already.** Ask whoever administers it for the two values below.
+- **You want to run it yourself.** The [deploy templates](https://github.com/zweifel-dev/foxtrail-deploy-templates) install it on Amazon EKS or ECS, or on one machine with Docker Compose for a trial. A self-hosted Foxtrail needs a license key; see [Pricing](https://foxtrail.tech/pricing) for the plans and the 30-day trial.
+- **You'd rather we host it.** Email support@foxtrail.tech.
+
+The SDK itself needs no license key, and it sends only to your own Foxtrail.
 
 In Foxtrail, open **Integrations > Agent telemetry**, switch it on and create a token. You get two values:
 
@@ -93,7 +107,7 @@ Without `FOXTRAIL_URL` and `FOXTRAIL_TOKEN`, `start()` prints one warning and do
 | --- | --- |
 | Claude Agent SDK | Nothing more. |
 | Strands Agents (also on AgentCore) | Nothing more. |
-| LangChain, LangGraph | Nothing more, but `start()` must run before the first agent run. |
+| LangChain, LangGraph | `start()` must run before the first agent run. If your LangSmith lacks its OpenTelemetry parts, install with the extra: `pip install "foxtrail-sdk[langchain]"`. |
 | OpenAI Agents SDK | Install with the extra: `pip install "foxtrail-sdk[openai-agents]"`. |
 | Microsoft Agent Framework | Nothing more. |
 | Google ADK | Nothing more. |
@@ -190,7 +204,7 @@ The wrapper works with `node`, `npx`, `npm`, `pnpm`, `yarn`, `tsx` and `ts-node`
 await start({ agent: "release-notes", step: "docs" });
 ```
 
-or `FOXTRAIL_AGENT=release-notes` and `FOXTRAIL_STEP=docs`.
+or `FOXTRAIL_AGENT=release-notes` and `FOXTRAIL_STEP=docs`. The npm package's `foxtrail-sdk run` doesn't take `--agent` and `--step`; set the variables instead.
 
 ### Settings
 
@@ -259,10 +273,34 @@ It is the SDK's own `query()`, and everything else in the SDK is re-exported unc
 - **The last runs are missing after `process.exit()`.** Call `await shutdown()` before it.
 - **npm prints `ERESOLVE overriding peer dependency` with OpenTelemetry JS 3.x.** The package keeps its own copy of the OpenTelemetry 2.x SDK it uses, and works with `@opentelemetry/api` 1.10. The warning is harmless.
 
-## Security
+## Networks, proxies and certificates
 
-See [SECURITY.md](SECURITY.md) to report a problem.
+The package sends HTTPS requests from the machine the agent runs on to `FOXTRAIL_URL`, so that machine must reach your Foxtrail. A self-hosted Foxtrail behind an internal load balancer is reachable only from inside your network: run agents there, or through your VPN.
+
+- **Python** sends with `requests`, so it follows `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY`. For a company certificate authority, set `REQUESTS_CA_BUNDLE` to a PEM file that holds it.
+- **TypeScript** sends with Node's own `https` module. Node uses `HTTPS_PROXY` and `NO_PROXY` only when you also set `NODE_USE_ENV_PROXY=1` (Node 22.21 or later, or 24.5 or later). Older Node versions can't send through a proxy. For a company certificate authority, set `NODE_EXTRA_CA_CERTS` to a PEM file that holds it, or `NODE_USE_SYSTEM_CA=1` to trust the system's store.
+- **Claude Code**, run through `foxtrail-sdk run claude` or the Claude Agent SDK, sends its own log events, and follows the proxy and certificate settings Claude Code documents.
+
+`foxtrail-sdk check` uses the same settings as the package, so run it with the same environment to test them.
+
+## Versions and compatibility
+
+- Python 3.9 or later.
+- Node.js 18 or later, ESM and CommonJS.
+- Each release is tested on Linux and Windows.
+- OpenTelemetry: Python SDK 1.25 or later; OpenTelemetry JS 1.x, 2.x and 3.x (see [If you already use OpenTelemetry](#if-you-already-use-opentelemetry-1)).
+- The framework versions each release was checked against are in [Frameworks](docs/frameworks.md).
+
+The Python and npm packages share one version number and are released together. While the version starts with `0.`, a minor release (0.1 to 0.2) may change a setting or a function; the [Changelog](CHANGELOG.md) says what changed and what to do. Patch releases (0.1.0 to 0.1.1) only fix things. Pin a minor version if you need to control when you upgrade, for example `foxtrail-sdk~=0.1.0` or `"foxtrail-sdk": "~0.1.0"`.
+
+The SDK and Foxtrail are versioned separately. If a release ever needs a newer Foxtrail, the Changelog says so.
+
+## Getting help
+
+- **A question or a problem:** open an issue in this repository. Say which package and version you use, which framework, what `foxtrail-sdk check` printed, and what you expected. Leave out tokens and anything secret.
+- **A security problem:** don't open an issue; see [SECURITY.md](SECURITY.md).
+- **Foxtrail itself** (the server, plans, hosting): [foxtrail.tech](https://foxtrail.tech) and support@foxtrail.tech.
 
 ## License
 
-Apache-2.0. Copyright Zweifel Tech LLC.
+Apache-2.0. Copyright Zweifel Tech LLC. The license covers this SDK. Foxtrail, the product it sends to, has its own terms.
