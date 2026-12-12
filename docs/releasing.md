@@ -11,7 +11,9 @@ Publishing is done by the owner of the PyPI project and the npm package. Nothing
    - `python/src/foxtrail_sdk/_version.py`: `__version__ = "0.2.0"`
    - `typescript/package.json`: `"version": "0.2.0"` (then run `npm install` in `typescript/` to update `package-lock.json`)
 3. If the attribute allowlist or the `foxtrail.refs` record changed, check that `docs/what-is-sent.md` says the same, and that Foxtrail's intake reads it (the contract lives in Foxtrail's AG-4 plan).
-4. Commit: `Release 0.2.0`.
+4. Add the release to `CHANGELOG.md`.
+5. If the API, the commands, the settings, the field list or the framework notes changed, update the developer guide on foxtrail.tech too. It lives in the Foxtrail repository under `web/foxtrail/src/pages/docs/pages/developers/`; `what-is-sent.mdx` and `frameworks.mdx` there are copies of the two files in `docs/`.
+6. Commit: `Release 0.2.0`.
 
 ## 2. Test
 

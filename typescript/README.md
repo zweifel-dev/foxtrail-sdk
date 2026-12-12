@@ -23,6 +23,6 @@ Check the setup: `npx foxtrail-sdk check`.
 
 Node.js 18 or later, ESM and CommonJS.
 
-Documentation is in the [repository](https://github.com/zweifel-dev/foxtrail-sdk): the [guide](https://github.com/zweifel-dev/foxtrail-sdk#typescript), the [reference](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/docs/reference.md), [what is sent](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/docs/what-is-sent.md), [framework notes](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/docs/frameworks.md), the [changelog](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/CHANGELOG.md) and [security](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/SECURITY.md). Foxtrail's own guide: [Send agent telemetry](https://foxtrail.tech/docs/delivery/agent-telemetry).
+Documentation is on [foxtrail.tech/docs/developers](https://foxtrail.tech/docs/developers/overview): the [guide](https://foxtrail.tech/docs/developers/sdk-typescript), the [SDK reference](https://foxtrail.tech/docs/developers/sdk-reference), [what the SDK sends](https://foxtrail.tech/docs/developers/what-is-sent) and [frameworks](https://foxtrail.tech/docs/developers/frameworks). Source, [changelog](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/CHANGELOG.md) and [security](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/SECURITY.md) are in the [repository](https://github.com/zweifel-dev/foxtrail-sdk).
 
 Apache-2.0.
