@@ -1,6 +1,6 @@
 # foxtrail-sdk (TypeScript)
 
-Send your AI agents' runs to Foxtrail with two settings and one line.
+Send your AI agents' runs to [Foxtrail](https://foxtrail.tech) with two settings and one line.
 Only structural fields leave the machine: prompts, outputs, tool arguments and results, and error messages never do.
 
 ```
@@ -21,6 +21,8 @@ For the Claude Agent SDK, import `query` from `foxtrail-sdk/claude` instead of `
 
 Check the setup: `npx foxtrail-sdk check`.
 
-Full documentation is in the [repository](https://github.com/zweifel-dev/foxtrail-sdk): [what is sent](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/docs/what-is-sent.md), [framework notes](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/docs/frameworks.md) and [security](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/SECURITY.md).
+Node.js 18 or later, ESM and CommonJS.
+
+Documentation is on [docs.foxtrail.tech/developers](https://docs.foxtrail.tech/developers/overview): the [guide](https://docs.foxtrail.tech/developers/sdk-typescript), the [SDK reference](https://docs.foxtrail.tech/developers/sdk-reference), [what the SDK sends](https://docs.foxtrail.tech/developers/what-is-sent) and [frameworks](https://docs.foxtrail.tech/developers/frameworks). Source, [changelog](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/CHANGELOG.md) and [security](https://github.com/zweifel-dev/foxtrail-sdk/blob/main/SECURITY.md) are in the [repository](https://github.com/zweifel-dev/foxtrail-sdk).
 
 Apache-2.0.
