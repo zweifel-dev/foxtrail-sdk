@@ -20,6 +20,7 @@ CONTRACT = {
     "gen_ai.system",
     "gen_ai.usage.input_tokens",
     "gen_ai.usage.output_tokens",
+    "gen_ai.usage.total_tokens",
     "gen_ai.usage.prompt_tokens",
     "gen_ai.usage.completion_tokens",
     "gen_ai.usage.cache_read.input_tokens",
@@ -37,6 +38,7 @@ CONTRACT = {
     "llm.provider",
     "llm.token_count.prompt",
     "llm.token_count.completion",
+    "llm.token_count.total",
     "llm.token_count.prompt_details.cache_read",
     "llm.token_count.prompt_details.cache_write",
     "llm.token_count.completion_details.reasoning",
@@ -137,6 +139,14 @@ def test_prefixes_and_unknown_keys():
     assert not span_key_allowed("vcs")
     assert not span_key_allowed("gen_ai.something_new")
     assert not span_key_allowed("http.url")
+
+
+@pytest.mark.parametrize("key", ["gen_ai.usage.total_tokens", "llm.token_count.total"])
+def test_token_totals_are_nonnegative_otlp_integers(key):
+    for value in (0, 18, 2**63 - 1):
+        assert filter_attributes({key: value}) == {key: value}
+    for value in ("private-content", "18", True, [18], 1.5, -1, 2**63):
+        assert not filter_attributes({key: value})
 
 
 def test_values_are_cut_to_size():

@@ -29,6 +29,7 @@ SPAN_ATTRIBUTES = frozenset(
         "gen_ai.system",
         "gen_ai.usage.input_tokens",
         "gen_ai.usage.output_tokens",
+        "gen_ai.usage.total_tokens",
         "gen_ai.usage.prompt_tokens",
         "gen_ai.usage.completion_tokens",
         "gen_ai.usage.cache_read.input_tokens",
@@ -47,6 +48,7 @@ SPAN_ATTRIBUTES = frozenset(
         "llm.provider",
         "llm.token_count.prompt",
         "llm.token_count.completion",
+        "llm.token_count.total",
         "llm.token_count.prompt_details.cache_read",
         "llm.token_count.prompt_details.cache_write",
         "llm.token_count.completion_details.reasoning",
@@ -163,6 +165,10 @@ def filter_attributes(attributes: Optional[Mapping[str, Any]], resource: bool = 
     for key, value in (attributes or {}).items():
         if not allowed(key):
             continue
+        if key in ("gen_ai.usage.total_tokens", "llm.token_count.total"):
+            # OTLP AnyValue.int_value is signed 64-bit. Never coerce text or booleans.
+            if type(value) is not int or not 0 <= value < 2**63:
+                continue
         value = clean_value(value)
         if value is not None:
             out[key] = value

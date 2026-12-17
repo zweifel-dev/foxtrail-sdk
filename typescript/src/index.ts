@@ -3,7 +3,7 @@
  *
  * ```ts
  * import { start } from "foxtrail-sdk";
- * start(); // reads FOXTRAIL_URL and FOXTRAIL_TOKEN
+ * await start(); // reads FOXTRAIL_URL and FOXTRAIL_TOKEN
  * ```
  *
  * or with no code change: `node --import foxtrail-sdk/register agent.js`.
@@ -25,8 +25,8 @@ export { VERSION } from "./version.js";
  * one warning.
  *
  * The promise resolves once installed frameworks are switched on (the AI
- * SDK's telemetry integration, OpenInference bridges). It never rejects;
- * awaiting it is optional.
+ * SDK's telemetry integration, OpenInference bridges). Await it before
+ * the first agent run to capture the entire trace. It never rejects.
  */
 export function start(options: StartOptions = {}): Promise<void> {
   return startCore(options);

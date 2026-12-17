@@ -2,6 +2,15 @@
 
 One entry per release. The Python package on PyPI and the TypeScript package on npm are both called `foxtrail-sdk`, share one version number and are released together. Each entry says what changed and anything you need to do when upgrading.
 
+## 0.2.0 (2026-12-17)
+
+- Python and TypeScript now replace OpenInference and LangSmith span titles with `framework.span` on the copy sent to Foxtrail. Framework titles can contain task descriptions. Other exporters retain their original spans.
+- Both packages forward numeric `gen_ai.usage.total_tokens` and `llm.token_count.total`. Foxtrail uses matching totals to avoid counting LangSmith and OpenInference cache reads and writes twice.
+- In Node.js, call `await start()` before the first agent run so that instrumentation captures the full trace.
+- For [CrewAI](https://docs.foxtrail.tech/delivery/agent-telemetry#crewai) and [LangGraph](https://docs.foxtrail.tech/delivery/agent-telemetry#langgraph), set `foxtrail.framework` to `crewai` or `langgraph` before tracing starts. Use stable agent and tool attributes for names. Keep prompts and customer data out of all labels.
+
+Existing applications can upgrade without changing the SDK API. Install the corresponding Foxtrail update to see framework activity, resolved handoffs and corrected cache totals.
+
 ## 0.1.0 (2026-12-11)
 
 First release.
