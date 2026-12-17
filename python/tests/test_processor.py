@@ -148,6 +148,21 @@ def test_langsmith_cache_tokens(setup):
     assert langsmith_cache_tokens('{"input_token_details": {"cache_read": "3"}}') == {}
 
 
+@pytest.mark.parametrize("marker,key", [
+    ({"langsmith.span.kind": "llm"}, "gen_ai.usage.total_tokens"),
+    ({"openinference.span.kind": "LLM"}, "llm.token_count.total"),
+])
+def test_only_integer_totals_reach_the_wire(setup, marker, key):
+    totals = [18, "private-content", 2**63]
+    for total in totals:
+        setup.tracer.start_span("private-title", attributes={**marker, key: total}).end()
+    body = FoxtrailExporter.encode(setup.exported())
+    assert b"private-" not in body
+    spans = decode_spans(body)
+    assert [span.attrs.get(key) for span in spans] == [18, None, None]
+    assert [s.attributes[key] for s in setup.team.get_finished_spans()] == totals
+
+
 def test_head_read_at_span_end():
     current = {"refs": Refs("https://github.com/acme/orders.git", "main", HEAD1)}
     s = Setup(refs=lambda: current["refs"])

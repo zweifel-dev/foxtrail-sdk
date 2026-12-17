@@ -45,6 +45,7 @@ export const SPAN_ATTRIBUTES: ReadonlySet<string> = new Set([
   "llm.provider",
   "llm.token_count.prompt",
   "llm.token_count.completion",
+  "llm.token_count.total",
   "llm.token_count.prompt_details.cache_read",
   "llm.token_count.prompt_details.cache_write",
   "llm.token_count.completion_details.reasoning",
@@ -162,7 +163,9 @@ export function filterAttributes(attributes: Attributes | undefined | null, reso
   if (!attributes) return out;
   for (const [key, value] of Object.entries(attributes)) {
     if (!allowed(key)) continue;
-    if (key === "gen_ai.usage.total_tokens" && (typeof value !== "number" || !Number.isSafeInteger(value) || value < 0)) continue;
+    if (key === "gen_ai.usage.total_tokens" || key === "llm.token_count.total") {
+      if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 0) continue;
+    }
     const v = cleanValue(value);
     if (v !== undefined) out[key] = v;
   }

@@ -38,6 +38,7 @@ CONTRACT = {
     "llm.provider",
     "llm.token_count.prompt",
     "llm.token_count.completion",
+    "llm.token_count.total",
     "llm.token_count.prompt_details.cache_read",
     "llm.token_count.prompt_details.cache_write",
     "llm.token_count.completion_details.reasoning",
@@ -140,11 +141,15 @@ def test_prefixes_and_unknown_keys():
     assert not span_key_allowed("http.url")
 
 
-def test_values_are_cut_to_size():
-    key = "gen_ai.usage.total_tokens"
-    assert filter_attributes({key: 18}) == {key: 18}
-    for value in ("private-content", True, [18], 1.5, -1):
+@pytest.mark.parametrize("key", ["gen_ai.usage.total_tokens", "llm.token_count.total"])
+def test_token_totals_are_nonnegative_otlp_integers(key):
+    for value in (0, 18, 2**63 - 1):
+        assert filter_attributes({key: value}) == {key: value}
+    for value in ("private-content", "18", True, [18], 1.5, -1, 2**63):
         assert not filter_attributes({key: value})
+
+
+def test_values_are_cut_to_size():
     assert clean_value("x" * 500) == "x" * 200
     assert clean_value(True) is True and clean_value(3) == 3 and clean_value(1.5) == 1.5
     assert clean_value(["a" * 300, "b"]) == ("a" * 200, "b")

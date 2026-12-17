@@ -64,6 +64,13 @@ describe("FoxtrailSpanProcessor", () => {
   it.each([
     { "openinference.span.kind": "AGENT", "graph.node.id": "refund-checker" },
     { "openinference.span.kind": "TOOL", "tool.name": "lookup" },
+    {
+      "openinference.span.kind": "LLM",
+      "llm.token_count.prompt": 11,
+      "llm.token_count.completion": 7,
+      "llm.token_count.prompt_details.cache_read": 3,
+      "llm.token_count.total": 18,
+    },
     { "langsmith.span.kind": "chain", "gen_ai.operation.name": "chain", "langsmith.metadata.lc_agent_name": "refund-checker" },
   ])("replaces a task title only on the Foxtrail copy %#", (attributes) => {
     const { sink, tracer } = setup();
@@ -76,6 +83,7 @@ describe("FoxtrailSpanProcessor", () => {
     expect(copy.spanContext().spanId).toBe(original.spanContext().spanId);
     expect(copy.attributes).toMatchObject(attributes);
     const body = Buffer.from(encodeSpans(sink.spans));
+    expect(decodeTraces(body)[0].attributes).toMatchObject(attributes);
     expect(body.includes("customer@example.com")).toBe(false);
     expect(body.includes("A-1001")).toBe(false);
   });

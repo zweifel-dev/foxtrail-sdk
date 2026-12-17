@@ -62,6 +62,7 @@ OpenInference (Arize and Phoenix; the OpenAI Agents SDK bridge):
 - `llm.provider`
 - `llm.token_count.prompt`
 - `llm.token_count.completion`
+- `llm.token_count.total`
 - `llm.token_count.prompt_details.cache_read`
 - `llm.token_count.prompt_details.cache_write`
 - `llm.token_count.completion_details.reasoning`
@@ -78,7 +79,7 @@ LangSmith (LangChain, LangGraph):
 
 LangSmith keeps cache token counts inside a JSON field (`langsmith.metadata.usage_metadata`). The package reads the two counts from it into `gen_ai.usage.cache_read.input_tokens` and `gen_ai.usage.cache_creation.input_tokens` and drops the field.
 
-The SDK forwards `gen_ai.usage.total_tokens` only as a nonnegative integer. When the model's total equals input plus output, Foxtrail counts LangSmith's cached input once.
+The SDK forwards `gen_ai.usage.total_tokens` and `llm.token_count.total` only as nonnegative integers. For LangSmith and OpenInference model calls, when the total equals input plus output, Foxtrail counts cached input once.
 
 Vercel AI SDK:
 
