@@ -20,6 +20,7 @@ CONTRACT = {
     "gen_ai.system",
     "gen_ai.usage.input_tokens",
     "gen_ai.usage.output_tokens",
+    "gen_ai.usage.total_tokens",
     "gen_ai.usage.prompt_tokens",
     "gen_ai.usage.completion_tokens",
     "gen_ai.usage.cache_read.input_tokens",
@@ -140,6 +141,10 @@ def test_prefixes_and_unknown_keys():
 
 
 def test_values_are_cut_to_size():
+    key = "gen_ai.usage.total_tokens"
+    assert filter_attributes({key: 18}) == {key: 18}
+    for value in ("private-content", True, [18], 1.5, -1):
+        assert not filter_attributes({key: value})
     assert clean_value("x" * 500) == "x" * 200
     assert clean_value(True) is True and clean_value(3) == 3 and clean_value(1.5) == 1.5
     assert clean_value(["a" * 300, "b"]) == ("a" * 200, "b")

@@ -21,7 +21,7 @@ Only spans from agent frameworks are sent: spans that carry one of `gen_ai.opera
 
 ## What each span carries
 
-- Its name (at most 200 characters), kind, trace id, span id, parent span id, start and end time.
+- Its name (at most 200 characters), kind, trace id, span id, parent span id, start and end time. For spans marked with `openinference.span.kind` or `langsmith.span.kind`, Foxtrail receives the fixed name `framework.span` because framework titles can include customer requests. Other exporters still see the original title.
 - Whether it failed (the status code only, never the status message).
 - `vcs.ref.head.revision` and `vcs.ref.head.name`: the commit and branch checked out when the span ended, so commits the agent makes during a run are reported.
 - `error.type` for a failed span: the error's class name (for example `RuntimeError`), taken from the recorded exception when the framework didn't set it. Never the error message.
@@ -41,6 +41,7 @@ OpenTelemetry GenAI conventions (Strands, Microsoft Agent Framework, Google ADK,
 - `gen_ai.system`
 - `gen_ai.usage.input_tokens`
 - `gen_ai.usage.output_tokens`
+- `gen_ai.usage.total_tokens`
 - `gen_ai.usage.prompt_tokens`
 - `gen_ai.usage.completion_tokens`
 - `gen_ai.usage.cache_read.input_tokens`
@@ -76,6 +77,8 @@ LangSmith (LangChain, LangGraph):
 - `langsmith.metadata.ls_provider`
 
 LangSmith keeps cache token counts inside a JSON field (`langsmith.metadata.usage_metadata`). The package reads the two counts from it into `gen_ai.usage.cache_read.input_tokens` and `gen_ai.usage.cache_creation.input_tokens` and drops the field.
+
+The SDK forwards `gen_ai.usage.total_tokens` only as a nonnegative integer. When the model's total equals input plus output, Foxtrail counts LangSmith's cached input once.
 
 Vercel AI SDK:
 

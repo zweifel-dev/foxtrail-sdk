@@ -6,7 +6,7 @@
  * batch processor. The original span, and every other processor and
  * exporter on the provider, are untouched.
  *
- * The copy has: name (200 characters at most), kind, trace, span and parent
+ * The copy has: name (fixed for OpenInference and LangSmith), kind, trace, span and parent
  * ids, start and end, the status code (never its description), no events,
  * no links, the allowlisted attributes (text cut to 200 characters), the
  * head commit and branch read when the span ended, `error.type` from the
@@ -194,8 +194,10 @@ export class FoxtrailSpanProcessor implements SpanProcessor {
       parent = { traceId: ctx.traceId, spanId: span.parentSpanId, traceFlags: ctx.traceFlags };
     }
     const kind = typeof span.kind === "number" && span.kind >= 0 && span.kind <= 4 ? (span.kind as SpanKind) : SpanKind.INTERNAL;
+    // Some framework titles interpolate a task description or customer input.
+    const hideTitle = "openinference.span.kind" in source || "langsmith.span.kind" in source;
     return makeSpan({
-      name: clip(typeof span.name === "string" ? span.name : ""),
+      name: hideTitle ? "framework.span" : clip(typeof span.name === "string" ? span.name : ""),
       kind,
       context: ctx,
       parent,

@@ -61,6 +61,25 @@ describe("FoxtrailSpanProcessor", () => {
     expect(copy.instrumentationScope).toEqual({ name: "framework", version: "9.9.9" });
   });
 
+  it.each([
+    { "openinference.span.kind": "AGENT", "graph.node.id": "refund-checker" },
+    { "openinference.span.kind": "TOOL", "tool.name": "lookup" },
+    { "langsmith.span.kind": "chain", "gen_ai.operation.name": "chain", "langsmith.metadata.lc_agent_name": "refund-checker" },
+  ])("replaces a task title only on the Foxtrail copy %#", (attributes) => {
+    const { sink, tracer } = setup();
+    const title = "Review refund for order A-1001 from customer@example.com";
+    const original = tracer.startSpan(title, { attributes });
+    original.end();
+    const [copy] = sink.spans;
+    expect((original as unknown as ReadableSpan).name).toBe(title);
+    expect(copy.name).toBe("framework.span");
+    expect(copy.spanContext().spanId).toBe(original.spanContext().spanId);
+    expect(copy.attributes).toMatchObject(attributes);
+    const body = Buffer.from(encodeSpans(sink.spans));
+    expect(body.includes("customer@example.com")).toBe(false);
+    expect(body.includes("A-1001")).toBe(false);
+  });
+
   it("drops spans that belong to no agent framework", () => {
     const { sink, tracer } = setup();
     tracer.startSpan("GET /orders/42", { attributes: { "http.route": "/orders/:id" } }).end();
@@ -160,10 +179,15 @@ describe("FoxtrailSpanProcessor", () => {
     const { sink, tracer } = setup();
     tracer
       .startSpan("ChatModel", {
-        attributes: { "langsmith.span.kind": "llm", "langsmith.metadata.usage_metadata": '{"input_token_details":{"cache_read":4}}' },
+        attributes: {
+          "langsmith.span.kind": "llm",
+          "gen_ai.usage.total_tokens": 18,
+          "langsmith.metadata.usage_metadata": '{"input_token_details":{"cache_read":4}}',
+        },
       })
       .end();
     expect(sink.spans[0].attributes["gen_ai.usage.cache_read.input_tokens"]).toBe(4);
+    expect(sink.spans[0].attributes["gen_ai.usage.total_tokens"]).toBe(18);
     expect(sink.spans[0].attributes["langsmith.metadata.usage_metadata"]).toBeUndefined();
   });
 

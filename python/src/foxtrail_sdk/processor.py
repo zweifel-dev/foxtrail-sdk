@@ -5,7 +5,7 @@
 original span, and every other processor and exporter on the provider,
 are untouched.
 
-The copy has: name (200 characters at most), kind, trace, span and parent
+The copy has: name (fixed for OpenInference and LangSmith), kind, trace, span and parent
 ids, start and end, the status code (never its description), no events,
 no links, the allowlisted attributes (text cut to 200 characters), the
 head commit and branch read when the span ended, `error.type` from the
@@ -109,8 +109,10 @@ class FoxtrailSpanProcessor(SpanProcessor):
         if refs.branch:
             attributes["vcs.ref.head.name"] = text(refs.branch)
         scope = span.instrumentation_scope
+        # Some framework titles interpolate a task description or customer input.
+        hide_title = "openinference.span.kind" in source or "langsmith.span.kind" in source
         return ReadableSpan(
-            name=text(span.name or ""),
+            name="framework.span" if hide_title else text(span.name or ""),
             context=span.context,
             parent=span.parent,
             resource=self.resources.for_copy(span.resource),

@@ -11,7 +11,7 @@ import {
 } from "../src/allowlist.js";
 import { CONTENT_KEYS, SURVEY, isContentKey, typed } from "./helpers/survey.js";
 
-const PLAN_KEYS = `gen_ai.operation.name, gen_ai.agent.name, gen_ai.agent.id, gen_ai.workflow.name, gen_ai.request.model, gen_ai.response.model, gen_ai.provider.name, gen_ai.system, gen_ai.usage.input_tokens, gen_ai.usage.output_tokens, gen_ai.usage.prompt_tokens, gen_ai.usage.completion_tokens, gen_ai.usage.cache_read.input_tokens, gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.reasoning.output_tokens, gen_ai.tool.name, gen_ai.tool.call.id, gen_ai.tool.type, gen_ai.tool.status, error.type, operation.cost, openinference.span.kind, llm.model_name, llm.system, llm.provider, llm.token_count.prompt, llm.token_count.completion, llm.token_count.prompt_details.cache_read, llm.token_count.prompt_details.cache_write, llm.token_count.completion_details.reasoning, tool.name, agent.name, graph.node.id, langsmith.span.kind, langsmith.metadata.lc_agent_name, langsmith.metadata.ls_model_name, langsmith.metadata.ls_provider, ai.operationId, ai.telemetry.functionId, ai.model.id, ai.model.provider, ai.response.model, ai.usage.inputTokens, ai.usage.outputTokens, ai.usage.promptTokens, ai.usage.completionTokens, ai.usage.cachedInputTokens, ai.toolCall.name, ai.toolCall.id, mastra.span.type`
+const PLAN_KEYS = `gen_ai.operation.name, gen_ai.agent.name, gen_ai.agent.id, gen_ai.workflow.name, gen_ai.request.model, gen_ai.response.model, gen_ai.provider.name, gen_ai.system, gen_ai.usage.input_tokens, gen_ai.usage.output_tokens, gen_ai.usage.total_tokens, gen_ai.usage.prompt_tokens, gen_ai.usage.completion_tokens, gen_ai.usage.cache_read.input_tokens, gen_ai.usage.cache_creation.input_tokens, gen_ai.usage.reasoning.output_tokens, gen_ai.tool.name, gen_ai.tool.call.id, gen_ai.tool.type, gen_ai.tool.status, error.type, operation.cost, openinference.span.kind, llm.model_name, llm.system, llm.provider, llm.token_count.prompt, llm.token_count.completion, llm.token_count.prompt_details.cache_read, llm.token_count.prompt_details.cache_write, llm.token_count.completion_details.reasoning, tool.name, agent.name, graph.node.id, langsmith.span.kind, langsmith.metadata.lc_agent_name, langsmith.metadata.ls_model_name, langsmith.metadata.ls_provider, ai.operationId, ai.telemetry.functionId, ai.model.id, ai.model.provider, ai.response.model, ai.usage.inputTokens, ai.usage.outputTokens, ai.usage.promptTokens, ai.usage.completionTokens, ai.usage.cachedInputTokens, ai.toolCall.name, ai.toolCall.id, mastra.span.type`
   .split(",")
   .map((k) => k.trim());
 
@@ -59,6 +59,11 @@ describe("allowlist", () => {
   }
 
   it("cuts text and keeps only plain values", () => {
+    const key = "gen_ai.usage.total_tokens";
+    expect(filterAttributes({ [key]: 18 })).toEqual({ [key]: 18 });
+    for (const value of ["private-content", true, [18], 1.5, -1]) {
+      expect(filterAttributes({ [key]: value })).toEqual({});
+    }
     expect(cleanValue("x".repeat(500))).toHaveLength(200);
     expect(cleanValue(3)).toBe(3);
     expect(cleanValue(true)).toBe(true);

@@ -26,6 +26,7 @@ export const SPAN_ATTRIBUTES: ReadonlySet<string> = new Set([
   "gen_ai.system",
   "gen_ai.usage.input_tokens",
   "gen_ai.usage.output_tokens",
+  "gen_ai.usage.total_tokens",
   "gen_ai.usage.prompt_tokens",
   "gen_ai.usage.completion_tokens",
   "gen_ai.usage.cache_read.input_tokens",
@@ -161,6 +162,7 @@ export function filterAttributes(attributes: Attributes | undefined | null, reso
   if (!attributes) return out;
   for (const [key, value] of Object.entries(attributes)) {
     if (!allowed(key)) continue;
+    if (key === "gen_ai.usage.total_tokens" && (typeof value !== "number" || !Number.isSafeInteger(value) || value < 0)) continue;
     const v = cleanValue(value);
     if (v !== undefined) out[key] = v;
   }

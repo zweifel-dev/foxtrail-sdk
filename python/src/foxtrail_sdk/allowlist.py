@@ -29,6 +29,7 @@ SPAN_ATTRIBUTES = frozenset(
         "gen_ai.system",
         "gen_ai.usage.input_tokens",
         "gen_ai.usage.output_tokens",
+        "gen_ai.usage.total_tokens",
         "gen_ai.usage.prompt_tokens",
         "gen_ai.usage.completion_tokens",
         "gen_ai.usage.cache_read.input_tokens",
@@ -162,6 +163,8 @@ def filter_attributes(attributes: Optional[Mapping[str, Any]], resource: bool = 
     out = {}
     for key, value in (attributes or {}).items():
         if not allowed(key):
+            continue
+        if key == "gen_ai.usage.total_tokens" and (type(value) is not int or value < 0):
             continue
         value = clean_value(value)
         if value is not None:

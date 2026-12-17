@@ -69,6 +69,25 @@ def test_copy_fields(setup):
     assert copy.instrumentation_scope.name == "survey"
 
 
+@pytest.mark.parametrize("attributes", [
+    {"openinference.span.kind": "AGENT", "graph.node.id": "refund-checker"},
+    {"openinference.span.kind": "TOOL", "tool.name": "lookup"},
+    {"langsmith.span.kind": "chain", "gen_ai.operation.name": "chain",
+     "langsmith.metadata.lc_agent_name": "refund-checker"},
+])
+def test_task_title_is_replaced_only_on_the_foxtrail_copy(setup, attributes):
+    title = "Review refund for order A-1001 from customer@example.com"
+    setup.tracer.start_span(title, attributes=attributes).end()
+    copy, = setup.exported()
+    original, = setup.team.get_finished_spans()
+    assert original.name == title
+    assert copy.name == "framework.span"
+    assert copy.context.span_id == original.context.span_id
+    assert all(copy.attributes[key] == value for key, value in attributes.items())
+    body = FoxtrailExporter.encode([copy])
+    assert b"customer@example.com" not in body and b"A-1001" not in body
+
+
 def test_error_type_from_exception_event(setup):
     span = setup.tracer.start_span("execute_tool lookup_order", attributes={"gen_ai.operation.name": "execute_tool"})
     try:
@@ -117,11 +136,13 @@ def test_langsmith_cache_tokens(setup):
                         "input_token_details": {"cache_read": 3, "cache_creation": 2}})
     setup.tracer.start_span("ChatModel", attributes={
         "langsmith.span.kind": "llm", "gen_ai.operation.name": "chat",
+        "gen_ai.usage.total_tokens": 18,
         "langsmith.metadata.usage_metadata": usage,
     }).end()
     copy = setup.exported()[0]
     assert copy.attributes["gen_ai.usage.cache_read.input_tokens"] == 3
     assert copy.attributes["gen_ai.usage.cache_creation.input_tokens"] == 2
+    assert copy.attributes["gen_ai.usage.total_tokens"] == 18
     assert "langsmith.metadata.usage_metadata" not in copy.attributes
     assert langsmith_cache_tokens("not json") == {}
     assert langsmith_cache_tokens('{"input_token_details": {"cache_read": "3"}}') == {}
